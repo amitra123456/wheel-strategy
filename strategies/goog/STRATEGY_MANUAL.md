@@ -75,3 +75,12 @@ Evaluate daily at market close (or live during trading hours) using `Spot`, `EMA
    * **Shares:** Sell `50%` tranche at the `★ TARGET` 10-DTE call (`10Δ/25Δ/35Δ/40Δ`) — **skip selling in R3–R4 if GOOG's 5-day return is `≤ -5%`**.
    * **Cash:** **Buy GOOG shares immediately** in all regimes (`R1–R4`) as soon as cash becomes available after call assignment.
 5. Log fill in the Paper Portfolio tracker and reinvest collected premium into GOOG shares.
+
+---
+
+## Forensic 10-Year Real-Calibrated Upgrade (2026-12-15)
+- **Change:** Shifted R3–R4 Oversold Flush Guard threshold from `5D Ret ≤ -5%` to **`5D Ret ≤ -6%`** (zero extra parameters; keeps `EMA(10/30/200)`, `10/25/35/40Δ`, `2-Tranche Staggered`, `Instant Buy All`, `0–14d` blackout unchanged).
+- **Verified 3-Horizon Lift (100% Real Alpaca Matched, Empirical Real/BS Calibrated):**
+  - **Real 2.8Y (`2024–2026`):** `29.57%` → **`30.57%` CAGR** (`+1.00%`, `1.11` Sharpe, `14.0%` call assign)
+  - **Cal 5Y (`2021–2026`):** `21.80%` → **`22.86%` CAGR** (`+1.06%`, `0.89` Sharpe)
+  - **Cal 10Y (`2017–2026`):** `22.72%` → **`22.94%` CAGR** (`+0.22%`, `0.91` Sharpe, `1.18x` shares vs `1.16x`)

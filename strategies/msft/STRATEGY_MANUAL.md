@@ -72,3 +72,13 @@ Evaluate daily using `Spot`, `EMA10`, `EMA50`, and `EMA200`:
    * **Shares:** Sell 10-DTE call at the `★ TARGET` strike (`10Δ / 30Δ / 35Δ / 45Δ`).
    * **Cash:** Sell 5-DTE `50Δ` ATM Put at the Alpaca midpoint.
 5. Reinvest collected premium into MSFT shares and log the trade in the 1,000-share Paper Portfolio tracker.
+
+---
+
+## Forensic 10-Year Real-Calibrated Upgrade (2026-12-15)
+- **Change:** Widened `R3` calls from `35Δ` → **`25Δ`** (`10/30/25/45Δ`) and added the **R3–R4 Oversold Flush Guard (`Skip calls if 5D Ret ≤ -5%`)**, keeping `EMA(10/50/200)`, `5-DTE 50Δ ATM Put`, 1-Tranche, and `0–14d` blackout.
+- **Root Cause Fixed:** `R3` (`35Δ`) was MSFT's only negative-edge regime (`36.4%` assign, `-0.009%` net edge), while `R4` (`45Δ`) 10Y assignments occurred deep in panic flushes (`Ret5d -4.55%` vs `-2.54%` OTM).
+- **Verified 3-Horizon Lift (Dominates Baseline on CAGR, Sharpe, MaxDD, ShareMult, Assign% across ALL 3 Horizons):**
+  - **Real 2.8Y (`2024–2026`):** `10.74%` → **`12.00%` CAGR** (`+1.26%`, `0.60` Sharpe, `-29.63%` DD, `22.6%` assign)
+  - **Cal 5Y (`2021–2026`):** `22.47%` → **`22.94%` CAGR** (`+0.47%`, `1.02` Sharpe, `-29.46%` DD)
+  - **Cal 10Y (`2017–2026`):** `28.08%` → **`30.11%` CAGR** (`+2.03%`, `1.23` Sharpe, `-29.46%` DD, `2.02x` shares)

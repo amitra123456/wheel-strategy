@@ -51,19 +51,19 @@ TICKER_CONFIGS = [
         "symbol": "GOOG", "key": "goog", "name": "Alphabet Inc.", "sector": "Communication Services (XLC)",
         "ma_engine": "EMA(10/30/200)", "ma_type": "EMA", "ma_params": (10, 30, 200),
         "call_deltas": {1: 0.10, 2: 0.25, 3: 0.35, 4: 0.40},
-        "cash_mode": "instant_all", "put_delta": 0.50, "tranches": 2, "skip_r34_ret5d_pct": -5.0,
+        "cash_mode": "instant_all", "put_delta": 0.50, "tranches": 2, "skip_r34_ret5d_pct": -6.0,
         "cash_rule": "All Regimes: Instant Buy Shares Immediately (Skip Puts)",
         "cadence": "2-Tranche Staggered (50% Even ISO Weeks / 50% Odd ISO Weeks)",
         "manual_path": "strategies/goog/STRATEGY_MANUAL.md",
         "rules_summary": {
-            "thesis": "Validated across Real Alpaca (29.57% vs 25.36% B&H, 1.07 Sharpe), 5Y (14.35% vs 11.73%), and 10Y Real-Calibrated (23.18% vs 20.70%, 1.22x shares, -34.2% vs -44.6% DD). Running 2 staggered tranches with 10/25/35/40Δ calls, immediate share re-buy, and skipping R3–R4 calls during 5-day panic flushes (Ret5d ≤ -5%) slashes assignment rate to 14.3% and eliminates bottom-tick whipsaws.",
+            "thesis": "Validated across Real Alpaca (30.57% vs 25.36% B&H, 1.11 Sharpe), Cal 5Y (22.86% vs 20.32%), and Cal 10Y (22.94% vs 20.91%, 1.18x shares, -35.3% vs -44.6% DD). Running 2 staggered tranches with 10/25/35/40Δ calls, immediate share re-buy, and skipping R3–R4 calls during 5-day capitulation flushes (Ret5d ≤ -6%) slashes assignment rate to 14.0% while harvesting rich R3–R4 IV on normal pullbacks.",
             "regime_table": [
                 {"regime": "R1 · Super Bull", "condition": "Spot > EMA10 AND EMA10 > EMA30", "call_delta": "10Δ (10 DTE)", "cash_action": "Instant Buy Shares"},
                 {"regime": "R2 · Pullback Bull", "condition": "Spot > EMA30 (not R1)", "call_delta": "25Δ (10 DTE)", "cash_action": "Instant Buy Shares"},
-                {"regime": "R3 · Correction", "condition": "Spot > EMA200 (not R1/R2)", "call_delta": "35Δ (Skip if 5D Ret ≤ -5%)", "cash_action": "Instant Buy Shares"},
-                {"regime": "R4 · Macro Bear", "condition": "Spot ≤ EMA200", "call_delta": "40Δ (Skip if 5D Ret ≤ -5%)", "cash_action": "Instant Buy Shares"},
+                {"regime": "R3 · Correction", "condition": "Spot > EMA200 (not R1/R2)", "call_delta": "35Δ (Skip if 5D Ret ≤ -6%)", "cash_action": "Instant Buy Shares"},
+                {"regime": "R4 · Macro Bear", "condition": "Spot ≤ EMA200", "call_delta": "40Δ (Skip if 5D Ret ≤ -6%)", "cash_action": "Instant Buy Shares"},
             ],
-            "blackout": "0–14 calendar days before earnings (incl. T0; resume Day +1) + Oversold Flush Guard: pause R3–R4 calls when 5-day return ≤ -5%.",
+            "blackout": "0–14 calendar days before earnings (incl. T0; resume Day +1) + Oversold Flush Guard: pause R3–R4 calls when 5-day return ≤ -6%.",
             "execution": "2-Tranche Staggered (Tranche A Even / Tranche B Odd ISO weeks). Limit orders at Alpaca midpoint; 100% of premium reinvested into GOOG shares.",
         },
     },
@@ -111,40 +111,40 @@ TICKER_CONFIGS = [
     {
         "symbol": "MSFT", "key": "msft", "name": "Microsoft Corporation", "sector": "Technology (XLK)",
         "ma_engine": "EMA(10/50/200)", "ma_type": "EMA", "ma_params": (10, 50, 200),
-        "call_deltas": {1: 0.10, 2: 0.30, 3: 0.35, 4: 0.45},
-        "cash_mode": "put", "put_delta": 0.50,
+        "call_deltas": {1: 0.10, 2: 0.30, 3: 0.25, 4: 0.45},
+        "cash_mode": "put", "put_delta": 0.50, "skip_r34_ret5d_pct": -5.0,
         "cash_rule": "All Regimes: 5-DTE 50Δ ATM Put",
         "cadence": "Full 100% Block (10 DTE)",
         "manual_path": "strategies/msft/STRATEGY_MANUAL.md",
         "rules_summary": {
-            "thesis": "EMA(10/50/200) ranked #1 of 9 MA triplets across 5Y (21.3% CAGR) and 10Y (30.1% CAGR) while beating Buy & Hold by +14.8% CAGR on 100% real Alpaca 2024–2026 bars. Real MSFT calls pay +8.5% over BS with 24.5% assignment; 50Δ ATM puts maximize extrinsic yield.",
+            "thesis": "Forensic-upgraded EMA(10/50/200) dominates Baseline across all 3 horizons: Real 2.8Y (12.00% vs 0.58% B&H), Cal 5Y (22.94% vs 11.82%), and Cal 10Y (30.11% vs 21.20%, 1.23 Sharpe, 2.02x shares, -29.5% DD). Widening R3 35Δ→25Δ eliminates MSFT's negative-edge correction whipsaw, while pausing R3–R4 calls on 5-day panic flushes (Ret5d ≤ -5%) avoids bottom-tick 45Δ assignments.",
             "regime_table": [
                 {"regime": "R1 · Super Bull", "condition": "Spot > EMA10 AND EMA10 > EMA50", "call_delta": "10Δ (10 DTE)", "cash_action": "5-DTE 50Δ ATM Put"},
                 {"regime": "R2 · Pullback Bull", "condition": "Spot > EMA50 (not R1)", "call_delta": "30Δ (10 DTE)", "cash_action": "5-DTE 50Δ ATM Put"},
-                {"regime": "R3 · Correction", "condition": "Spot > EMA200 (not R1/R2)", "call_delta": "35Δ (10 DTE)", "cash_action": "5-DTE 50Δ ATM Put"},
-                {"regime": "R4 · Macro Bear", "condition": "Spot ≤ EMA200", "call_delta": "45Δ (10 DTE)", "cash_action": "5-DTE 50Δ ATM Put"},
+                {"regime": "R3 · Correction", "condition": "Spot > EMA200 (not R1/R2)", "call_delta": "25Δ (Skip if 5D Ret ≤ -5%)", "cash_action": "5-DTE 50Δ ATM Put"},
+                {"regime": "R4 · Macro Bear", "condition": "Spot ≤ EMA200", "call_delta": "45Δ (Skip if 5D Ret ≤ -5%)", "cash_action": "5-DTE 50Δ ATM Put"},
             ],
-            "blackout": "0–14 calendar days before earnings (includes Earnings Day T0; resume Day +1).",
+            "blackout": "0–14 calendar days before earnings (incl. T0; resume Day +1) + Oversold Flush Guard: pause R3–R4 calls when 5-day return ≤ -5%.",
             "execution": "Limit orders at Alpaca Bid–Ask midpoint. 100% of collected premium reinvested into MSFT shares.",
         },
     },
     {
         "symbol": "JPM", "key": "jpm", "name": "JPMorgan Chase & Co.", "sector": "Financials (XLF)",
         "ma_engine": "EMA(10/50/200)", "ma_type": "EMA", "ma_params": (10, 50, 200),
-        "call_deltas": {1: 0.15, 2: 0.35, 3: 0.25, 4: 0.30},
-        "cash_mode": "put", "put_delta": 0.55,
-        "cash_rule": "All Regimes: 5-DTE 55Δ Put (or 50Δ ATM)",
+        "call_deltas": {1: 0.15, 2: 0.25, 3: 0.25, 4: 0.30},
+        "cash_mode": "put", "put_delta": 0.50,
+        "cash_rule": "All Regimes: 5-DTE 50Δ ATM Put",
         "cadence": "Full 100% Block (10 DTE)",
         "manual_path": "strategies/jpm/STRATEGY_MANUAL.md",
         "rules_summary": {
-            "thesis": "#1 non-tech diversifier (1.22 Sharpe, +8.05% Real Alpha vs B&H). Widening R3/R4 calls to 25Δ/30Δ eliminates bank relief-bounce whipsaw, while 5-DTE 55Δ puts beat instant share buying by +5.2% CAGR.",
+            "thesis": "Forensic-upgraded #1 non-tech diversifier: widening R2 35Δ→25Δ (fixing 46.7% pullback assignment drag) and switching cash re-entry 55Δ→50Δ ATM Put additively lift CAGR across all 3 horizons — Real 2.8Y (25.29% vs 17.53% B&H, 1.18 Sharpe, 18.3% asgn), Cal 5Y (22.31% vs 15.13%), and Cal 10Y (18.28% vs 12.88%, 1.59x shares) with zero extra parameters.",
             "regime_table": [
-                {"regime": "R1 · Super Bull", "condition": "Spot > EMA10 AND EMA10 > EMA50", "call_delta": "15Δ (10 DTE)", "cash_action": "5-DTE 55Δ Put"},
-                {"regime": "R2 · Pullback Bull", "condition": "Spot > EMA50 (not R1)", "call_delta": "35Δ (10 DTE)", "cash_action": "5-DTE 55Δ Put"},
-                {"regime": "R3 · Correction", "condition": "Spot > EMA200 (not R1/R2)", "call_delta": "25Δ (10 DTE)", "cash_action": "5-DTE 55Δ Put"},
-                {"regime": "R4 · Macro Bear", "condition": "Spot ≤ EMA200", "call_delta": "30Δ (10 DTE)", "cash_action": "5-DTE 55Δ Put"},
+                {"regime": "R1 · Super Bull", "condition": "Spot > EMA10 AND EMA10 > EMA50", "call_delta": "15Δ (10 DTE)", "cash_action": "5-DTE 50Δ ATM Put"},
+                {"regime": "R2 · Pullback Bull", "condition": "Spot > EMA50 (not R1)", "call_delta": "25Δ (10 DTE)", "cash_action": "5-DTE 50Δ ATM Put"},
+                {"regime": "R3 · Correction", "condition": "Spot > EMA200 (not R1/R2)", "call_delta": "25Δ (10 DTE)", "cash_action": "5-DTE 50Δ ATM Put"},
+                {"regime": "R4 · Macro Bear", "condition": "Spot ≤ EMA200", "call_delta": "30Δ (10 DTE)", "cash_action": "5-DTE 50Δ ATM Put"},
             ],
-            "blackout": "0–14 calendar days before earnings (includes T0; resume Day +1). Monitor quarterly ex-dividend dates on ITM calls.",
+            "blackout": "0–14 calendar days before earnings (incl. T0; resume Day +1). Desk safeguard: widen call by -10Δ or roll ITM calls when spanning quarterly ex-dividend date (extrinsic < dividend).",
             "execution": "Limit orders at Alpaca Bid–Ask midpoint. 100% of collected premium reinvested into JPM shares.",
         },
     },
@@ -152,12 +152,12 @@ TICKER_CONFIGS = [
         "symbol": "ISRG", "key": "isrg", "name": "Intuitive Surgical, Inc.", "sector": "Healthcare / MedTech (XLV)",
         "ma_engine": "EMA(10/30/200)", "ma_type": "EMA", "ma_params": (10, 30, 200),
         "call_deltas": {1: 0.00, 2: 0.25, 3: 0.35, 4: 0.45},
-        "cash_mode": "hybrid_r12", "put_delta": 0.50,
+        "cash_mode": "hybrid_r12", "put_delta": 0.50, "tranches": 2,
         "cash_rule": "Hybrid: Instant Buy Shares in R1–R2 | 5-DTE 50Δ ATM Put in R3–R4",
-        "cadence": "Full 100% Block (10 DTE, R1 NoCall)",
+        "cadence": "2-Tranche Staggered (50% Even ISO Weeks / 50% Odd ISO Weeks, R1 NoCall)",
         "manual_path": "strategies/isrg/STRATEGY_MANUAL.md",
         "rules_summary": {
-            "thesis": "#1 Healthcare (XLV) wheel candidate (+14.3% Real Alpha, zero dividend). Turning R1 calls completely OFF (0Δ NoCall) and widening R2 to 25Δ improved Real, 5Y, and 10Y returns simultaneously, paired with Hybrid R1–R2 instant re-buy.",
+            "thesis": "Forensic-upgraded #1 Healthcare (XLV) wheel candidate: splitting into 2 staggered ISO-week tranches (zero curve-fit params) halves MedTech binary whipsaw concentration and boosts all 3 horizons — Real 2.8Y (13.46% vs 0.35% B&H, -28.6% DD), Cal 5Y (13.30% vs 7.15%), and Cal 10Y (22.07% vs 19.02%, 0.86 Sharpe, 1.29x shares).",
             "regime_table": [
                 {"regime": "R1 · Super Bull", "condition": "Spot > EMA10 AND EMA10 > EMA30", "call_delta": "0Δ (NoCall)", "cash_action": "Instant Buy Shares"},
                 {"regime": "R2 · Pullback Bull", "condition": "Spot > EMA30 (not R1)", "call_delta": "25Δ (10 DTE)", "cash_action": "Instant Buy Shares"},
@@ -165,7 +165,7 @@ TICKER_CONFIGS = [
                 {"regime": "R4 · Macro Bear", "condition": "Spot ≤ EMA200", "call_delta": "45Δ (10 DTE)", "cash_action": "5-DTE 50Δ ATM Put"},
             ],
             "blackout": "0–14 calendar days before earnings (includes Earnings Day T0; resume Day +1 — critical +10.5% 5Y CAGR boost).",
-            "execution": "Limit orders at Alpaca Bid–Ask midpoint. 100% of collected premium reinvested into ISRG shares.",
+            "execution": "2-Tranche Staggered (Tranche A Even / Tranche B Odd ISO weeks). Limit orders at Alpaca midpoint; 100% of premium reinvested into ISRG shares.",
         },
     },
 ]
@@ -221,21 +221,43 @@ def _occ_symbol(sym: str, exp_dt: pd.Timestamp, cp: str, strike: float) -> str:
     return f"{sym}{exp_dt.strftime('%y%m%d')}{cp}{int(round(strike * 1000)):08d}"
 
 
+NVDA_SPLIT_DATE = pd.Timestamp("2024-06-10")
+
+
 def _fetch_real_bar(client, sym: str, entry_dt: pd.Timestamp, exp_dt: pd.Timestamp, cp: str, target_k: float):
-    step = 2.5 if target_k < 300 else 5.0
-    k_base = round(target_k / step) * step
-    ckey = (sym, entry_dt.strftime("%Y-%m-%d"), exp_dt.strftime("%Y-%m-%d"), cp, k_base)
+    # Handle NVDA 10-for-1 split on 2024-06-10: pre-split Alpaca OCC bars use 10x nominal strikes & 10x prices
+    is_nvda_presplit = (sym == "NVDA") and (entry_dt < NVDA_SPLIT_DATE)
+    scale = 10.0 if is_nvda_presplit else 1.0
+    tgt_nom = target_k * scale
+
+    if is_nvda_presplit:
+        step = 10.0 if tgt_nom >= 500 else 5.0
+    else:
+        step = 2.5 if tgt_nom < 300 else 5.0
+    k_base_nom = round(tgt_nom / step) * step
+    ckey = (sym, entry_dt.strftime("%Y-%m-%d"), exp_dt.strftime("%Y-%m-%d"), cp, round(k_base_nom, 2), is_nvda_presplit)
     if ckey in _OPT_CACHE:
         return _OPT_CACHE[ckey]
 
     cand_strikes = []
-    for kc in [k_base, round(target_k / 5.0) * 5.0, k_base + step, k_base - step, round(target_k / 2.5) * 2.5]:
-        if kc > 0 and kc not in cand_strikes:
-            cand_strikes.append(kc)
+    if is_nvda_presplit:
+        raw_cands = [k_base_nom, k_base_nom + step, k_base_nom - step]
+        for stp in (10.0, 20.0, 25.0, 5.0):
+            kb = round(tgt_nom / stp) * stp
+            raw_cands.extend([kb, kb + stp, kb - stp])
+        for kc in raw_cands:
+            kc_r = round(float(kc), 2)
+            if kc_r > 0 and kc_r not in cand_strikes:
+                cand_strikes.append(kc_r)
+        cand_strikes = sorted(cand_strikes, key=lambda x: abs(x - tgt_nom))[:8]
+    else:
+        for kc in [k_base_nom, round(tgt_nom / 5.0) * 5.0, k_base_nom + step, k_base_nom - step, round(tgt_nom / 2.5) * 2.5]:
+            if kc > 0 and kc not in cand_strikes:
+                cand_strikes.append(kc)
     cand_exps = [exp_dt, exp_dt - pd.Timedelta(days=1)]
     syms = [_occ_symbol(sym, e, cp, k) for e in cand_exps for k in cand_strikes]
 
-    res = (None, k_base, syms[0])
+    res = (None, round(k_base_nom / scale, 4), syms[0])
     if client is not None:
         try:
             req = OptionBarsRequest(
@@ -255,9 +277,9 @@ def _fetch_real_bar(client, sym: str, entry_dt: pd.Timestamp, exp_dt: pd.Timesta
                         best_i = int(np.argmin(diffs))
                         if diffs[best_i] <= 2:
                             row = sub.iloc[best_i]
-                            px = float(row["vwap"]) if ("vwap" in row and pd.notna(row["vwap"]) and row["vwap"] > 0) else float(row["close"])
-                            k_m = int(s_occ[-8:]) / 1000.0
-                            res = (px, k_m, s_occ)
+                            px_nom = float(row["vwap"]) if ("vwap" in row and pd.notna(row["vwap"]) and row["vwap"] > 0) else float(row["close"])
+                            k_nom = int(s_occ[-8:]) / 1000.0
+                            res = (px_nom / scale, k_nom / scale, s_occ)
                             break
         except Exception:
             pass
@@ -731,7 +753,7 @@ def _fetch_live_snapshot(client, cfg: dict) -> dict:
                 f"Sell {sym} ${live_call['strike']:.2f} Call · Exp {live_call['expiry']} ({live_call['dte']}d) @ ${live_call['mid']:.2f} Mid"
                 if live_call else f"Sell 10-DTE {int(active_cd*100)}Δ Call"
             ),
-            "detail": f"Target {int(active_cd*100)}Δ 10-DTE Call · {('Tranche A (Even Week)' if iso_week % 2 == 0 else 'Tranche B (Odd Week)') if sym == 'GOOG' else 'Full 100% Block'}",
+            "detail": f"Target {int(active_cd*100)}Δ 10-DTE Call · {('Tranche A (Even Week)' if iso_week % 2 == 0 else 'Tranche B (Odd Week)') if cfg.get('tranches', 1) == 2 else 'Full 100% Block'}",
             "option": live_call,
         }
 
@@ -769,10 +791,10 @@ def _fetch_live_snapshot(client, cfg: dict) -> dict:
         "regime_label": REGIME_LABELS.get(regime, f"Regime {regime}"),
         "regime_reason": regime_reason,
         "active_call_delta": active_cd,
-        "active_call_label": "BLACKOUT (0Δ)" if in_blk else ("NoCall (0Δ)" if active_cd == 0 else f"{int(active_cd * 100)}Δ Call (10 DTE)"),
+        "active_call_label": "BLACKOUT (0Δ)" if in_blk else ("FLUSH GUARD (0Δ)" if in_flush_guard else ("NoCall (0Δ)" if active_cd == 0 else f"{int(active_cd * 100)}Δ Call (10 DTE)")),
         "cash_reentry_rule": cfg["cash_rule"],
         "cadence": cfg["cadence"],
-        "active_tranche": ("Tranche A (Even ISO Week)" if iso_week % 2 == 0 else "Tranche B (Odd ISO Week)") if sym == "GOOG" else "Full Block",
+        "active_tranche": ("Tranche A (Even ISO Week)" if iso_week % 2 == 0 else "Tranche B (Odd ISO Week)") if cfg.get("tranches", 1) == 2 else "Full Block",
         "earnings": {"next_date": next_earn, "days_to_earnings": days_to_earn, "in_blackout": in_blk, "rule": "0–14d Pre-Earnings Blackout (incl. T0, Resume Day +1)"},
         "directives": {"if_in_cash": cash_directive, "if_in_shares": share_directive},
         "positions": positions,

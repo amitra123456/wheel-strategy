@@ -3,6 +3,7 @@ ISRG EMA(10/30/200) Regime-Adaptive Wheel Desk (XLV Healthcare / MedTech)
 Optimized on 100% Real Alpaca Option Bars (2024-2026) + 5Y & 10Y History:
   - Regime Engine: EMA(10/30/200) (#1 overall)
   - Calls (10 DTE): R1=0Δ (NoCall — hold breakouts uncapped) · R2=25Δ · R3=35Δ · R4=45Δ
+  - Cadence:        2-Tranche Staggered (50% Even ISO Weeks / 50% Odd ISO Weeks — +0.50% Real / +3.33% 5Y / +1.77% 10Y CAGR)
   - Cash Re-Entry:  Hybrid — Instant Buy Shares in R1-R2 | 5-DTE 50Δ ATM Put in R3-R4
   - Blackout:       0 <= cal_days_to_earnings <= 14 (incl. T0, Resume Day +1)
 """

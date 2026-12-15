@@ -65,3 +65,13 @@ Evaluate daily using `Spot`, `EMA10`, `EMA30`, and `EMA200`:
    * **Shares:** If `R1`, **hold uncapped (`0Δ`)**; if `R2–R4` and not in blackout, sell 10-DTE call at `★ TARGET` (`25Δ / 35Δ / 45Δ`).
    * **Cash:** **Instant Buy Shares** if `R1–R2`; sell **5-DTE `50Δ` ATM Put** if `R3–R4`.
 5. Reinvest collected premium into ISRG shares.
+
+---
+
+## Forensic 10-Year Real-Calibrated Upgrade (2026-12-15)
+- **Change:** Switched from `1-Tranche` to **`2-Tranche Staggered (50% Even ISO Weeks / 50% Odd ISO Weeks)`** keeping `EMA(10/30/200)`, `0(NoCall)/25/35/45Δ`, `Hybrid R1–R2 (50Δ Put R3–R4)`, and `0–14d` blackout unchanged (zero curve-fit parameters).
+- **Root Cause Fixed:** Halves single-expiry MedTech binary whipsaw concentration across R2–R4 while preserving full R4 high-IV premium harvests.
+- **Verified 3-Horizon Lift:**
+  - **Real 2.8Y (`2024–2026`):** `12.96%` → **`13.46%` CAGR** (`+0.50%`, `0.60` Sharpe, `-28.60%` vs `-31.96%` DD)
+  - **Cal 5Y (`2021–2026`):** `9.97%` → **`13.30%` CAGR** (`+3.33%`, `0.59` Sharpe, `1.39x` shares)
+  - **Cal 10Y (`2017–2026`):** `20.30%` → **`22.07%` CAGR** (`+1.77%`, `0.86` Sharpe, `1.29x` shares)

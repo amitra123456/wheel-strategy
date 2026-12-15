@@ -32,14 +32,15 @@ ONEDRIVE_DATA_DIR = DATA_DIR
 DOCS_DATA_DIR = DATA_DIR
 
 SYMBOL = "MSFT"
-CALL_DELTA_BY_REGIME = {1: 0.10, 2: 0.30, 3: 0.35, 4: 0.45}
+CALL_DELTA_BY_REGIME = {1: 0.10, 2: 0.30, 3: 0.25, 4: 0.45}
 PUT_TARGET_DELTA = 0.50  # 5-DTE 50Δ ATM Put (#1 on 100% Real Alpaca 2024-2026)
+SKIP_R34_RET5D_PCT = -5.0  # Oversold Flush Guard: pause R3-R4 calls when 5D Ret <= -5%
 
 REGIME_META = {
     1: ("Regime 1: Super Bull", "#10b981", "Spot > EMA10 > EMA50 — Sell 10Δ Call (10 DTE) to ride upside"),
     2: ("Regime 2: Pullback Bull", "#3b82f6", "Spot > EMA50 (below EMA10) — Sell 30Δ Call (10 DTE)"),
-    3: ("Regime 3: Correction", "#f59e0b", "Spot > EMA200 (below EMA50) — Sell 35Δ Call (10 DTE)"),
-    4: ("Regime 4: Macro Bear", "#ef4444", "Spot ≤ EMA200 — Sell 45Δ Call (10 DTE) for max cushion"),
+    3: ("Regime 3: Correction", "#f59e0b", "Spot > EMA200 (below EMA50) — Sell 25Δ Call (10 DTE; Skip if 5D Ret ≤ -5%)"),
+    4: ("Regime 4: Macro Bear", "#ef4444", "Spot ≤ EMA200 — Sell 45Δ Call (10 DTE; Skip if 5D Ret ≤ -5%)"),
 }
 
 

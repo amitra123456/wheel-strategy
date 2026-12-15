@@ -2,9 +2,9 @@
 JPM EMA(10/50/200) Regime-Adaptive Wheel Desk (XLF Financials)
 Optimized on 100% Real Alpaca Option Bars (2024-2026) + 5Y & 10Y History:
   - Regime Engine: EMA(10/50/200) (#1 on Real, 5Y & 10Y)
-  - Calls (10 DTE): R1=15Δ · R2=35Δ · R3=25Δ · R4=30Δ (fixes R4 bear whipsaw)
-  - Cash (5 DTE):   55Δ Put (or 50Δ ATM — beats Instant Buy by +5.2% CAGR)
-  - Blackout:       0 <= cal_days_to_earnings <= 14 (incl. T0, Resume Day +1)
+  - Calls (10 DTE): R1=15Δ · R2=25Δ · R3=25Δ · R4=30Δ (forensic-upgraded R2 35Δ→25Δ fixes 46.7% pullback drag)
+  - Cash (5 DTE):   50Δ ATM Put (upgraded from 55Δ — +3.18% Real / +3.09% 5Y / +2.36% 10Y CAGR)
+  - Blackout:       0 <= cal_days_to_earnings <= 14 (incl. T0, Resume Day +1) + Ex-Div -10Δ desk check
 """
 
 import json
@@ -27,12 +27,12 @@ FORECAST_FILE = DATA_DIR / "jpm_2week_forecast.json"
 OPT_FILE = DATA_DIR / "jpm_deep_optimizer.json"
 
 SYMBOL = "JPM"
-CALL_DELTA_BY_REGIME = {1: 0.15, 2: 0.35, 3: 0.25, 4: 0.30}
-PUT_TARGET_DELTA = 0.55
+CALL_DELTA_BY_REGIME = {1: 0.15, 2: 0.25, 3: 0.25, 4: 0.30}
+PUT_TARGET_DELTA = 0.50
 
 REGIME_META = {
     1: ("Regime 1: Super Bull", "#10b981", "Spot > EMA10 > EMA50 — Sell 15Δ Call (10 DTE)"),
-    2: ("Regime 2: Pullback Bull", "#3b82f6", "Spot > EMA50 (below EMA10) — Sell 35Δ Call (10 DTE — Core Income)"),
+    2: ("Regime 2: Pullback Bull", "#3b82f6", "Spot > EMA50 (below EMA10) — Sell 25Δ Call (10 DTE — Widened from 35Δ)"),
     3: ("Regime 3: Correction", "#f59e0b", "Spot > EMA200 (below EMA50) — Sell 25Δ Call (10 DTE — Whipsaw Guard)"),
     4: ("Regime 4: Macro Bear", "#ef4444", "Spot ≤ EMA200 — Sell 30Δ Call (10 DTE — Protects Bank Relief Bounces)"),
 }
