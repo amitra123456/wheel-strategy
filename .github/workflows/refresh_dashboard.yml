@@ -1,0 +1,48 @@
+name: Refresh Wheel Dashboard JSON (Vercel Feed)
+
+on:
+  schedule:
+    # Mon-Fri at 14:15 UTC (9:15 AM ET) and 21:30 UTC (4:30 PM ET)
+    - cron: "15 14 * * 1-5"
+    - cron: "30 21 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Export standardized dashboard_state.json for Vercel UI
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          APCA_API_BASE_URL: ${{ secrets.APCA_API_BASE_URL }}
+        run: python export_dashboard_json.py
+
+      - name: Commit updated dashboard JSON if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/dashboard_state.json
+          if git diff --staged --quiet; then
+            echo "No dashboard changes to commit."
+          else
+            git commit -m "chore(data): auto-refresh Vercel dashboard_state.json"
+            git push
+          fi
