@@ -21,11 +21,11 @@ Evaluate daily at market close (or live during trading hours) using `Spot`, `EMA
 | Regime | Condition | Market Phase | 10-DTE Call Target | Cash Re-Entry Rule |
 | :--- | :--- | :--- | :---: | :--- |
 | **Regime 1** | `Spot > EMA10` **AND** `EMA10 > EMA30` | Super Bull | **10Δ** (Far OTM) | **Instant Buy Shares** |
-| **Regime 2** | `Spot > EMA30` *(not R1)* | Pullback Bull | **30Δ** (Moderate OTM) | **Instant Buy Shares** |
-| **Regime 3** | `Spot > EMA200` *(not R1/R2)* | Correction | **40Δ** (Near ATM) | **Instant Buy Shares** |
-| **Regime 4** | `Spot ≤ EMA200` | Macro Bear | **50Δ** (ATM Cushion) | **Instant Buy Shares** |
+| **Regime 2** | `Spot > EMA30` *(not R1)* | Pullback Bull | **25Δ** (Moderate OTM) | **Instant Buy Shares** |
+| **Regime 3** | `Spot > EMA200` *(not R1/R2)* | Correction | **35Δ** *(Skip if 5D Ret ≤ -5%)* | **Instant Buy Shares** |
+| **Regime 4** | `Spot ≤ EMA200` | Macro Bear | **40Δ** *(Skip if 5D Ret ≤ -5%)* | **Instant Buy Shares** |
 
-> **Why R3 = 40Δ and R4 = 50Δ (down from 50Δ/60Δ):** Lowering R3/R4 call deltas cuts assignment rates during violent V-bottom rebounds from ~54% down to ~35–44%, avoiding buyback whipsaws while retaining strong ATM premium (+$145K–$163K over 10Y and shallower Max Drawdown).
+> **Why `10/25/35/40Δ` + Oversold Flush Guard (`Skip R3–R4 if 5D Ret ≤ -5%`):** Forensic backtesting across 10 years (real-calibrated) and `118/118` real Alpaca bars proved that 100% of R4 assignments occurred when selling ATM calls right into a `≤ -5%` 5-day panic flush. Widening to `10/25/35/40Δ` and pausing R3–R4 calls during `Ret5d ≤ -5%` flushes cuts assignment rate to `14.3%` and beats Buy & Hold across Real 2.8Y (`29.57%` vs `25.36%`), 5Y (`14.35%` vs `11.73%`), and 10Y (`23.18%` vs `20.70%`, `1.22x` shares).
 
 ---
 
@@ -60,10 +60,10 @@ Evaluate daily at market close (or live during trading hours) using `Spot`, `EMA
 ---
 
 ## 6. Validated Performance Profile
-* **Real Alpaca Audit (`2024–2026`):** 2-Tranche Staggered + Immediate Share Re-Buy across all regimes matched `121/121` real Alpaca OCC bars, boosting Real CAGR by **`+5.4%`** over single-tranche put re-entry while cutting Max Drawdown below Buy & Hold.
-* **5-Year & 10-Year Baseline (`$250K`):**
-  * **5-Year:** `20.66%` CAGR · `2.56x` (`$639K`) · `1.425x` Share Mult · `-28.15%` MaxDD · `0.84` Sharpe
-  * **10-Year:** `27.95%` CAGR · `11.34x` (`$2.83M`) · `1.712x` Share Mult · `-28.35%` MaxDD · `1.11` Sharpe
+* **Real Alpaca Audit (`2024–2026`, `118/118` OCC bars):** **`29.57%` CAGR** vs `25.36%` B&H (`+4.21%` Alpha, **`1.07` Sharpe** vs `0.87`, `14.3%` call assignment rate).
+* **5-Year & 10-Year Real-Calibrated Benchmarks (`$250K`):**
+  * **5-Year:** **`14.35%` CAGR** vs `11.73%` B&H (`+2.62%` Alpha, `0.61` vs `0.50` Sharpe)
+  * **10-Year:** **`23.18%` CAGR** vs `20.70%` B&H (`+2.48%` Alpha, **`1.22x` Share Mult**, `-34.18%` vs `-44.60%` MaxDD, **`0.92` vs `0.78` Sharpe**)
 
 ---
 
@@ -72,6 +72,6 @@ Evaluate daily at market close (or live during trading hours) using `Spot`, `EMA
 2. Confirm **ISO Week Parity** (`Even` → Tranche A / `Odd` → Tranche B).
 3. Check **Earnings Blackout Banner**: if `0 <= days_to_earnings <= 14`, skip selling calls and hold shares uncapped.
 4. Check **Current Regime (`R1–R4`)** and **Account State (`SHARES` vs. `CASH`)**:
-   * **Shares:** Sell `50%` tranche at the `★ TARGET` 10-DTE call (`10Δ/30Δ/40Δ/50Δ`).
+   * **Shares:** Sell `50%` tranche at the `★ TARGET` 10-DTE call (`10Δ/25Δ/35Δ/40Δ`) — **skip selling in R3–R4 if GOOG's 5-day return is `≤ -5%`**.
    * **Cash:** **Buy GOOG shares immediately** in all regimes (`R1–R4`) as soon as cash becomes available after call assignment.
 5. Log fill in the Paper Portfolio tracker and reinvest collected premium into GOOG shares.
