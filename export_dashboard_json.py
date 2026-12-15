@@ -527,7 +527,7 @@ def _simulate_real_alpaca_ledger(client, sym: str, hist: pd.DataFrame, reg_arr: 
                 if tr["st"] == "SHARES" and tr["ot"] is None and not in_blk[i] and not flush_skip:
                     cd = cfg["call_deltas"].get(reg, 0.40)
                     if cd > 0:
-                        exp_dt = _tranche_friday(dates[i], 11, tr["parity"] if n_tranches == 2 else None)
+                        exp_dt = _tranche_friday(dates[i], 8 if n_tranches == 2 else 11, tr["parity"] if n_tranches == 2 else None)
                         T_est = max(7, (exp_dt - dates[i]).days) / 365.0
                         K_tgt = _strike_call(s, T_est, r, iv, cd)
                         real_px, k_m, occ = _fetch_real_bar(client, sym, dates[i], exp_dt, "C", K_tgt)
