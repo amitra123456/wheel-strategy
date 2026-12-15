@@ -2,25 +2,25 @@
   "schema_version": "2.0",
   "strategy_id": "wheel-strategy",
   "repo": "https://github.com/amitra123456/wheel-strategy",
-  "generated_at_utc": "2026-12-15T20:46:10Z",
+  "generated_at_utc": "2026-12-15T22:33:23Z",
   "ticker_count": 6,
   "tickers": [
     {
       "symbol": "GOOG",
       "name": "Alphabet Inc.",
       "sector": "Communication Services (XLC)",
-      "spot": 260.06,
-      "day_chg_pct": -1.71,
-      "hv20_pct": 43.0,
+      "spot": 258.92,
+      "day_chg_pct": -2.14,
+      "hv20_pct": 43.2,
       "ma_engine": "EMA(10/30/200)",
       "ma_levels": {
-        "EMA10": 271.91,
-        "EMA30": 283.65,
-        "EMA200": 314.92
+        "EMA10": 271.7,
+        "EMA30": 283.58,
+        "EMA200": 314.91
       },
       "regime": 4,
       "regime_label": "Regime 4: Macro Bear",
-      "regime_reason": "Spot ($260.06) \u2264 EMA200 ($314.92)",
+      "regime_reason": "Spot ($258.92) \u2264 EMA200 ($314.91)",
       "active_call_delta": 0.5,
       "active_call_label": "50\u0394 Call (10 DTE)",
       "cash_reentry_rule": "Hybrid: Instant Buy Shares in R1\u2013R2 | 5-DTE 50\u0394 ATM Put in R3\u2013R4",
@@ -35,35 +35,35 @@
       "directives": {
         "if_in_cash": {
           "action": "SELL_PUT",
-          "headline": "Sell GOOG $260.00 Put \u00b7 Exp 2026-12-18 (3d) @ $4.40 Mid",
+          "headline": "Sell GOOG $260.00 Put \u00b7 Exp 2026-12-18 (3d) @ $5.10 Mid",
           "detail": "Target 50\u0394 5-DTE Put (Hybrid: Instant Buy Shares in R1\u2013R2 | 5-DTE 50\u0394 ATM Put in R3\u2013R4)",
           "option": {
             "strike": 260.0,
             "expiry": "2026-12-18",
             "dte": 3,
-            "bid": 4.35,
-            "ask": 4.45,
-            "mid": 4.4,
-            "delta": 0.49,
-            "iv_pct": 47.8,
-            "ann_yield_pct": 205.9,
+            "bid": 4.95,
+            "ask": 5.25,
+            "mid": 5.1,
+            "delta": 0.53,
+            "iv_pct": 49.3,
+            "ann_yield_pct": 238.7,
             "source": "ALPACA"
           }
         },
         "if_in_shares": {
           "action": "SELL_CALL",
-          "headline": "Sell GOOG $262.50 Call \u00b7 Exp 2026-12-31 (16d) @ $7.72 Mid",
+          "headline": "Sell GOOG $260.00 Call \u00b7 Exp 2026-12-31 (16d) @ $8.28 Mid",
           "detail": "Target 50\u0394 10-DTE Call \u00b7 Tranche B (Odd Week)",
           "option": {
-            "strike": 262.5,
+            "strike": 260.0,
             "expiry": "2026-12-31",
             "dte": 16,
-            "bid": 7.2,
-            "ask": 8.25,
-            "mid": 7.72,
-            "delta": 0.48,
-            "iv_pct": 39.6,
-            "ann_yield_pct": 67.8,
+            "bid": 8.0,
+            "ask": 8.55,
+            "mid": 8.28,
+            "delta": 0.51,
+            "iv_pct": 39.5,
+            "ann_yield_pct": 72.9,
             "source": "ALPACA"
           }
         }
@@ -74,10 +74,10 @@
         "stock": {
           "shares": 1496.22,
           "avg_cost": 282.5,
-          "spot": 260.06,
-          "market_value": 389106.37,
-          "pnl_usd": -33575.13,
-          "pnl_pct": -7.94
+          "spot": 258.92,
+          "market_value": 387400.7,
+          "pnl_usd": -35280.8,
+          "pnl_pct": -8.35
         },
         "option": {
           "type": "CALL",
@@ -87,14 +87,14 @@
           "contracts": 14,
           "entry_date": "2026-12-11",
           "entry_px": 5.91,
-          "mark_px": 5.16,
-          "pnl_usd": 1048.24,
-          "pnl_pct": 12.7,
+          "mark_px": 4.76,
+          "pnl_usd": 1605.26,
+          "pnl_pct": 19.4,
           "source": "ALPACA"
         },
-        "total_equity": 380466.32,
-        "total_pnl_usd": 130466.32,
-        "total_pnl_pct": 52.19,
+        "total_equity": 379373.37,
+        "total_pnl_usd": 129373.37,
+        "total_pnl_pct": 51.75,
         "total_premium_collected": 267733.0,
         "alpaca_matched": 64,
         "total_closed_trades": 64
@@ -281,24 +281,24 @@
           "prem_usd": 390.0
         },
         {
-          "entry_date": "2026-07-23",
-          "expiry": "2026-08-07",
-          "type": "CALL",
-          "occ": "GOOG260807C00330000",
-          "regime": 3,
-          "delta_target": 40,
-          "entry_spot": 318.34,
-          "strike": 330.0,
-          "contracts": 14,
-          "entry_px": 4.96,
-          "bs_px": 7.4,
-          "source": "ALPACA",
+          "entry_date": "2026-08-06",
           "exit_date": "2026-08-06",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 1,342 GOOG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 356.62,
           "exit_spot": 356.62,
-          "assigned": true,
-          "outcome": "ASSIGNED",
-          "net_pnl_usd": -30324.0,
-          "prem_usd": 6944.0
+          "strike": 356.62,
+          "contracts": 1342,
+          "entry_px": 356.62,
+          "bs_px": 356.62,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 1,342 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
         }
       ],
       "historical_trades": [
@@ -483,6 +483,26 @@
           "prem_usd": 390.0
         },
         {
+          "entry_date": "2026-08-06",
+          "exit_date": "2026-08-06",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 1,342 GOOG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 356.62,
+          "exit_spot": 356.62,
+          "strike": 356.62,
+          "contracts": 1342,
+          "entry_px": 356.62,
+          "bs_px": 356.62,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 1,342 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
+        },
+        {
           "entry_date": "2026-07-23",
           "expiry": "2026-08-07",
           "type": "CALL",
@@ -601,6 +621,26 @@
           "outcome": "EXPIRED OTM",
           "net_pnl_usd": 338.0,
           "prem_usd": 338.0
+        },
+        {
+          "entry_date": "2026-04-20",
+          "exit_date": "2026-04-20",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 1,367 GOOG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 335.4,
+          "exit_spot": 335.4,
+          "strike": 335.4,
+          "contracts": 1367,
+          "entry_px": 335.4,
+          "bs_px": 335.4,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 1,367 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
         },
         {
           "entry_date": "2026-04-06",
@@ -723,6 +763,26 @@
           "prem_usd": 3978.0
         },
         {
+          "entry_date": "2026-01-13",
+          "exit_date": "2026-01-13",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 1,393 GOOG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 336.43,
+          "exit_spot": 336.43,
+          "strike": 336.43,
+          "contracts": 1393,
+          "entry_px": 336.43,
+          "bs_px": 336.43,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 1,393 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
+        },
+        {
           "entry_date": "2025-12-29",
           "expiry": "2026-01-09",
           "type": "CALL",
@@ -781,6 +841,26 @@
           "outcome": "EXPIRED OTM",
           "net_pnl_usd": 1105.0,
           "prem_usd": 1105.0
+        },
+        {
+          "entry_date": "2025-11-28",
+          "exit_date": "2025-11-28",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 1,384 GOOG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 320.12,
+          "exit_spot": 320.12,
+          "strike": 320.12,
+          "contracts": 1384,
+          "entry_px": 320.12,
+          "bs_px": 320.12,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 1,384 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
         },
         {
           "entry_date": "2025-11-13",
@@ -883,6 +963,26 @@
           "prem_usd": 406.0
         },
         {
+          "entry_date": "2025-09-05",
+          "exit_date": "2025-09-05",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 1,485 GOOG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 235.17,
+          "exit_spot": 235.17,
+          "strike": 235.17,
+          "contracts": 1485,
+          "entry_px": 235.17,
+          "bs_px": 235.17,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 1,485 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
+        },
+        {
           "entry_date": "2025-08-21",
           "expiry": "2025-09-05",
           "type": "CALL",
@@ -941,6 +1041,26 @@
           "outcome": "EXPIRED OTM",
           "net_pnl_usd": 3168.0,
           "prem_usd": 3168.0
+        },
+        {
+          "entry_date": "2025-07-09",
+          "exit_date": "2025-07-09",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 1,643 GOOG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 177.66,
+          "exit_spot": 177.66,
+          "strike": 177.66,
+          "contracts": 1643,
+          "entry_px": 177.66,
+          "bs_px": 177.66,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 1,643 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
         },
         {
           "entry_date": "2025-06-24",
@@ -1003,6 +1123,26 @@
           "prem_usd": 592.0
         },
         {
+          "entry_date": "2025-05-23",
+          "exit_date": "2025-05-23",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 1,694 GOOG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 169.59,
+          "exit_spot": 169.59,
+          "strike": 169.59,
+          "contracts": 1694,
+          "entry_px": 169.59,
+          "bs_px": 169.59,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 1,694 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
+        },
+        {
           "entry_date": "2025-05-09",
           "expiry": "2025-05-23",
           "type": "CALL",
@@ -1041,6 +1181,26 @@
           "outcome": "EXPIRED OTM",
           "net_pnl_usd": 1785.0,
           "prem_usd": 1785.0
+        },
+        {
+          "entry_date": "2025-04-25",
+          "exit_date": "2025-04-25",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 1,729 GOOG",
+          "regime": 2,
+          "delta_target": 100,
+          "entry_spot": 163.85,
+          "exit_spot": 163.85,
+          "strike": 163.85,
+          "contracts": 1729,
+          "entry_px": 163.85,
+          "bs_px": 163.85,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 1,729 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
         },
         {
           "entry_date": "2025-04-17",
@@ -1223,6 +1383,26 @@
           "prem_usd": 992.0
         },
         {
+          "entry_date": "2024-12-12",
+          "exit_date": "2024-12-12",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 1,636 GOOG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 193.63,
+          "exit_spot": 193.63,
+          "strike": 193.63,
+          "contracts": 1636,
+          "entry_px": 193.63,
+          "bs_px": 193.63,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 1,636 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
+        },
+        {
           "entry_date": "2024-11-27",
           "expiry": "2024-12-13",
           "type": "CALL",
@@ -1321,6 +1501,26 @@
           "outcome": "EXPIRED OTM",
           "net_pnl_usd": 1972.0,
           "prem_usd": 1972.0
+        },
+        {
+          "entry_date": "2024-09-26",
+          "exit_date": "2024-09-26",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 1,719 GOOG",
+          "regime": 2,
+          "delta_target": 100,
+          "entry_spot": 163.83,
+          "exit_spot": 163.83,
+          "strike": 163.83,
+          "contracts": 1719,
+          "entry_px": 163.83,
+          "bs_px": 163.83,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 1,719 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
         },
         {
           "entry_date": "2024-09-12",
@@ -1443,6 +1643,26 @@
           "prem_usd": 731.0
         },
         {
+          "entry_date": "2024-06-25",
+          "exit_date": "2024-06-25",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 1,701 GOOG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 185.58,
+          "exit_spot": 185.58,
+          "strike": 185.58,
+          "contracts": 1701,
+          "entry_px": 185.58,
+          "bs_px": 185.58,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 1,701 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
+        },
+        {
           "entry_date": "2024-06-10",
           "expiry": "2024-06-21",
           "type": "CALL",
@@ -1543,6 +1763,26 @@
           "prem_usd": 240.0
         },
         {
+          "entry_date": "2024-04-01",
+          "exit_date": "2024-04-01",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 1,695 GOOG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 156.5,
+          "exit_spot": 156.5,
+          "strike": 156.5,
+          "contracts": 1695,
+          "entry_px": 156.5,
+          "bs_px": 156.5,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 1,695 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
+        },
+        {
           "entry_date": "2024-03-15",
           "expiry": "2024-03-29",
           "type": "CALL",
@@ -1563,6 +1803,26 @@
           "prem_usd": 2592.0
         },
         {
+          "entry_date": "2024-03-15",
+          "exit_date": "2024-03-15",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 1,811 GOOG",
+          "regime": 2,
+          "delta_target": 100,
+          "entry_spot": 142.17,
+          "exit_spot": 142.17,
+          "strike": 142.17,
+          "contracts": 1811,
+          "entry_px": 142.17,
+          "bs_px": 142.17,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 1,811 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
+        },
+        {
           "entry_date": "2024-03-01",
           "expiry": "2024-03-15",
           "type": "CALL",
@@ -1581,19 +1841,39 @@
           "outcome": "ASSIGNED",
           "net_pnl_usd": 0.0,
           "prem_usd": 3906.0
+        },
+        {
+          "entry_date": "2024-03-01",
+          "exit_date": "2024-03-01",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 1,811 GOOG",
+          "regime": 3,
+          "delta_target": 100,
+          "entry_spot": 138.08,
+          "exit_spot": 138.08,
+          "strike": 138.08,
+          "contracts": 1811,
+          "entry_px": 138.08,
+          "bs_px": 138.08,
+          "assigned": false,
+          "outcome": "BOUGHT 1,811 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
         }
       ],
       "equity_metrics": {
         "window": "Real Alpaca (2024\u20132026)",
         "init_cash": 250000.0,
-        "wheel_final": 380466.0,
-        "bh_final": 470850.0,
-        "wheel_cagr_pct": 16.3,
-        "bh_cagr_pct": 25.56,
-        "wheel_dd_pct": -30.27,
-        "bh_dd_pct": -34.83,
+        "wheel_final": 379373.0,
+        "bh_final": 468786.0,
+        "wheel_cagr_pct": 16.17,
+        "bh_cagr_pct": 25.36,
+        "wheel_dd_pct": -30.47,
+        "bh_dd_pct": -35.11,
         "wheel_sharpe": 0.72,
-        "share_mult": 0.808
+        "share_mult": 0.809
       },
       "equity_curve": [
         {
@@ -2768,8 +3048,8 @@
         },
         {
           "date": "2026-12-15",
-          "wheel": 380466.0,
-          "bh": 470850.0
+          "wheel": 379373.0,
+          "bh": 468786.0
         }
       ],
       "forecast_summary": {
@@ -2821,19 +3101,19 @@
       "symbol": "AMZN",
       "name": "Amazon.com, Inc.",
       "sector": "Consumer Discretionary (XLY)",
-      "spot": 252.47,
-      "day_chg_pct": -0.78,
-      "hv20_pct": 38.0,
+      "spot": 250.87,
+      "day_chg_pct": -1.41,
+      "hv20_pct": 38.1,
       "ma_engine": "EMA(10/50/150) + SMA(180)",
       "ma_levels": {
-        "EMA10": 254.54,
-        "EMA50": 255.95,
-        "EMA150": 251.82,
-        "SMA180": 253.39
+        "EMA10": 254.25,
+        "EMA50": 255.89,
+        "EMA150": 251.8,
+        "SMA180": 253.38
       },
-      "regime": 3,
-      "regime_label": "Regime 3: Correction",
-      "regime_reason": "Spot ($252.47) > EMA150 ($251.82) but \u2264 EMA50 ($255.95)",
+      "regime": 5,
+      "regime_label": "Regime 4B: Macro Bear",
+      "regime_reason": "Spot ($250.87) < SMA180 ($253.38)",
       "active_call_delta": 0.25,
       "active_call_label": "25\u0394 Call (10 DTE)",
       "cash_reentry_rule": "All Regimes: 5-DTE 50\u0394 ATM Put",
@@ -2848,35 +3128,35 @@
       "directives": {
         "if_in_cash": {
           "action": "SELL_PUT",
-          "headline": "Sell AMZN $252.50 Put \u00b7 Exp 2026-12-21 (6d) @ $4.82 Mid",
+          "headline": "Sell AMZN $252.50 Put \u00b7 Exp 2026-12-21 (6d) @ $5.57 Mid",
           "detail": "Target 50\u0394 5-DTE Put (All Regimes: 5-DTE 50\u0394 ATM Put)",
           "option": {
             "strike": 252.5,
             "expiry": "2026-12-21",
             "dte": 6,
-            "bid": 4.6,
-            "ask": 5.05,
-            "mid": 4.82,
-            "delta": 0.49,
-            "iv_pct": 38.0,
-            "ann_yield_pct": 116.2,
+            "bid": 5.3,
+            "ask": 5.85,
+            "mid": 5.57,
+            "delta": 0.54,
+            "iv_pct": 38.4,
+            "ann_yield_pct": 134.3,
             "source": "ALPACA"
           }
         },
         "if_in_shares": {
           "action": "SELL_CALL",
-          "headline": "Sell AMZN $265.00 Call \u00b7 Exp 2026-12-31 (16d) @ $2.88 Mid",
+          "headline": "Sell AMZN $265.00 Call \u00b7 Exp 2026-12-31 (16d) @ $2.58 Mid",
           "detail": "Target 25\u0394 10-DTE Call \u00b7 Full 100% Block",
           "option": {
             "strike": 265.0,
             "expiry": "2026-12-31",
             "dte": 16,
-            "bid": 2.76,
-            "ask": 3.0,
-            "mid": 2.88,
-            "delta": 0.27,
-            "iv_pct": 34.2,
-            "ann_yield_pct": 26.0,
+            "bid": 2.54,
+            "ask": 2.63,
+            "mid": 2.58,
+            "delta": 0.24,
+            "iv_pct": 34.6,
+            "ann_yield_pct": 23.5,
             "source": "ALPACA"
           }
         }
@@ -2887,10 +3167,10 @@
         "stock": {
           "shares": 1724.61,
           "avg_cost": 267.5,
-          "spot": 252.47,
-          "market_value": 435412.07,
-          "pnl_usd": -25920.87,
-          "pnl_pct": -5.62
+          "spot": 250.87,
+          "market_value": 432652.69,
+          "pnl_usd": -28680.25,
+          "pnl_pct": -6.22
         },
         "option": {
           "type": "CALL",
@@ -2900,14 +3180,14 @@
           "contracts": 17,
           "entry_date": "2026-12-07",
           "entry_px": 1.86,
-          "mark_px": 0.08,
-          "pnl_usd": 3021.51,
-          "pnl_pct": 95.6,
+          "mark_px": 0.05,
+          "pnl_usd": 3071.82,
+          "pnl_pct": 97.1,
           "source": "ALPACA"
         },
-        "total_equity": 434610.88,
-        "total_pnl_usd": 184610.88,
-        "total_pnl_pct": 73.84,
+        "total_equity": 432037.38,
+        "total_pnl_usd": 182037.38,
+        "total_pnl_pct": 72.81,
         "total_premium_collected": 251339.0,
         "alpaca_matched": 74,
         "total_closed_trades": 74
@@ -4594,19 +4874,39 @@
           "outcome": "EXPIRED OTM",
           "net_pnl_usd": 1442.0,
           "prem_usd": 1442.0
+        },
+        {
+          "entry_date": "2024-03-01",
+          "exit_date": "2024-03-01",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 1,403 AMZN",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 178.22,
+          "exit_spot": 178.22,
+          "strike": 178.22,
+          "contracts": 1403,
+          "entry_px": 178.22,
+          "bs_px": 178.22,
+          "assigned": false,
+          "outcome": "BOUGHT 1,403 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
         }
       ],
       "equity_metrics": {
         "window": "Real Alpaca (2024\u20132026)",
         "init_cash": 250000.0,
-        "wheel_final": 434611.0,
-        "bh_final": 354155.0,
-        "wheel_cagr_pct": 21.99,
-        "bh_cagr_pct": 13.34,
+        "wheel_final": 432037.0,
+        "bh_final": 351911.0,
+        "wheel_cagr_pct": 21.73,
+        "bh_cagr_pct": 13.08,
         "wheel_dd_pct": -25.44,
         "bh_dd_pct": -30.88,
         "wheel_sharpe": 0.85,
-        "share_mult": 1.227
+        "share_mult": 1.228
       },
       "equity_curve": [
         {
@@ -5781,8 +6081,8 @@
         },
         {
           "date": "2026-12-15",
-          "wheel": 434611.0,
-          "bh": 354155.0
+          "wheel": 432037.0,
+          "bh": 351911.0
         }
       ],
       "forecast_summary": {
@@ -5840,18 +6140,18 @@
       "symbol": "NVDA",
       "name": "NVIDIA Corporation",
       "sector": "Semiconductors (SMH/XLK)",
-      "spot": 120.43,
-      "day_chg_pct": -2.72,
-      "hv20_pct": 136.5,
+      "spot": 119.22,
+      "day_chg_pct": -3.69,
+      "hv20_pct": 136.7,
       "ma_engine": "SMA(10/30/100)",
       "ma_levels": {
-        "SMA10": 133.18,
-        "SMA30": 154.02,
-        "SMA100": 199.59
+        "SMA10": 133.06,
+        "SMA30": 153.98,
+        "SMA100": 199.58
       },
       "regime": 4,
       "regime_label": "Regime 4: Macro Bear",
-      "regime_reason": "Spot ($120.43) \u2264 SMA100 ($199.59)",
+      "regime_reason": "Spot ($119.22) \u2264 SMA100 ($199.58)",
       "active_call_delta": 0.4,
       "active_call_label": "40\u0394 Call (10 DTE)",
       "cash_reentry_rule": "All Regimes: 5-DTE 60\u0394 (+1 Strike ITM) Put",
@@ -5866,35 +6166,35 @@
       "directives": {
         "if_in_cash": {
           "action": "SELL_PUT",
-          "headline": "Sell NVDA $123.00 Put \u00b7 Exp 2026-12-21 (6d) @ $5.15 Mid",
+          "headline": "Sell NVDA $122.00 Put \u00b7 Exp 2026-12-21 (6d) @ $5.43 Mid",
           "detail": "Target 60\u0394 5-DTE Put (All Regimes: 5-DTE 60\u0394 (+1 Strike ITM) Put)",
           "option": {
-            "strike": 123.0,
+            "strike": 122.0,
             "expiry": "2026-12-21",
             "dte": 6,
-            "bid": 5.1,
-            "ask": 5.2,
-            "mid": 5.15,
+            "bid": 5.4,
+            "ask": 5.45,
+            "mid": 5.43,
             "delta": 0.59,
-            "iv_pct": 60.9,
-            "ann_yield_pct": 254.7,
+            "iv_pct": 65.6,
+            "ann_yield_pct": 270.5,
             "source": "ALPACA"
           }
         },
         "if_in_shares": {
           "action": "SELL_CALL",
-          "headline": "Sell NVDA $126.00 Call \u00b7 Exp 2026-12-31 (16d) @ $3.95 Mid",
+          "headline": "Sell NVDA $125.00 Call \u00b7 Exp 2026-12-31 (16d) @ $4.22 Mid",
           "detail": "Target 40\u0394 10-DTE Call \u00b7 Full 100% Block",
           "option": {
-            "strike": 126.0,
+            "strike": 125.0,
             "expiry": "2026-12-31",
             "dte": 16,
-            "bid": 3.9,
-            "ask": 4.0,
-            "mid": 3.95,
+            "bid": 4.2,
+            "ask": 4.25,
+            "mid": 4.22,
             "delta": 0.39,
-            "iv_pct": 60.9,
-            "ann_yield_pct": 74.8,
+            "iv_pct": 64.4,
+            "ann_yield_pct": 80.8,
             "source": "ALPACA"
           }
         }
@@ -5905,10 +6205,10 @@
         "stock": {
           "shares": 5484.8,
           "avg_cost": 230.0,
-          "spot": 120.46,
-          "market_value": 660671.6,
-          "pnl_usd": -600832.41,
-          "pnl_pct": -47.63
+          "spot": 119.22,
+          "market_value": 653897.87,
+          "pnl_usd": -607606.14,
+          "pnl_pct": -48.17
         },
         "option": {
           "type": "CALL",
@@ -5919,13 +6219,13 @@
           "entry_date": "2026-12-03",
           "entry_px": 3.74,
           "mark_px": 0.0,
-          "pnl_usd": 19820.4,
+          "pnl_usd": 19821.09,
           "pnl_pct": 100.0,
           "source": "ALPACA"
         },
-        "total_equity": 660670.36,
-        "total_pnl_usd": 410670.36,
-        "total_pnl_pct": 164.27,
+        "total_equity": 653897.18,
+        "total_pnl_usd": 403897.18,
+        "total_pnl_pct": 161.56,
         "total_premium_collected": 960283.0,
         "alpaca_matched": 66,
         "total_closed_trades": 73
@@ -7592,18 +7892,38 @@
           "outcome": "EXPIRED OTM",
           "net_pnl_usd": 930.0,
           "prem_usd": 930.0
+        },
+        {
+          "entry_date": "2024-03-01",
+          "exit_date": "2024-03-01",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 3,038 NVDA",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 82.28,
+          "exit_spot": 82.28,
+          "strike": 82.28,
+          "contracts": 3038,
+          "entry_px": 82.28,
+          "bs_px": 82.28,
+          "assigned": false,
+          "outcome": "BOUGHT 3,038 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
         }
       ],
       "equity_metrics": {
         "window": "Real Alpaca (2024\u20132026)",
         "init_cash": 250000.0,
-        "wheel_final": 660670.0,
-        "bh_final": 365996.0,
-        "wheel_cagr_pct": 41.81,
-        "bh_cagr_pct": 14.69,
-        "wheel_dd_pct": -44.35,
-        "bh_dd_pct": -49.65,
-        "wheel_sharpe": 1.05,
+        "wheel_final": 653897.0,
+        "bh_final": 362243.0,
+        "wheel_cagr_pct": 41.29,
+        "bh_cagr_pct": 14.26,
+        "wheel_dd_pct": -44.92,
+        "bh_dd_pct": -50.17,
+        "wheel_sharpe": 1.04,
         "share_mult": 1.805
       },
       "equity_curve": [
@@ -8779,8 +9099,8 @@
         },
         {
           "date": "2026-12-15",
-          "wheel": 660670.0,
-          "bh": 365996.0
+          "wheel": 653897.0,
+          "bh": 362243.0
         }
       ],
       "forecast_summary": {
@@ -8832,18 +9152,18 @@
       "symbol": "MSFT",
       "name": "Microsoft Corporation",
       "sector": "Technology (XLK)",
-      "spot": 423.55,
-      "day_chg_pct": -1.45,
-      "hv20_pct": 33.3,
+      "spot": 422.28,
+      "day_chg_pct": -1.75,
+      "hv20_pct": 33.4,
       "ma_engine": "EMA(10/50/200)",
       "ma_levels": {
-        "EMA10": 450.13,
-        "EMA50": 489.15,
-        "EMA200": 471.02
+        "EMA10": 449.9,
+        "EMA50": 489.1,
+        "EMA200": 471.01
       },
       "regime": 4,
       "regime_label": "Regime 4: Macro Bear",
-      "regime_reason": "Spot ($423.55) \u2264 EMA200 ($471.02)",
+      "regime_reason": "Spot ($422.28) \u2264 EMA200 ($471.01)",
       "active_call_delta": 0.45,
       "active_call_label": "45\u0394 Call (10 DTE)",
       "cash_reentry_rule": "All Regimes: 5-DTE 50\u0394 ATM Put",
@@ -8858,35 +9178,35 @@
       "directives": {
         "if_in_cash": {
           "action": "SELL_PUT",
-          "headline": "Sell MSFT $425.00 Put \u00b7 Exp 2026-12-21 (6d) @ $8.85 Mid",
+          "headline": "Sell MSFT $422.50 Put \u00b7 Exp 2026-12-21 (6d) @ $8.10 Mid",
           "detail": "Target 50\u0394 5-DTE Put (All Regimes: 5-DTE 50\u0394 ATM Put)",
           "option": {
-            "strike": 425.0,
+            "strike": 422.5,
             "expiry": "2026-12-21",
             "dte": 6,
-            "bid": 8.5,
-            "ask": 9.2,
-            "mid": 8.85,
-            "delta": 0.51,
-            "iv_pct": 37.9,
-            "ann_yield_pct": 126.7,
+            "bid": 7.6,
+            "ask": 8.6,
+            "mid": 8.1,
+            "delta": 0.49,
+            "iv_pct": 38.5,
+            "ann_yield_pct": 116.6,
             "source": "ALPACA"
           }
         },
         "if_in_shares": {
           "action": "SELL_CALL",
-          "headline": "Sell MSFT $430.00 Call \u00b7 Exp 2026-12-31 (16d) @ $10.45 Mid",
+          "headline": "Sell MSFT $427.50 Call \u00b7 Exp 2026-12-31 (16d) @ $10.95 Mid",
           "detail": "Target 45\u0394 10-DTE Call \u00b7 Full 100% Block",
           "option": {
-            "strike": 430.0,
+            "strike": 427.5,
             "expiry": "2026-12-31",
             "dte": 16,
-            "bid": 10.2,
-            "ask": 10.7,
-            "mid": 10.45,
-            "delta": 0.45,
-            "iv_pct": 36.9,
-            "ann_yield_pct": 56.3,
+            "bid": 10.55,
+            "ask": 11.35,
+            "mid": 10.95,
+            "delta": 0.46,
+            "iv_pct": 36.3,
+            "ann_yield_pct": 59.2,
             "source": "ALPACA"
           }
         }
@@ -8897,10 +9217,10 @@
         "stock": {
           "shares": 774.71,
           "avg_cost": 535.0,
-          "spot": 423.55,
-          "market_value": 328123.97,
-          "pnl_usd": -86345.13,
-          "pnl_pct": -20.83
+          "spot": 422.28,
+          "market_value": 327143.95,
+          "pnl_usd": -87325.15,
+          "pnl_pct": -21.07
         },
         "option": {
           "type": "CALL",
@@ -8910,14 +9230,14 @@
           "contracts": 7,
           "entry_date": "2026-12-11",
           "entry_px": 10.5,
-          "mark_px": 3.19,
-          "pnl_usd": 5115.14,
-          "pnl_pct": 69.6,
+          "mark_px": 2.93,
+          "pnl_usd": 5301.09,
+          "pnl_pct": 72.1,
           "source": "ALPACA"
         },
-        "total_equity": 325172.86,
-        "total_pnl_usd": 75172.86,
-        "total_pnl_pct": 30.07,
+        "total_equity": 324416.57,
+        "total_pnl_usd": 74416.57,
+        "total_pnl_pct": 29.77,
         "total_premium_collected": 217192.0,
         "alpaca_matched": 76,
         "total_closed_trades": 76
@@ -10644,19 +10964,39 @@
           "outcome": "EXPIRED OTM",
           "net_pnl_usd": 150.0,
           "prem_usd": 150.0
+        },
+        {
+          "entry_date": "2024-03-01",
+          "exit_date": "2024-03-01",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 602 MSFT",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 415.5,
+          "exit_spot": 415.5,
+          "strike": 415.5,
+          "contracts": 602,
+          "entry_px": 415.5,
+          "bs_px": 415.5,
+          "assigned": false,
+          "outcome": "BOUGHT 602 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
         }
       ],
       "equity_metrics": {
         "window": "Real Alpaca (2024\u20132026)",
         "init_cash": 250000.0,
-        "wheel_final": 325173.0,
-        "bh_final": 254841.0,
-        "wheel_cagr_pct": 9.91,
-        "bh_cagr_pct": 0.69,
+        "wheel_final": 324417.0,
+        "bh_final": 254079.0,
+        "wheel_cagr_pct": 9.82,
+        "bh_cagr_pct": 0.58,
         "wheel_dd_pct": -27.83,
         "bh_dd_pct": -34.91,
-        "wheel_sharpe": 0.52,
-        "share_mult": 1.276
+        "wheel_sharpe": 0.51,
+        "share_mult": 1.277
       },
       "equity_curve": [
         {
@@ -11831,8 +12171,8 @@
         },
         {
           "date": "2026-12-15",
-          "wheel": 325173.0,
-          "bh": 254841.0
+          "wheel": 324417.0,
+          "bh": 254079.0
         }
       ],
       "forecast_summary": {
@@ -11884,18 +12224,18 @@
       "symbol": "JPM",
       "name": "JPMorgan Chase & Co.",
       "sector": "Financials (XLF)",
-      "spot": 292.8,
-      "day_chg_pct": -0.68,
+      "spot": 290.41,
+      "day_chg_pct": -1.49,
       "hv20_pct": 23.2,
       "ma_engine": "EMA(10/50/200)",
       "ma_levels": {
-        "EMA10": 306.55,
-        "EMA50": 325.48,
-        "EMA200": 325.94
+        "EMA10": 306.12,
+        "EMA50": 325.38,
+        "EMA200": 325.91
       },
       "regime": 4,
       "regime_label": "Regime 4: Macro Bear",
-      "regime_reason": "Spot ($292.80) \u2264 EMA200 ($325.94)",
+      "regime_reason": "Spot ($290.41) \u2264 EMA200 ($325.91)",
       "active_call_delta": 0.3,
       "active_call_label": "30\u0394 Call (10 DTE)",
       "cash_reentry_rule": "All Regimes: 5-DTE 55\u0394 Put (or 50\u0394 ATM)",
@@ -11910,35 +12250,35 @@
       "directives": {
         "if_in_cash": {
           "action": "SELL_PUT",
-          "headline": "Sell JPM $295.00 Put \u00b7 Exp 2026-12-18 (3d) @ $4.80 Mid",
+          "headline": "Sell JPM $292.50 Put \u00b7 Exp 2026-12-18 (3d) @ $5.05 Mid",
           "detail": "Target 55\u0394 5-DTE Put (All Regimes: 5-DTE 55\u0394 Put (or 50\u0394 ATM))",
           "option": {
-            "strike": 295.0,
+            "strike": 292.5,
             "expiry": "2026-12-18",
             "dte": 3,
-            "bid": 4.7,
-            "ask": 4.9,
-            "mid": 4.8,
-            "delta": 0.58,
-            "iv_pct": 34.4,
-            "ann_yield_pct": 198.0,
+            "bid": 4.75,
+            "ask": 5.35,
+            "mid": 5.05,
+            "delta": 0.57,
+            "iv_pct": 40.0,
+            "ann_yield_pct": 210.1,
             "source": "ALPACA"
           }
         },
         "if_in_shares": {
           "action": "SELL_CALL",
-          "headline": "Sell JPM $302.50 Call \u00b7 Exp 2026-12-31 (16d) @ $3.07 Mid",
+          "headline": "Sell JPM $300.00 Call \u00b7 Exp 2026-12-31 (16d) @ $3.33 Mid",
           "detail": "Target 30\u0394 10-DTE Call \u00b7 Full 100% Block",
           "option": {
-            "strike": 302.5,
+            "strike": 300.0,
             "expiry": "2026-12-31",
             "dte": 16,
-            "bid": 2.93,
-            "ask": 3.2,
-            "mid": 3.07,
-            "delta": 0.3,
-            "iv_pct": 26.8,
-            "ann_yield_pct": 23.9,
+            "bid": 2.95,
+            "ask": 3.7,
+            "mid": 3.33,
+            "delta": 0.31,
+            "iv_pct": 27.5,
+            "ann_yield_pct": 26.1,
             "source": "ALPACA"
           }
         }
@@ -11949,10 +12289,10 @@
         "stock": {
           "shares": 1681.92,
           "avg_cost": 365.0,
-          "spot": 292.8,
-          "market_value": 492458.62,
-          "pnl_usd": -121443.22,
-          "pnl_pct": -19.78
+          "spot": 290.41,
+          "market_value": 488447.22,
+          "pnl_usd": -125454.62,
+          "pnl_pct": -20.44
         },
         "option": {
           "type": "CALL",
@@ -11962,14 +12302,14 @@
           "contracts": 16,
           "entry_date": "2026-12-10",
           "entry_px": 5.96,
-          "mark_px": 0.55,
-          "pnl_usd": 8659.2,
-          "pnl_pct": 90.8,
+          "mark_px": 0.36,
+          "pnl_usd": 8962.05,
+          "pnl_pct": 94.0,
           "source": "ALPACA"
         },
-        "total_equity": 491511.5,
-        "total_pnl_usd": 241511.5,
-        "total_pnl_pct": 96.6,
+        "total_equity": 487824.53,
+        "total_pnl_usd": 237824.53,
+        "total_pnl_pct": 95.13,
         "total_premium_collected": 249315.0,
         "alpaca_matched": 73,
         "total_closed_trades": 73
@@ -13636,19 +13976,39 @@
           "outcome": "EXPIRED OTM",
           "net_pnl_usd": 572.0,
           "prem_usd": 572.0
+        },
+        {
+          "entry_date": "2024-03-01",
+          "exit_date": "2024-03-01",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 1,349 JPM",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 185.29,
+          "exit_spot": 185.29,
+          "strike": 185.29,
+          "contracts": 1349,
+          "entry_px": 185.29,
+          "bs_px": 185.29,
+          "assigned": false,
+          "outcome": "BOUGHT 1,349 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
         }
       ],
       "equity_metrics": {
         "window": "Real Alpaca (2024\u20132026)",
         "init_cash": 250000.0,
-        "wheel_final": 491512.0,
-        "bh_final": 395050.0,
-        "wheel_cagr_pct": 27.51,
-        "bh_cagr_pct": 17.88,
+        "wheel_final": 487825.0,
+        "bh_final": 391832.0,
+        "wheel_cagr_pct": 27.16,
+        "bh_cagr_pct": 17.53,
         "wheel_dd_pct": -21.69,
         "bh_dd_pct": -24.89,
-        "wheel_sharpe": 1.27,
-        "share_mult": 1.244
+        "wheel_sharpe": 1.26,
+        "share_mult": 1.245
       },
       "equity_curve": [
         {
@@ -14823,8 +15183,8 @@
         },
         {
           "date": "2026-12-15",
-          "wheel": 491512.0,
-          "bh": 395050.0
+          "wheel": 487825.0,
+          "bh": 391832.0
         }
       ],
       "forecast_summary": {
@@ -14876,18 +15236,18 @@
       "symbol": "ISRG",
       "name": "Intuitive Surgical, Inc.",
       "sector": "Healthcare / MedTech (XLV)",
-      "spot": 405.01,
-      "day_chg_pct": -1.48,
-      "hv20_pct": 37.0,
+      "spot": 401.79,
+      "day_chg_pct": -2.27,
+      "hv20_pct": 37.4,
       "ma_engine": "EMA(10/30/200)",
       "ma_levels": {
-        "EMA10": 411.71,
-        "EMA30": 420.86,
-        "EMA200": 429.43
+        "EMA10": 411.12,
+        "EMA30": 420.65,
+        "EMA200": 429.4
       },
       "regime": 4,
       "regime_label": "Regime 4: Macro Bear",
-      "regime_reason": "Spot ($405.01) \u2264 EMA200 ($429.43)",
+      "regime_reason": "Spot ($401.79) \u2264 EMA200 ($429.40)",
       "active_call_delta": 0.45,
       "active_call_label": "45\u0394 Call (10 DTE)",
       "cash_reentry_rule": "Hybrid: Instant Buy Shares in R1\u2013R2 | 5-DTE 50\u0394 ATM Put in R3\u2013R4",
@@ -14902,35 +15262,35 @@
       "directives": {
         "if_in_cash": {
           "action": "SELL_PUT",
-          "headline": "Sell ISRG $405.00 Put \u00b7 Exp 2026-12-18 (3d) @ $6.40 Mid",
+          "headline": "Sell ISRG $402.50 Put \u00b7 Exp 2026-12-18 (3d) @ $5.93 Mid",
           "detail": "Target 50\u0394 5-DTE Put (Hybrid: Instant Buy Shares in R1\u2013R2 | 5-DTE 50\u0394 ATM Put in R3\u2013R4)",
           "option": {
-            "strike": 405.0,
+            "strike": 402.5,
             "expiry": "2026-12-18",
             "dte": 3,
-            "bid": 5.8,
-            "ask": 7.0,
-            "mid": 6.4,
-            "delta": 0.49,
-            "iv_pct": 44.1,
-            "ann_yield_pct": 192.3,
+            "bid": 2.2,
+            "ask": 9.65,
+            "mid": 5.93,
+            "delta": 0.51,
+            "iv_pct": 36.7,
+            "ann_yield_pct": 179.1,
             "source": "ALPACA"
           }
         },
         "if_in_shares": {
           "action": "SELL_CALL",
-          "headline": "Sell ISRG $410.00 Call \u00b7 Exp 2026-12-31 (16d) @ $10.43 Mid",
+          "headline": "Sell ISRG $407.50 Call \u00b7 Exp 2026-12-31 (16d) @ $10.40 Mid",
           "detail": "Target 45\u0394 10-DTE Call \u00b7 Full 100% Block",
           "option": {
-            "strike": 410.0,
+            "strike": 407.5,
             "expiry": "2026-12-31",
             "dte": 16,
-            "bid": 9.15,
-            "ask": 11.7,
-            "mid": 10.43,
+            "bid": 6.85,
+            "ask": 13.95,
+            "mid": 10.4,
             "delta": 0.46,
-            "iv_pct": 36.6,
-            "ann_yield_pct": 58.7,
+            "iv_pct": 38.5,
+            "ann_yield_pct": 59.0,
             "source": "ALPACA"
           }
         }
@@ -14941,10 +15301,10 @@
         "stock": {
           "shares": 919.86,
           "avg_cost": 426.7,
-          "spot": 405.01,
-          "market_value": 372554.17,
-          "pnl_usd": -19951.85,
-          "pnl_pct": -5.08
+          "spot": 401.79,
+          "market_value": 369592.2,
+          "pnl_usd": -22913.82,
+          "pnl_pct": -5.84
         },
         "option": {
           "type": "CALL",
@@ -14954,14 +15314,14 @@
           "contracts": 8,
           "entry_date": "2026-12-14",
           "entry_px": 9.69,
-          "mark_px": 6.91,
-          "pnl_usd": 2225.11,
-          "pnl_pct": 28.7,
+          "mark_px": 5.86,
+          "pnl_usd": 3063.65,
+          "pnl_pct": 39.5,
           "source": "BS_FALLBACK"
         },
-        "total_equity": 364786.67,
-        "total_pnl_usd": 114786.67,
-        "total_pnl_pct": 45.91,
+        "total_equity": 362839.62,
+        "total_pnl_usd": 112839.62,
+        "total_pnl_pct": 45.14,
         "total_premium_collected": 243225.0,
         "alpaca_matched": 49,
         "total_closed_trades": 49
@@ -15028,6 +15388,26 @@
           "prem_usd": 4240.0
         },
         {
+          "entry_date": "2026-10-16",
+          "exit_date": "2026-10-16",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 878 ISRG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 426.7,
+          "exit_spot": 426.7,
+          "strike": 426.7,
+          "contracts": 878,
+          "entry_px": 426.7,
+          "bs_px": 426.7,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 878 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
+        },
+        {
           "entry_date": "2026-10-02",
           "expiry": "2026-10-16",
           "type": "CALL",
@@ -15046,6 +15426,26 @@
           "outcome": "ASSIGNED",
           "net_pnl_usd": -11169.0,
           "prem_usd": 3861.0
+        },
+        {
+          "entry_date": "2026-09-18",
+          "exit_date": "2026-09-18",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 904 ISRG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 393.33,
+          "exit_spot": 393.33,
+          "strike": 393.33,
+          "contracts": 904,
+          "entry_px": 393.33,
+          "bs_px": 393.33,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 904 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
         },
         {
           "entry_date": "2026-09-03",
@@ -15088,6 +15488,26 @@
           "prem_usd": 14416.0
         },
         {
+          "entry_date": "2026-08-14",
+          "exit_date": "2026-08-14",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 887 ISRG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 394.51,
+          "exit_spot": 394.51,
+          "strike": 394.51,
+          "contracts": 887,
+          "entry_px": 394.51,
+          "bs_px": 394.51,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 887 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
+        },
+        {
           "entry_date": "2026-07-31",
           "expiry": "2026-08-14",
           "type": "CALL",
@@ -15106,66 +15526,6 @@
           "outcome": "ASSIGNED",
           "net_pnl_usd": -21897.0,
           "prem_usd": 4662.0
-        },
-        {
-          "entry_date": "2026-07-17",
-          "expiry": "2026-07-31",
-          "type": "CALL",
-          "occ": "ISRG260731C00355000",
-          "regime": 4,
-          "delta_target": 45,
-          "entry_spot": 345.42,
-          "strike": 355.0,
-          "contracts": 9,
-          "entry_px": 12.83,
-          "bs_px": 15.22,
-          "source": "ALPACA",
-          "exit_date": "2026-07-31",
-          "exit_spot": 353.33,
-          "assigned": false,
-          "outcome": "EXPIRED OTM",
-          "net_pnl_usd": 11547.0,
-          "prem_usd": 11547.0
-        },
-        {
-          "entry_date": "2026-06-18",
-          "expiry": "2026-07-03",
-          "type": "CALL",
-          "occ": "ISRG260702C00410000",
-          "regime": 4,
-          "delta_target": 45,
-          "entry_spot": 406.78,
-          "strike": 410.0,
-          "contracts": 9,
-          "entry_px": 9.32,
-          "bs_px": 10.26,
-          "source": "ALPACA",
-          "exit_date": "2026-07-06",
-          "exit_spot": 432.83,
-          "assigned": true,
-          "outcome": "ASSIGNED",
-          "net_pnl_usd": -12159.0,
-          "prem_usd": 8388.0
-        },
-        {
-          "entry_date": "2026-06-04",
-          "expiry": "2026-06-19",
-          "type": "CALL",
-          "occ": "ISRG260618C00425000",
-          "regime": 4,
-          "delta_target": 45,
-          "entry_spot": 418.82,
-          "strike": 425.0,
-          "contracts": 9,
-          "entry_px": 10.84,
-          "bs_px": 12.65,
-          "source": "ALPACA",
-          "exit_date": "2026-06-18",
-          "exit_spot": 406.78,
-          "assigned": false,
-          "outcome": "EXPIRED OTM",
-          "net_pnl_usd": 9756.0,
-          "prem_usd": 9756.0
         }
       ],
       "historical_trades": [
@@ -15230,6 +15590,26 @@
           "prem_usd": 4240.0
         },
         {
+          "entry_date": "2026-10-16",
+          "exit_date": "2026-10-16",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 878 ISRG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 426.7,
+          "exit_spot": 426.7,
+          "strike": 426.7,
+          "contracts": 878,
+          "entry_px": 426.7,
+          "bs_px": 426.7,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 878 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
+        },
+        {
           "entry_date": "2026-10-02",
           "expiry": "2026-10-16",
           "type": "CALL",
@@ -15248,6 +15628,26 @@
           "outcome": "ASSIGNED",
           "net_pnl_usd": -11169.0,
           "prem_usd": 3861.0
+        },
+        {
+          "entry_date": "2026-09-18",
+          "exit_date": "2026-09-18",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 904 ISRG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 393.33,
+          "exit_spot": 393.33,
+          "strike": 393.33,
+          "contracts": 904,
+          "entry_px": 393.33,
+          "bs_px": 393.33,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 904 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
         },
         {
           "entry_date": "2026-09-03",
@@ -15290,6 +15690,26 @@
           "prem_usd": 14416.0
         },
         {
+          "entry_date": "2026-08-14",
+          "exit_date": "2026-08-14",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 887 ISRG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 394.51,
+          "exit_spot": 394.51,
+          "strike": 394.51,
+          "contracts": 887,
+          "entry_px": 394.51,
+          "bs_px": 394.51,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 887 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
+        },
+        {
           "entry_date": "2026-07-31",
           "expiry": "2026-08-14",
           "type": "CALL",
@@ -15328,6 +15748,26 @@
           "outcome": "EXPIRED OTM",
           "net_pnl_usd": 11547.0,
           "prem_usd": 11547.0
+        },
+        {
+          "entry_date": "2026-07-06",
+          "exit_date": "2026-07-06",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 911 ISRG",
+          "regime": 2,
+          "delta_target": 100,
+          "entry_spot": 432.83,
+          "exit_spot": 432.83,
+          "strike": 432.83,
+          "contracts": 911,
+          "entry_px": 432.83,
+          "bs_px": 432.83,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 911 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
         },
         {
           "entry_date": "2026-06-18",
@@ -15790,6 +16230,26 @@
           "prem_usd": 102.0
         },
         {
+          "entry_date": "2025-04-28",
+          "exit_date": "2025-04-28",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 657 ISRG",
+          "regime": 2,
+          "delta_target": 100,
+          "entry_spot": 514.01,
+          "exit_spot": 514.01,
+          "strike": 514.01,
+          "contracts": 657,
+          "entry_px": 514.01,
+          "bs_px": 514.01,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 657 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
+        },
+        {
           "entry_date": "2025-04-21",
           "expiry": "2025-04-25",
           "type": "PUT",
@@ -15910,6 +16370,26 @@
           "prem_usd": 756.0
         },
         {
+          "entry_date": "2025-01-08",
+          "exit_date": "2025-01-08",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 675 ISRG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 544.02,
+          "exit_spot": 544.02,
+          "strike": 544.02,
+          "contracts": 675,
+          "entry_px": 544.02,
+          "bs_px": 544.02,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 675 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
+        },
+        {
           "entry_date": "2024-12-23",
           "expiry": "2025-01-03",
           "type": "CALL",
@@ -15948,6 +16428,26 @@
           "outcome": "EXPIRED OTM",
           "net_pnl_usd": 990.0,
           "prem_usd": 990.0
+        },
+        {
+          "entry_date": "2024-12-02",
+          "exit_date": "2024-12-02",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 681 ISRG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 542.85,
+          "exit_spot": 542.85,
+          "strike": 542.85,
+          "contracts": 681,
+          "entry_px": 542.85,
+          "bs_px": 542.85,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 681 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
         },
         {
           "entry_date": "2024-11-15",
@@ -16070,6 +16570,26 @@
           "prem_usd": 4086.0
         },
         {
+          "entry_date": "2024-05-17",
+          "exit_date": "2024-05-17",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 652 ISRG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 398.82,
+          "exit_spot": 398.82,
+          "strike": 398.82,
+          "contracts": 652,
+          "entry_px": 398.82,
+          "bs_px": 398.82,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 652 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
+        },
+        {
           "entry_date": "2024-05-03",
           "expiry": "2024-05-17",
           "type": "CALL",
@@ -16088,6 +16608,26 @@
           "outcome": "ASSIGNED",
           "net_pnl_usd": -678.0,
           "prem_usd": 1614.0
+        },
+        {
+          "entry_date": "2024-05-03",
+          "exit_date": "2024-05-03",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 653 ISRG",
+          "regime": 2,
+          "delta_target": 100,
+          "entry_spot": 381.36,
+          "exit_spot": 381.36,
+          "strike": 381.36,
+          "contracts": 653,
+          "entry_px": 381.36,
+          "bs_px": 381.36,
+          "assigned": false,
+          "outcome": "RE-BOUGHT 653 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
         },
         {
           "entry_date": "2024-04-19",
@@ -16148,19 +16688,39 @@
           "outcome": "EXPIRED OTM",
           "net_pnl_usd": 2682.0,
           "prem_usd": 2682.0
+        },
+        {
+          "entry_date": "2024-03-01",
+          "exit_date": "2024-03-01",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 628 ISRG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 397.9,
+          "exit_spot": 397.9,
+          "strike": 397.9,
+          "contracts": 628,
+          "entry_px": 397.9,
+          "bs_px": 397.9,
+          "assigned": false,
+          "outcome": "BOUGHT 628 SH",
+          "prem_usd": 0.0,
+          "net_pnl_usd": 0.0,
+          "source": "SPOT"
         }
       ],
       "equity_metrics": {
         "window": "Real Alpaca (2024\u20132026)",
         "init_cash": 250000.0,
-        "wheel_final": 364787.0,
-        "bh_final": 254467.0,
-        "wheel_cagr_pct": 14.55,
-        "bh_cagr_pct": 0.64,
+        "wheel_final": 362840.0,
+        "bh_final": 252444.0,
+        "wheel_cagr_pct": 14.33,
+        "bh_cagr_pct": 0.35,
         "wheel_dd_pct": -34.5,
         "bh_dd_pct": -45.61,
-        "wheel_sharpe": 0.62,
-        "share_mult": 1.434
+        "wheel_sharpe": 0.61,
+        "share_mult": 1.437
       },
       "equity_curve": [
         {
@@ -17335,8 +17895,8 @@
         },
         {
           "date": "2026-12-15",
-          "wheel": 364787.0,
-          "bh": 254467.0
+          "wheel": 362840.0,
+          "bh": 252444.0
         }
       ],
       "forecast_summary": {

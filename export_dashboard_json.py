@@ -351,7 +351,26 @@ def _simulate_real_alpaca_ledger(client, sym: str, hist: pd.DataFrame, reg_arr: 
     sh, cash, st, ot, K, ei = bh_sh, 0.0, "SHARES", None, 0.0, 0
     avg_cost = float(closes[0])
     open_tr = None
-    trades = []
+    trades = [{
+        "entry_date": dates[0].strftime("%Y-%m-%d"),
+        "exit_date": dates[0].strftime("%Y-%m-%d"),
+        "expiry": "SPOT",
+        "type": "BUY_SHARES",
+        "occ": f"BUY {int(round(bh_sh)):,} {sym}",
+        "regime": int(regs_r[0]),
+        "delta_target": 100,
+        "entry_spot": round(float(closes[0]), 2),
+        "exit_spot": round(float(closes[0]), 2),
+        "strike": round(float(closes[0]), 2),
+        "contracts": int(round(bh_sh)),
+        "entry_px": round(float(closes[0]), 2),
+        "bs_px": round(float(closes[0]), 2),
+        "assigned": False,
+        "outcome": f"BOUGHT {int(round(bh_sh)):,} SH",
+        "prem_usd": 0.0,
+        "net_pnl_usd": 0.0,
+        "source": "SPOT",
+    }]
     eq_w, eq_bh = [], []
 
     for i in range(len(closes)):
@@ -382,7 +401,28 @@ def _simulate_real_alpaca_ledger(client, sym: str, hist: pd.DataFrame, reg_arr: 
         if ot is None:
             if st == "CASH":
                 if cfg["cash_mode"] == "hybrid_r12" and reg in (1, 2):
-                    sh += cash / s; avg_cost = s; cash = 0.0; st = "SHARES"
+                    bought_sh = cash / s
+                    sh += bought_sh; avg_cost = s; cash = 0.0; st = "SHARES"
+                    trades.append({
+                        "entry_date": dates[i].strftime("%Y-%m-%d"),
+                        "exit_date": dates[i].strftime("%Y-%m-%d"),
+                        "expiry": "SPOT",
+                        "type": "BUY_SHARES",
+                        "occ": f"BUY {int(round(bought_sh)):,} {sym}",
+                        "regime": reg,
+                        "delta_target": 100,
+                        "entry_spot": round(s, 2),
+                        "exit_spot": round(s, 2),
+                        "strike": round(s, 2),
+                        "contracts": int(round(bought_sh)),
+                        "entry_px": round(s, 2),
+                        "bs_px": round(s, 2),
+                        "assigned": False,
+                        "outcome": f"RE-BOUGHT {int(round(bought_sh)):,} SH",
+                        "prem_usd": 0.0,
+                        "net_pnl_usd": 0.0,
+                        "source": "SPOT",
+                    })
                 else:
                     T = 5 / 252.0
                     K_tgt = _strike_put(s, T, r, iv, cfg["put_delta"])
@@ -466,9 +506,9 @@ def _simulate_real_alpaca_ledger(client, sym: str, hist: pd.DataFrame, reg_arr: 
         "total_equity": round(eq_w[-1], 2),
         "total_pnl_usd": round(eq_w[-1] - init_cash, 2),
         "total_pnl_pct": round(((eq_w[-1] / init_cash) - 1.0) * 100.0, 2),
-        "total_premium_collected": round(sum(t["prem_usd"] for t in trades), 0),
-        "alpaca_matched": sum(1 for t in trades if t["source"] == "ALPACA"),
-        "total_closed_trades": len(trades),
+        "total_premium_collected": round(sum(t["prem_usd"] for t in trades if t["type"] in ("CALL", "PUT")), 0),
+        "alpaca_matched": sum(1 for t in trades if t["type"] in ("CALL", "PUT") and t["source"] == "ALPACA"),
+        "total_closed_trades": sum(1 for t in trades if t["type"] in ("CALL", "PUT")),
     }
 
     # Weekly downsampled Real Alpaca curve (2024-03 to present)
