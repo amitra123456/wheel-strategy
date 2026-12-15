@@ -360,7 +360,7 @@ def _simulate_real_alpaca_ledger(client, sym: str, hist: pd.DataFrame, reg_arr: 
             "st": "SHARES",
             "ot": None,
             "K": 0.0,
-            "ei": 0,
+            "exp_dt": None,
             "avg_cost": float(closes[0]),
             "open_tr": None,
         })
@@ -382,7 +382,7 @@ def _simulate_real_alpaca_ledger(client, sym: str, hist: pd.DataFrame, reg_arr: 
         "assigned": False,
         "outcome": f"BOUGHT {int(round(bh_sh)):,} SH",
         "prem_usd": 0.0,
-        "net_pnl_usd": 0.0,
+        "cash_flow_usd": round(-float(init_cash), 0),
         "source": "SPOT",
     }]
     eq_w, eq_bh = [], []
@@ -394,34 +394,34 @@ def _simulate_real_alpaca_ledger(client, sym: str, hist: pd.DataFrame, reg_arr: 
 
         for tr in tranches:
             t_tag = f"[{tr['label']}] " if tr["label"] else ""
-            if tr["ot"] is not None and i >= tr["ei"]:
+            if tr["ot"] is not None and tr["exp_dt"] is not None and dates[i] >= tr["exp_dt"]:
                 asgn = False
                 if tr["ot"] == "PUT":
                     if s <= tr["K"]:
                         tr["sh"] += tr["cash"] / tr["K"]; tr["avg_cost"] = tr["K"]; tr["cash"] = 0.0; tr["st"] = "SHARES"; asgn = True
                     else:
                         tr["st"] = "CASH"
-                    net_pnl = (tr["open_tr"]["entry_px"] - max(0.0, tr["K"] - s)) * tr["open_tr"]["contracts"] * 100.0
                 else:
                     if s >= tr["K"]:
                         tr["cash"] += tr["sh"] * tr["K"]; tr["sh"] = 0.0; tr["st"] = "CASH"; asgn = True
                     else:
                         tr["st"] = "SHARES"
-                    net_pnl = (tr["open_tr"]["entry_px"] - max(0.0, s - tr["K"])) * tr["open_tr"]["contracts"] * 100.0
+                prem_credit = round(float(tr["open_tr"]["entry_px"] * tr["open_tr"]["contracts"] * 100.0), 0)
                 tr["open_tr"]["exit_date"] = dates[i].strftime("%Y-%m-%d")
                 tr["open_tr"]["exit_spot"] = round(s, 2)
                 tr["open_tr"]["assigned"] = asgn
                 tr["open_tr"]["outcome"] = f"{t_tag}{'ASSIGNED' if asgn else 'EXPIRED OTM'}"
-                tr["open_tr"]["net_pnl_usd"] = round(float(net_pnl), 0)
-                tr["open_tr"]["prem_usd"] = round(float(tr["open_tr"]["entry_px"] * tr["open_tr"]["contracts"] * 100.0), 0)
+                tr["open_tr"]["prem_usd"] = prem_credit
+                tr["open_tr"]["cash_flow_usd"] = prem_credit
                 trades.append(tr["open_tr"])
-                tr["ot"] = None; tr["open_tr"] = None
+                tr["ot"] = None; tr["exp_dt"] = None; tr["open_tr"] = None
 
             if tr["ot"] is None:
                 if tr["st"] == "CASH":
                     instant_buy = (cfg["cash_mode"] == "instant_all") or (cfg["cash_mode"] == "hybrid_r12" and reg in (1, 2))
                     if instant_buy:
-                        bought_sh = tr["cash"] / s
+                        cash_spent = tr["cash"]
+                        bought_sh = cash_spent / s
                         tr["sh"] += bought_sh; tr["avg_cost"] = s; tr["cash"] = 0.0; tr["st"] = "SHARES"
                         trades.append({
                             "entry_date": dates[i].strftime("%Y-%m-%d"),
@@ -440,7 +440,7 @@ def _simulate_real_alpaca_ledger(client, sym: str, hist: pd.DataFrame, reg_arr: 
                             "assigned": False,
                             "outcome": f"{t_tag}RE-BOUGHT {int(round(bought_sh)):,} SH",
                             "prem_usd": 0.0,
-                            "net_pnl_usd": 0.0,
+                            "cash_flow_usd": round(-float(cash_spent), 0),
                             "source": "SPOT",
                         })
                     else:
@@ -454,7 +454,7 @@ def _simulate_real_alpaca_ledger(client, sym: str, hist: pd.DataFrame, reg_arr: 
                         tr["K"] = k_m
                         cts = max(1, int((tr["cash"] / tr["K"]) // 100))
                         tr["sh"] += px * (tr["cash"] / tr["K"]) / s
-                        tr["ot"] = "PUT"; tr["ei"] = i + 5
+                        tr["ot"] = "PUT"; tr["exp_dt"] = exp_dt
                         tr["open_tr"] = {
                             "entry_date": dates[i].strftime("%Y-%m-%d"), "expiry": exp_dt.strftime("%Y-%m-%d"),
                             "type": "PUT", "occ": occ, "regime": reg, "delta_target": int(cfg["put_delta"] * 100),
@@ -478,7 +478,7 @@ def _simulate_real_alpaca_ledger(client, sym: str, hist: pd.DataFrame, reg_arr: 
                         tr["K"] = k_m
                         cts = max(1, int(tr["sh"] // 100))
                         tr["sh"] += px * tr["sh"] / s
-                        tr["ot"] = "CALL"; tr["ei"] = i + 10
+                        tr["ot"] = "CALL"; tr["exp_dt"] = exp_dt
                         tr["open_tr"] = {
                             "entry_date": dates[i].strftime("%Y-%m-%d"), "expiry": exp_dt.strftime("%Y-%m-%d"),
                             "type": "CALL", "occ": occ, "regime": reg, "delta_target": int(cd * 100),
@@ -487,7 +487,7 @@ def _simulate_real_alpaca_ledger(client, sym: str, hist: pd.DataFrame, reg_arr: 
                             "source": "ALPACA" if real_px is not None else "BS_FALLBACK",
                         }
 
-            rem = max(0, (tr["ei"] - i) / 252.0)
+            rem = max(0, (tr["exp_dt"] - dates[i]).days / 365.0) if tr["exp_dt"] is not None else 0.0
             liab = _bs_put(s, tr["K"], rem, r, iv) * (tr["cash"] / tr["K"]) if tr["ot"] == "PUT" else (_bs_call(s, tr["K"], rem, r, iv) * tr["sh"] if tr["ot"] == "CALL" else 0.0)
             day_eq += tr["cash"] + tr["sh"] * s - liab
 
