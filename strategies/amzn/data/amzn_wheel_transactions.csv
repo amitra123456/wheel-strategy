@@ -1,0 +1,11 @@
+Track,Timestamp,Action,Instrument,Quantity,Price,CashFlow,Notes
+"Track A (Buy & Hold 1,000 Shares)",2026-10-12 09:30 ET,BUY TO OPEN (CORE STOCK),AMZN Common Stock,1000.0,262.5,"-$262,500.00","Benchmark Buy & Hold 1,000-share core position @ $262.50"
+Track B (Master Quantitative Wheel Strategy),2026-10-12 09:35 ET,SELL TO OPEN (PUT),$260.00 Put (Exp 2026-10-16),-10.0,3.4,"+$3,400.00","Phase 1 Cash Entry: 1W Put ($260.00 Strike, Exp 2026-10-16) on Spot $262.50"
+Track B (Master Quantitative Wheel Strategy),2026-10-16 16:00 ET,ASSIGNED ON SHORT PUT,AMZN Common Stock,1000.0,260.0,"-$260,000.00",Spot ($250.00) < Strike ($260.00). Cash collateral assigned for core stock.
+Track B (Master Quantitative Wheel Strategy),2026-10-16 16:01 ET,BUY MARKET DRIP SHARES,AMZN Common Stock,13.6,250.0,"-$3,400.00","Immediate reinvestment: 100% of $3,400 put premium into +13.6000 AMZN shares @ $250.00."
+Track B (Master Quantitative Wheel Strategy),2026-10-23 15:41 ET,PRE-EARNINGS BLACKOUT PAUSE,AMZN Common Stock,0.0,248.0,$0.00,"0-Delta Pre-Earnings Blackout active ahead of Oct 29 earnings (T-4d). Do not sell calls spanning print; hold 1,013.6000 shares 100% uncapped."
+Track B (Master Quantitative Wheel Strategy),2026-11-02 22:22 ET,SELL TO OPEN (CALL),AMZN261120C00265000,-10.0,1.6,"+$1,600.00",Executed under 🌙 Market Closed (Regular Trading Hours: 09:30 – 16:00 ET) @ $1.60 (Strike $265.0).
+Track B (Master Quantitative Wheel Strategy),2026-11-02 22:22 ET,BUY MARKET DRIP SHARES,AMZN Common Stock,6.5139,245.6300048828125,"-$1,600.00","Immediate reinvestment: 100% of $1,600.00 call premium reinvested into +6.5139 AMZN shares @ $245.63."
+Track B (Master Quantitative Wheel Strategy),2026-12-02 14:59 ET,CALL EXPIRED WORTHLESS,AMZN261120C00265000,10.0,0.0,$0.00,"Spot ($261.09) <= Strike ($265.00). Kept 1,000 shares + 100% premium."
+Track B (Master Quantitative Wheel Strategy),2026-12-02 14:59 ET,SELL TO OPEN (CALL),AMZN261218C00280000,-10.0,2.04,"+$2,040.00",Executed under 🟢 14:30 – 15:45 ET: Afternoon Power Hour (Covered Call Sweet Spot) @ $2.04 (Strike $280.0).
+Track B (Master Quantitative Wheel Strategy),2026-12-02 14:59 ET,BUY MARKET DRIP SHARES,AMZN Common Stock,7.8134,261.0899963378906,"-$2,040.00","Immediate reinvestment: 100% of $2,040.00 call premium reinvested into +7.8134 AMZN shares @ $261.09."

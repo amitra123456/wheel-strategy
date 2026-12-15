@@ -1,0 +1,155 @@
+{
+  "inception_date": "2026-10-14",
+  "inception_spot": 163.40029907226562,
+  "active_track": "Track B \u2014 Master Quantitative Wheel Strategy",
+  "tracks": {
+    "track_a_put_start": {
+      "name": "Track A \u2014 Buy & Hold 1,000 Shares Benchmark",
+      "phase": "BUY & HOLD (1,000 Uncapped Shares)",
+      "initial_capital": 163400.3,
+      "cash_collateral": 0.0,
+      "core_shares": 1000.0,
+      "drip_shares": 0.0,
+      "entry_spot": 163.40029907226562,
+      "option_position": {
+        "symbol": "NONE (Buy & Hold)",
+        "type": "NONE",
+        "side": "NONE",
+        "contracts": 0,
+        "strike": 163.40029907226562,
+        "expiration": "N/A",
+        "entry_price": 0.0,
+        "bid_at_entry": 0.0,
+        "ask_at_entry": 0.0,
+        "last_at_entry": 0.0,
+        "delta_at_entry": 0.0,
+        "gross_premium": 0.0,
+        "live_mark_mid": 0.0,
+        "live_mark_bid": 0.0,
+        "live_mark_ask": 0.0,
+        "live_mark_last": 0.0,
+        "live_mark_delta": 0.0
+      },
+      "ledger": [
+        {
+          "date": "2026-10-14 09:30 ET",
+          "action": "BUY & HOLD 1,000 SHARES",
+          "instrument": "NVDA Common Stock",
+          "qty": 1000.0,
+          "price": 163.40029907226562,
+          "cash_flow": "-$163,400.30",
+          "notes": "Pure 1,000-share Buy & Hold benchmark @ real spot $163.40 (zero options written)"
+        }
+      ],
+      "live_mtm": {
+        "as_of": "2026-12-02 15:37:55 ET",
+        "spot": 152.52,
+        "total_shares": 1000.0,
+        "shares_market_value": 152515.3,
+        "option_liability": 0.0,
+        "net_liquidation_value": 152515.3,
+        "unrealized_pnl": -10885.0,
+        "stock_leg_pnl": -10884.99,
+        "option_leg_pnl": 0.0
+      }
+    },
+    "track_b_call_start": {
+      "name": "Track B \u2014 Master Quantitative Wheel Strategy",
+      "phase": "COVERED CALL (1,000 Core Shares Covered | Strike $145.00)",
+      "initial_capital": 163400.3,
+      "cash_collateral": 0.0,
+      "core_shares": 1000.0,
+      "drip_shares": 126.8859,
+      "entry_spot": 163.40029907226562,
+      "option_position": {
+        "symbol": "NVDA261204C00145000",
+        "type": "CALL",
+        "side": "SHORT",
+        "contracts": -10,
+        "strike": 145.0,
+        "expiration": "2026-12-04",
+        "entry_price": 7.82,
+        "bid_at_entry": 7.75,
+        "ask_at_entry": 7.9,
+        "last_at_entry": 7.8,
+        "delta_at_entry": 0.552,
+        "gross_premium": 7820.0,
+        "live_mark_mid": 10.08,
+        "live_mark_bid": 9.58,
+        "live_mark_ask": 10.58,
+        "live_mark_last": 10.08,
+        "live_mark_delta": 0.724
+      },
+      "ledger": [
+        {
+          "date": "2026-10-14 09:30 ET",
+          "action": "BUY CORE 1,000 SHARES",
+          "instrument": "NVDA Common Stock",
+          "qty": 1000.0,
+          "price": 163.40029907226562,
+          "cash_flow": "-$163,400.30",
+          "notes": "1,000-share base position at real market price $163.40"
+        },
+        {
+          "date": "2026-10-14 09:31 ET",
+          "action": "SELL TO OPEN (2W 60\u0394 CALL)",
+          "instrument": "NVDA261127C00160000",
+          "qty": -10,
+          "price": 11.98,
+          "cash_flow": "+$11,980.00",
+          "notes": "Real chain quote: Bid $11.90 / Ask $12.05 / Last $12.10 (Delta +0.589)"
+        },
+        {
+          "date": "2026-10-14 09:31 ET",
+          "action": "BUY MARKET DRIP SHARES",
+          "instrument": "NVDA Common Stock",
+          "qty": 73.3169,
+          "price": 163.40029907226562,
+          "cash_flow": "-$11,980.00",
+          "notes": "Immediate reinvestment of $11,980.00 accrued call premium @ real spot $163.40"
+        },
+        {
+          "date": "2026-11-19 16:04 ET",
+          "action": "BUY TO CLOSE (CALL \u00b7 90% PROFIT TARGET HIT)",
+          "instrument": "NVDA261127C00160000",
+          "qty": 10,
+          "price": 0.63,
+          "cash_flow": "-$630.00",
+          "notes": "Closed NVDA261127C00160000 early at $0.63 vs $11.98 entry (+$11,350.00 / +94.7% realized profit). Rolling into fresh cycle."
+        },
+        {
+          "date": "2026-11-19 16:04 ET",
+          "action": "SELL TO OPEN (CALL)",
+          "instrument": "NVDA261204C00145000",
+          "qty": -10,
+          "price": 7.82,
+          "cash_flow": "+$7,820.00",
+          "notes": "Executed under REGIME 4B: CONFIRMED MACRO BEAR @ $7.82 (Strike $145.0, Exp 2026-12-04). Delta 0.55."
+        },
+        {
+          "date": "2026-11-19 16:04 ET",
+          "action": "BUY MARKET DRIP SHARES",
+          "instrument": "NVDA Common Stock",
+          "qty": 53.569,
+          "price": 145.97999572753906,
+          "cash_flow": "-$7,820.00",
+          "notes": "Immediate reinvestment: 100% of $7,820.00 call premium reinvested into +53.5690 NVDA shares @ $145.98."
+        }
+      ],
+      "live_mtm": {
+        "as_of": "2026-12-02 15:37:55 ET",
+        "spot": 152.52,
+        "total_shares": 1126.8859,
+        "shares_market_value": 171867.35,
+        "option_liability": 10080.0,
+        "net_liquidation_value": 161787.35,
+        "unrealized_pnl": -1612.95,
+        "stock_leg_pnl": -12266.15,
+        "option_leg_pnl": -2260.0
+      }
+    }
+  },
+  "last_mtm_update": "2026-12-02 15:37:55 ET",
+  "current_spot": 152.52,
+  "current_regime": "REGIME 4B: CONFIRMED MACRO BEAR"
+}

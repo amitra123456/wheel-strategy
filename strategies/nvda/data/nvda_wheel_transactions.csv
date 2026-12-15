@@ -1,0 +1,8 @@
+date_et,track,action,instrument,qty,execution_price,cash_flow,core_shares,drip_shares_cum,notes
+2026-10-14 09:30 ET,"Track A (Buy & Hold 1,000 Shares)","BUY & HOLD 1,000 SHARES",NVDA Common Stock,1000.0,163.4003,"-$163,400.30",1000.0,0.0,"Pure 1,000-share Buy & Hold benchmark @ real spot $163.40 (zero options written)"
+2026-10-14 09:30 ET,Track B (Current 3-SMA Strategy),"BUY CORE 1,000 SHARES",NVDA Common Stock,1000.0,163.4003,"-$163,400.30",1000.0,126.8859,"1,000-share base position at real market price $163.40"
+2026-10-14 09:31 ET,Track B (Current 3-SMA Strategy),SELL TO OPEN (2W 60Δ CALL),NVDA261127C00160000,-10.0,11.98,"+$11,980.00",1000.0,126.8859,Real chain quote: Bid $11.90 / Ask $12.05 / Last $12.10 (Delta +0.589)
+2026-10-14 09:31 ET,Track B (Current 3-SMA Strategy),BUY MARKET DRIP SHARES,NVDA Common Stock,73.3169,163.4003,"-$11,980.00",1000.0,126.8859,"Immediate reinvestment of $11,980.00 accrued call premium @ real spot $163.40"
+2026-11-19 16:04 ET,Track B (Current 3-SMA Strategy),BUY TO CLOSE (CALL · 90% PROFIT TARGET HIT),NVDA261127C00160000,10.0,0.63,-$630.00,1000.0,126.8859,"Closed NVDA261127C00160000 early at $0.63 vs $11.98 entry (+$11,350.00 / +94.7% realized profit). Rolling into fresh cycle."
+2026-11-19 16:04 ET,Track B (Current 3-SMA Strategy),SELL TO OPEN (CALL),NVDA261204C00145000,-10.0,7.82,"+$7,820.00",1000.0,126.8859,"Executed under REGIME 4B: CONFIRMED MACRO BEAR @ $7.82 (Strike $145.0, Exp 2026-12-04). Delta 0.55."
+2026-11-19 16:04 ET,Track B (Current 3-SMA Strategy),BUY MARKET DRIP SHARES,NVDA Common Stock,53.569,145.98,"-$7,820.00",1000.0,126.8859,"Immediate reinvestment: 100% of $7,820.00 call premium reinvested into +53.5690 NVDA shares @ $145.98."

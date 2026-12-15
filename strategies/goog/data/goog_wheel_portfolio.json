@@ -1,0 +1,183 @@
+{
+  "symbol": "GOOG",
+  "inception_date": "2026-10-10",
+  "inception_spot": 348.34,
+  "active_track": "track_b_call_start",
+  "tracks": {
+    "track_a_put_start": {
+      "name": "Track A (Buy & Hold 1,000 Shares)",
+      "phase": "Buy & Hold Benchmark",
+      "initial_capital": 348340.0,
+      "cash_collateral": 0.0,
+      "core_shares": 1000.0,
+      "drip_shares": 0.0,
+      "entry_spot": 348.34,
+      "option_position": {
+        "symbol": "NONE",
+        "type": "NONE",
+        "strike": 0.0,
+        "expiration": "",
+        "contracts": 0,
+        "entry_price": 0.0,
+        "entry_premium": 0.0,
+        "entry_date": "",
+        "bid_at_entry": 0.0,
+        "ask_at_entry": 0.0,
+        "delta_at_entry": 0.0,
+        "last_at_entry": 0.0,
+        "live_mark_mid": 0.0,
+        "live_mark_bid": 0.0,
+        "live_mark_ask": 0.0,
+        "live_mark_last": 0.0,
+        "live_mark_delta": 0.0
+      },
+      "ledger": [
+        {
+          "date": "2026-10-12 09:30 ET",
+          "action": "BUY TO OPEN (CORE STOCK)",
+          "instrument": "GOOG Common Stock",
+          "qty": 1000.0,
+          "price": 348.34,
+          "cash_flow": "-$348,340.00",
+          "notes": "Benchmark Buy & Hold 1,000-share core position @ $348.34"
+        }
+      ],
+      "live_mtm": {
+        "as_of": "2026-12-02 15:37:57 ET",
+        "spot": 288.36,
+        "total_shares": 1000.0,
+        "shares_market_value": 288359.99,
+        "option_liability": 0.0,
+        "net_liquidation_value": 288359.99,
+        "unrealized_pnl": -59980.01,
+        "stock_leg_pnl": -59980.01,
+        "option_leg_pnl": 0.0
+      }
+    },
+    "track_b_call_start": {
+      "name": "Track B (#1 Waterfall Sniper + Winner C \u2014 -6% / -12% Sniper)",
+      "phase": "COVERED CALL (1,000 Core Shares Covered | Strike $300.00)",
+      "initial_capital": 350000.0,
+      "cash_collateral": 0.0,
+      "core_shares": 1000.0,
+      "drip_shares": 43.6601,
+      "entry_spot": 350.0,
+      "option_position": {
+        "symbol": "GOOG261218C00300000",
+        "type": "CALL",
+        "side": "SHORT",
+        "contracts": -10,
+        "strike": 300.0,
+        "expiration": "2026-12-18",
+        "entry_price": 4.45,
+        "bid_at_entry": 4.35,
+        "ask_at_entry": 4.55,
+        "last_at_entry": 4.45,
+        "delta_at_entry": 0.332,
+        "gross_premium": 4450.0,
+        "live_mark_mid": 4.42,
+        "live_mark_bid": 4.25,
+        "live_mark_ask": 4.6,
+        "live_mark_last": 4.34,
+        "live_mark_delta": 0.325
+      },
+      "ledger": [
+        {
+          "date": "2026-10-12 09:35 ET",
+          "action": "SELL TO OPEN (PUT)",
+          "instrument": "$350.00 Put (Exp 2026-10-16)",
+          "qty": -10.0,
+          "price": 4.8,
+          "cash_flow": "+$4,800.00",
+          "notes": "Phase 1 Cash Entry: 1W Put ($350.00 Strike, Exp 2026-10-16) on Spot $348.34"
+        },
+        {
+          "date": "2026-10-16 16:00 ET",
+          "action": "ASSIGNED ON SHORT PUT",
+          "instrument": "GOOG Common Stock",
+          "qty": 1000.0,
+          "price": 350.0,
+          "cash_flow": "-$350,000.00",
+          "notes": "Spot ($336.91) < Strike ($350.00). Cash collateral assigned for core stock."
+        },
+        {
+          "date": "2026-10-16 16:01 ET",
+          "action": "BUY MARKET DRIP SHARES",
+          "instrument": "GOOG Common Stock",
+          "qty": 14.2471,
+          "price": 336.91,
+          "cash_flow": "-$4,800.00",
+          "notes": "Immediate reinvestment: 100% of $4,800 put premium into +14.2471 GOOG shares @ $336.91."
+        },
+        {
+          "date": "2026-10-23 15:41 ET",
+          "action": "PRE-EARNINGS BLACKOUT PAUSE",
+          "instrument": "GOOG Common Stock",
+          "qty": 0.0,
+          "price": 317.28,
+          "cash_flow": "$0.00",
+          "notes": "0-Delta Pre-Earnings Blackout active ahead of Oct 28 earnings (T-3d). Do not sell calls spanning print; hold 1,014.2471 shares 100% uncapped."
+        },
+        {
+          "date": "2026-11-02 22:19 ET",
+          "action": "SELL TO OPEN (CALL)",
+          "instrument": "GOOG261120C00290000",
+          "qty": -10,
+          "price": 3.9,
+          "cash_flow": "+$3,900.00",
+          "notes": "Executed under \ud83d\udfe2 14:30 \u2013 15:45 ET: Afternoon Power Hour (Covered Call Sweet Spot) @ $3.90 (Strike $290.0)."
+        },
+        {
+          "date": "2026-11-02 22:19 ET",
+          "action": "BUY MARKET DRIP SHARES",
+          "instrument": "GOOG Common Stock",
+          "qty": 14.0268,
+          "price": 278.0400085449219,
+          "cash_flow": "-$3,900.00",
+          "notes": "Immediate reinvestment: 100% of $3,900.00 call premium reinvested into +14.0268 GOOG shares @ $278.04."
+        },
+        {
+          "date": "2026-12-02 14:59 ET",
+          "action": "CALL EXPIRED WORTHLESS",
+          "instrument": "GOOG261120C00290000",
+          "qty": 10,
+          "price": 0.0,
+          "cash_flow": "$0.00",
+          "notes": "Spot ($289.22) <= Strike ($290.00). Kept 1,000 shares + 100% premium."
+        },
+        {
+          "date": "2026-12-02 14:59 ET",
+          "action": "SELL TO OPEN (CALL)",
+          "instrument": "GOOG261218C00300000",
+          "qty": -10,
+          "price": 4.45,
+          "cash_flow": "+$4,450.00",
+          "notes": "Executed under \ud83d\udfe2 14:30 \u2013 15:45 ET: Afternoon Power Hour (Covered Call Sweet Spot) @ $4.45 (Strike $300.0)."
+        },
+        {
+          "date": "2026-12-02 14:59 ET",
+          "action": "BUY MARKET DRIP SHARES",
+          "instrument": "GOOG Common Stock",
+          "qty": 15.3862,
+          "price": 289.2200012207031,
+          "cash_flow": "-$4,450.00",
+          "notes": "Immediate reinvestment: 100% of $4,450.00 call premium reinvested into +15.3862 GOOG shares @ $289.22."
+        }
+      ],
+      "live_mtm": {
+        "as_of": "2026-12-02 15:37:57 ET",
+        "spot": 288.36,
+        "total_shares": 1043.6601,
+        "shares_market_value": 300949.81,
+        "option_liability": 4420.0,
+        "net_liquidation_value": 296529.81,
+        "unrealized_pnl": -53470.19,
+        "stock_leg_pnl": -64331.22,
+        "option_leg_pnl": 30.0
+      }
+    }
+  },
+  "last_mtm_update": "2026-12-02 15:37:57 ET",
+  "current_spot": 288.36,
+  "current_regime": "REGIME 4B: SECULAR BEAR & UNDERCUT REVERSION"
+}

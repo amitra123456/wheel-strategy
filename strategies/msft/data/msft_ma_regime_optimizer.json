@@ -1,0 +1,311 @@
+{
+  "symbol": "MSFT",
+  "results": [
+    {
+      "ma": "EMA(10/30/200)",
+      "type": "EMA",
+      "fast": 10,
+      "mid": 30,
+      "slow": 200,
+      "real_2_8y": {
+        "final_eq": 386634.0,
+        "mult": 1.55,
+        "cagr": 17.0,
+        "sh_mult": 1.469,
+        "dd": -25.81,
+        "sharpe": 0.78,
+        "call_asgn_pct": 24.5
+      },
+      "oos_5y": {
+        "final_eq": 706982.0,
+        "mult": 2.83,
+        "cagr": 19.65,
+        "sh_mult": 1.469,
+        "dd": -25.72,
+        "sharpe": 0.92,
+        "call_asgn_pct": 26.9
+      },
+      "oos_10y": {
+        "final_eq": 3342276.0,
+        "mult": 13.37,
+        "cagr": 29.98,
+        "sh_mult": 1.742,
+        "dd": -25.72,
+        "sharpe": 1.27,
+        "call_asgn_pct": 25.9
+      }
+    },
+    {
+      "ma": "EMA(10/50/200)",
+      "type": "EMA",
+      "fast": 10,
+      "mid": 50,
+      "slow": 200,
+      "real_2_8y": {
+        "final_eq": 383900.0,
+        "mult": 1.54,
+        "cagr": 16.7,
+        "sh_mult": 1.459,
+        "dd": -26.02,
+        "sharpe": 0.77,
+        "call_asgn_pct": 24.5
+      },
+      "oos_5y": {
+        "final_eq": 764373.0,
+        "mult": 3.06,
+        "cagr": 21.28,
+        "sh_mult": 1.589,
+        "dd": -25.87,
+        "sharpe": 0.98,
+        "call_asgn_pct": 25.5
+      },
+      "oos_10y": {
+        "final_eq": 3382846.0,
+        "mult": 13.53,
+        "cagr": 30.14,
+        "sh_mult": 1.763,
+        "dd": -25.87,
+        "sharpe": 1.28,
+        "call_asgn_pct": 26.5
+      }
+    },
+    {
+      "ma": "EMA(10/30/100)",
+      "type": "EMA",
+      "fast": 10,
+      "mid": 30,
+      "slow": 100,
+      "real_2_8y": {
+        "final_eq": 361489.0,
+        "mult": 1.45,
+        "cagr": 14.2,
+        "sh_mult": 1.374,
+        "dd": -25.11,
+        "sharpe": 0.68,
+        "call_asgn_pct": 27.5
+      },
+      "oos_5y": {
+        "final_eq": 680830.0,
+        "mult": 2.72,
+        "cagr": 18.88,
+        "sh_mult": 1.415,
+        "dd": -25.06,
+        "sharpe": 0.89,
+        "call_asgn_pct": 26.9
+      },
+      "oos_10y": {
+        "final_eq": 2769634.0,
+        "mult": 11.08,
+        "cagr": 27.53,
+        "sh_mult": 1.444,
+        "dd": -25.06,
+        "sharpe": 1.19,
+        "call_asgn_pct": 26.3
+      }
+    },
+    {
+      "ma": "EMA(8/21/200)",
+      "type": "EMA",
+      "fast": 8,
+      "mid": 21,
+      "slow": 200,
+      "real_2_8y": {
+        "final_eq": 395603.0,
+        "mult": 1.58,
+        "cagr": 17.97,
+        "sh_mult": 1.503,
+        "dd": -25.81,
+        "sharpe": 0.82,
+        "call_asgn_pct": 24.5
+      },
+      "oos_5y": {
+        "final_eq": 652415.0,
+        "mult": 2.61,
+        "cagr": 18.01,
+        "sh_mult": 1.356,
+        "dd": -25.85,
+        "sharpe": 0.86,
+        "call_asgn_pct": 28.0
+      },
+      "oos_10y": {
+        "final_eq": 2509024.0,
+        "mult": 10.04,
+        "cagr": 26.26,
+        "sh_mult": 1.308,
+        "dd": -25.85,
+        "sharpe": 1.15,
+        "call_asgn_pct": 29.9
+      }
+    },
+    {
+      "ma": "EMA(10/50/150)",
+      "type": "EMA",
+      "fast": 10,
+      "mid": 50,
+      "slow": 150,
+      "real_2_8y": {
+        "final_eq": 359531.0,
+        "mult": 1.44,
+        "cagr": 13.97,
+        "sh_mult": 1.366,
+        "dd": -26.02,
+        "sharpe": 0.67,
+        "call_asgn_pct": 25.5
+      },
+      "oos_5y": {
+        "final_eq": 748014.0,
+        "mult": 2.99,
+        "cagr": 20.82,
+        "sh_mult": 1.555,
+        "dd": -25.21,
+        "sharpe": 0.96,
+        "call_asgn_pct": 25.5
+      },
+      "oos_10y": {
+        "final_eq": 3307692.0,
+        "mult": 13.23,
+        "cagr": 29.84,
+        "sh_mult": 1.724,
+        "dd": -25.21,
+        "sharpe": 1.27,
+        "call_asgn_pct": 26.5
+      }
+    },
+    {
+      "ma": "SMA(10/30/100)",
+      "type": "SMA",
+      "fast": 10,
+      "mid": 30,
+      "slow": 100,
+      "real_2_8y": {
+        "final_eq": 374331.0,
+        "mult": 1.5,
+        "cagr": 15.64,
+        "sh_mult": 1.422,
+        "dd": -24.84,
+        "sharpe": 0.74,
+        "call_asgn_pct": 25.0
+      },
+      "oos_5y": {
+        "final_eq": 525295.0,
+        "mult": 2.1,
+        "cagr": 14.74,
+        "sh_mult": 1.318,
+        "dd": -25.54,
+        "sharpe": 0.73,
+        "call_asgn_pct": 29.0
+      },
+      "oos_10y": {
+        "final_eq": 2577430.0,
+        "mult": 10.31,
+        "cagr": 27.59,
+        "sh_mult": 1.498,
+        "dd": -25.54,
+        "sharpe": 1.18,
+        "call_asgn_pct": 27.1
+      }
+    },
+    {
+      "ma": "SMA(10/30/200)",
+      "type": "SMA",
+      "fast": 10,
+      "mid": 30,
+      "slow": 200,
+      "real_2_8y": {
+        "final_eq": 363269.0,
+        "mult": 1.45,
+        "cagr": 14.4,
+        "sh_mult": 1.38,
+        "dd": -26.16,
+        "sharpe": 0.69,
+        "call_asgn_pct": 22.6
+      },
+      "oos_5y": {
+        "final_eq": 504891.0,
+        "mult": 2.02,
+        "cagr": 15.08,
+        "sh_mult": 1.476,
+        "dd": -25.71,
+        "sharpe": 0.73,
+        "call_asgn_pct": 28.0
+      },
+      "oos_10y": {
+        "final_eq": 2338195.0,
+        "mult": 9.35,
+        "cagr": 27.58,
+        "sh_mult": 1.479,
+        "dd": -25.71,
+        "sharpe": 1.17,
+        "call_asgn_pct": 28.5
+      }
+    },
+    {
+      "ma": "SMA(10/50/200)",
+      "type": "SMA",
+      "fast": 10,
+      "mid": 50,
+      "slow": 200,
+      "real_2_8y": {
+        "final_eq": 356519.0,
+        "mult": 1.43,
+        "cagr": 13.63,
+        "sh_mult": 1.355,
+        "dd": -26.06,
+        "sharpe": 0.67,
+        "call_asgn_pct": 26.9
+      },
+      "oos_5y": {
+        "final_eq": 563420.0,
+        "mult": 2.25,
+        "cagr": 17.63,
+        "sh_mult": 1.648,
+        "dd": -25.31,
+        "sharpe": 0.83,
+        "call_asgn_pct": 31.5
+      },
+      "oos_10y": {
+        "final_eq": 2606199.0,
+        "mult": 10.42,
+        "cagr": 29.1,
+        "sh_mult": 1.649,
+        "dd": -25.31,
+        "sharpe": 1.22,
+        "call_asgn_pct": 30.4
+      }
+    },
+    {
+      "ma": "SMA(20/50/200)",
+      "type": "SMA",
+      "fast": 20,
+      "mid": 50,
+      "slow": 200,
+      "real_2_8y": {
+        "final_eq": 339799.0,
+        "mult": 1.36,
+        "cagr": 11.68,
+        "sh_mult": 1.291,
+        "dd": -26.55,
+        "sharpe": 0.6,
+        "call_asgn_pct": 26.9
+      },
+      "oos_5y": {
+        "final_eq": 547873.0,
+        "mult": 2.19,
+        "cagr": 16.98,
+        "sh_mult": 1.602,
+        "dd": -26.13,
+        "sharpe": 0.8,
+        "call_asgn_pct": 30.1
+      },
+      "oos_10y": {
+        "final_eq": 2470851.0,
+        "mult": 9.88,
+        "cagr": 28.35,
+        "sh_mult": 1.563,
+        "dd": -26.13,
+        "sharpe": 1.18,
+        "call_asgn_pct": 26.0
+      }
+    }
+  ]
+}

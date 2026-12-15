@@ -1,0 +1,9 @@
+streamlit>=1.36.0
+pandas>=2.1.0
+numpy>=1.26.0
+scipy>=1.11.0
+plotly>=5.18.0
+yfinance>=0.2.40
+scikit-learn>=1.4.0
+alpaca-py>=0.28.0
+python-dotenv>=1.0.0

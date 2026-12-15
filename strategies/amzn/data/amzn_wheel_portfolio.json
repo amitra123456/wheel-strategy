@@ -1,0 +1,183 @@
+{
+  "symbol": "AMZN",
+  "inception_date": "2026-10-10",
+  "inception_spot": 262.5,
+  "active_track": "track_b_call_start",
+  "tracks": {
+    "track_a_put_start": {
+      "name": "Track A (Buy & Hold 1,000 Shares)",
+      "phase": "Buy & Hold Benchmark",
+      "initial_capital": 262500.0,
+      "cash_collateral": 0.0,
+      "core_shares": 1000.0,
+      "drip_shares": 0.0,
+      "entry_spot": 262.5,
+      "option_position": {
+        "symbol": "NONE",
+        "type": "NONE",
+        "strike": 0.0,
+        "expiration": "",
+        "contracts": 0,
+        "entry_price": 0.0,
+        "entry_premium": 0.0,
+        "entry_date": "",
+        "bid_at_entry": 0.0,
+        "ask_at_entry": 0.0,
+        "delta_at_entry": 0.0,
+        "last_at_entry": 0.0,
+        "live_mark_mid": 0.0,
+        "live_mark_bid": 0.0,
+        "live_mark_ask": 0.0,
+        "live_mark_last": 0.0,
+        "live_mark_delta": 0.0
+      },
+      "ledger": [
+        {
+          "date": "2026-10-12 09:30 ET",
+          "action": "BUY TO OPEN (CORE STOCK)",
+          "instrument": "AMZN Common Stock",
+          "qty": 1000.0,
+          "price": 262.5,
+          "cash_flow": "-$262,500.00",
+          "notes": "Benchmark Buy & Hold 1,000-share core position @ $262.50"
+        }
+      ],
+      "live_mtm": {
+        "as_of": "2026-12-02 15:37:58 ET",
+        "spot": 261.32,
+        "total_shares": 1000.0,
+        "shares_market_value": 261315.0,
+        "option_liability": 0.0,
+        "net_liquidation_value": 261315.0,
+        "unrealized_pnl": -1185.0,
+        "stock_leg_pnl": -1185.0,
+        "option_leg_pnl": 0.0
+      }
+    },
+    "track_b_call_start": {
+      "name": "Track B (Master Quantitative Wheel Strategy)",
+      "phase": "COVERED CALL (1,000 Core Shares Covered | Strike $280.00)",
+      "initial_capital": 260000.0,
+      "cash_collateral": 0.0,
+      "core_shares": 1000.0,
+      "drip_shares": 27.9273,
+      "entry_spot": 260.0,
+      "option_position": {
+        "symbol": "AMZN261218C00280000",
+        "type": "CALL",
+        "side": "SHORT",
+        "contracts": -10,
+        "strike": 280.0,
+        "expiration": "2026-12-18",
+        "entry_price": 2.04,
+        "bid_at_entry": 2.01,
+        "ask_at_entry": 2.08,
+        "last_at_entry": 2.03,
+        "delta_at_entry": 0.192,
+        "gross_premium": 2040.0,
+        "live_mark_mid": 1.98,
+        "live_mark_bid": 1.94,
+        "live_mark_ask": 2.03,
+        "live_mark_last": 1.98,
+        "live_mark_delta": 0.191
+      },
+      "ledger": [
+        {
+          "date": "2026-10-12 09:35 ET",
+          "action": "SELL TO OPEN (PUT)",
+          "instrument": "$260.00 Put (Exp 2026-10-16)",
+          "qty": -10.0,
+          "price": 3.4,
+          "cash_flow": "+$3,400.00",
+          "notes": "Phase 1 Cash Entry: 1W Put ($260.00 Strike, Exp 2026-10-16) on Spot $262.50"
+        },
+        {
+          "date": "2026-10-16 16:00 ET",
+          "action": "ASSIGNED ON SHORT PUT",
+          "instrument": "AMZN Common Stock",
+          "qty": 1000.0,
+          "price": 260.0,
+          "cash_flow": "-$260,000.00",
+          "notes": "Spot ($250.00) < Strike ($260.00). Cash collateral assigned for core stock."
+        },
+        {
+          "date": "2026-10-16 16:01 ET",
+          "action": "BUY MARKET DRIP SHARES",
+          "instrument": "AMZN Common Stock",
+          "qty": 13.6,
+          "price": 250.0,
+          "cash_flow": "-$3,400.00",
+          "notes": "Immediate reinvestment: 100% of $3,400 put premium into +13.6000 AMZN shares @ $250.00."
+        },
+        {
+          "date": "2026-10-23 15:41 ET",
+          "action": "PRE-EARNINGS BLACKOUT PAUSE",
+          "instrument": "AMZN Common Stock",
+          "qty": 0.0,
+          "price": 248.0,
+          "cash_flow": "$0.00",
+          "notes": "0-Delta Pre-Earnings Blackout active ahead of Oct 29 earnings (T-4d). Do not sell calls spanning print; hold 1,013.6000 shares 100% uncapped."
+        },
+        {
+          "date": "2026-11-02 22:22 ET",
+          "action": "SELL TO OPEN (CALL)",
+          "instrument": "AMZN261120C00265000",
+          "qty": -10,
+          "price": 1.6,
+          "cash_flow": "+$1,600.00",
+          "notes": "Executed under \ud83c\udf19 Market Closed (Regular Trading Hours: 09:30 \u2013 16:00 ET) @ $1.60 (Strike $265.0)."
+        },
+        {
+          "date": "2026-11-02 22:22 ET",
+          "action": "BUY MARKET DRIP SHARES",
+          "instrument": "AMZN Common Stock",
+          "qty": 6.5139,
+          "price": 245.6300048828125,
+          "cash_flow": "-$1,600.00",
+          "notes": "Immediate reinvestment: 100% of $1,600.00 call premium reinvested into +6.5139 AMZN shares @ $245.63."
+        },
+        {
+          "date": "2026-12-02 14:59 ET",
+          "action": "CALL EXPIRED WORTHLESS",
+          "instrument": "AMZN261120C00265000",
+          "qty": 10,
+          "price": 0.0,
+          "cash_flow": "$0.00",
+          "notes": "Spot ($261.09) <= Strike ($265.00). Kept 1,000 shares + 100% premium."
+        },
+        {
+          "date": "2026-12-02 14:59 ET",
+          "action": "SELL TO OPEN (CALL)",
+          "instrument": "AMZN261218C00280000",
+          "qty": -10,
+          "price": 2.04,
+          "cash_flow": "+$2,040.00",
+          "notes": "Executed under \ud83d\udfe2 14:30 \u2013 15:45 ET: Afternoon Power Hour (Covered Call Sweet Spot) @ $2.04 (Strike $280.0)."
+        },
+        {
+          "date": "2026-12-02 14:59 ET",
+          "action": "BUY MARKET DRIP SHARES",
+          "instrument": "AMZN Common Stock",
+          "qty": 7.8134,
+          "price": 261.0899963378906,
+          "cash_flow": "-$2,040.00",
+          "notes": "Immediate reinvestment: 100% of $2,040.00 call premium reinvested into +7.8134 AMZN shares @ $261.09."
+        }
+      ],
+      "live_mtm": {
+        "as_of": "2026-12-02 15:37:58 ET",
+        "spot": 261.32,
+        "total_shares": 1027.9273,
+        "shares_market_value": 268612.82,
+        "option_liability": 1980.0,
+        "net_liquidation_value": 266632.82,
+        "unrealized_pnl": 6632.82,
+        "stock_leg_pnl": 1351.73,
+        "option_leg_pnl": 60.0
+      }
+    }
+  },
+  "last_mtm_update": "2026-12-02 15:37:58 ET",
+  "current_spot": 261.32,
+  "current_regime": "REGIME 1: SUPER BULL BREAKOUT"
+}

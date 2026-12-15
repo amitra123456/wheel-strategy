@@ -1,0 +1,17 @@
+{
+  "symbol": "MSFT",
+  "created_at": "2026-12-14",
+  "initial_spot": 428.19,
+  "initial_value": 428190.0,
+  "ma_triplet": "EMA(10/50/200)",
+  "track_a_bh_shares": 1000.0,
+  "track_b": {
+    "state": "SHARES",
+    "shares": 1000.0,
+    "cash": 0.0,
+    "total_premium_collected": 0.0,
+    "trades_completed": 0,
+    "assignments": 0,
+    "open_option": null
+  }
+}
