@@ -1,7 +1,7 @@
 # 🔵 GOOG Adaptive Wheel Strategy Manual
 
 **Ticker:** `GOOG` (Alphabet Inc.)  
-**Production Engine:** 3-EMA (`EMA 10 / 30 / 200`) · 2-Tranche Staggered Cadence · Hybrid Cash Re-Entry  
+**Production Engine:** 3-EMA (`EMA 10 / 30 / 200`) · 2-Tranche Staggered Cadence · Immediate Share Re-Entry (All Regimes)  
 **Streamlit Desk:** `🔵 GOOG Adaptive Wheel Desk` (`trading/googl_wheel_desk.py`)  
 **Forecast Model:** `scripts/goog_2week_forecast_model.py` → `data/goog_2week_forecast.json`
 
@@ -22,8 +22,8 @@ Evaluate daily at market close (or live during trading hours) using `Spot`, `EMA
 | :--- | :--- | :--- | :---: | :--- |
 | **Regime 1** | `Spot > EMA10` **AND** `EMA10 > EMA30` | Super Bull | **10Δ** (Far OTM) | **Instant Buy Shares** |
 | **Regime 2** | `Spot > EMA30` *(not R1)* | Pullback Bull | **30Δ** (Moderate OTM) | **Instant Buy Shares** |
-| **Regime 3** | `Spot > EMA200` *(not R1/R2)* | Correction | **40Δ** (Near ATM) | **5-DTE 50Δ ATM Put** |
-| **Regime 4** | `Spot ≤ EMA200` | Macro Bear | **50Δ** (ATM Cushion) | **5-DTE 50Δ ATM Put** |
+| **Regime 3** | `Spot > EMA200` *(not R1/R2)* | Correction | **40Δ** (Near ATM) | **Instant Buy Shares** |
+| **Regime 4** | `Spot ≤ EMA200` | Macro Bear | **50Δ** (ATM Cushion) | **Instant Buy Shares** |
 
 > **Why R3 = 40Δ and R4 = 50Δ (down from 50Δ/60Δ):** Lowering R3/R4 call deltas cuts assignment rates during violent V-bottom rebounds from ~54% down to ~35–44%, avoiding buyback whipsaws while retaining strong ATM premium (+$145K–$163K over 10Y and shallower Max Drawdown).
 
@@ -44,12 +44,9 @@ Evaluate daily at market close (or live during trading hours) using `Spot`, `EMA
 ---
 
 ## 4. Cash Re-Entry Rules (When Assigned / Holding Cash)
-* **In Regime 1 or Regime 2 (Uptrend):**
-  * **Buy GOOG shares immediately at market/midpoint** rather than selling a cash-secured put.
-  * *Rationale:* Immediately restores full upside exposure and puts shares back to work selling GOOG's +15% richer 10-DTE covered calls.
-* **In Regime 3 or Regime 4 (Downtrend / Correction):**
-  * Sell a **5-DTE `50Δ` ATM Cash-Secured Put** (nearest Friday ~5–7 calendar days out).
-  * *Rationale:* Captures peak extrinsic value while establishing a lower cost basis during macro weakness.
+* **All Regimes (`R1–R4`):**
+  * **Buy GOOG shares immediately at market/midpoint as soon as cash becomes available after call assignment** (skip selling cash-secured puts).
+  * *Rationale:* Real Alpaca bars confirm GOOG's 5-DTE puts trade `-19.9%` cheaper than Black-Scholes and suffer R4 whipsaws, whereas immediately re-buying shares restores full upside and puts shares straight back to work harvesting GOOG's `+15%` richer 10-DTE covered calls (`+5.4%` Real CAGR improvement with 2-Tranche Staggering).
 
 ---
 

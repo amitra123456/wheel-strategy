@@ -51,20 +51,20 @@ TICKER_CONFIGS = [
         "symbol": "GOOG", "key": "goog", "name": "Alphabet Inc.", "sector": "Communication Services (XLC)",
         "ma_engine": "EMA(10/30/200)", "ma_type": "EMA", "ma_params": (10, 30, 200),
         "call_deltas": {1: 0.10, 2: 0.30, 3: 0.40, 4: 0.50},
-        "cash_mode": "hybrid_r12", "put_delta": 0.50,
-        "cash_rule": "Hybrid: Instant Buy Shares in R1–R2 | 5-DTE 50Δ ATM Put in R3–R4",
+        "cash_mode": "instant_all", "put_delta": 0.50, "tranches": 2,
+        "cash_rule": "All Regimes: Instant Buy Shares Immediately (Skip Puts)",
         "cadence": "2-Tranche Staggered (50% Even ISO Weeks / 50% Odd ISO Weeks)",
         "manual_path": "strategies/goog/STRATEGY_MANUAL.md",
         "rules_summary": {
-            "thesis": "GOOG's real 10-DTE covered calls pay +15% above Black-Scholes while 5-DTE puts trade -19.9% cheaper. Splitting into 2 staggered tranches and immediately re-buying shares in R1–R2 uptrends maximizes call harvesting while 50Δ puts cushion R3–R4 downtrends.",
+            "thesis": "GOOG's real 10-DTE covered calls pay +15% above Black-Scholes while 5-DTE puts trade -19.9% cheaper. Running 2 staggered tranches (50% Even / 50% Odd ISO weeks) and immediately re-buying GOOG shares as soon as cash becomes available after call assignment eliminates put whipsaws and keeps 100% of shares harvesting rich covered calls.",
             "regime_table": [
                 {"regime": "R1 · Super Bull", "condition": "Spot > EMA10 AND EMA10 > EMA30", "call_delta": "10Δ (10 DTE)", "cash_action": "Instant Buy Shares"},
                 {"regime": "R2 · Pullback Bull", "condition": "Spot > EMA30 (not R1)", "call_delta": "30Δ (10 DTE)", "cash_action": "Instant Buy Shares"},
-                {"regime": "R3 · Correction", "condition": "Spot > EMA200 (not R1/R2)", "call_delta": "40Δ (10 DTE)", "cash_action": "5-DTE 50Δ ATM Put"},
-                {"regime": "R4 · Macro Bear", "condition": "Spot ≤ EMA200", "call_delta": "50Δ (10 DTE)", "cash_action": "5-DTE 50Δ ATM Put"},
+                {"regime": "R3 · Correction", "condition": "Spot > EMA200 (not R1/R2)", "call_delta": "40Δ (10 DTE)", "cash_action": "Instant Buy Shares"},
+                {"regime": "R4 · Macro Bear", "condition": "Spot ≤ EMA200", "call_delta": "50Δ (10 DTE)", "cash_action": "Instant Buy Shares"},
             ],
             "blackout": "0–14 calendar days before earnings (includes Earnings Day T0; resume Day +1).",
-            "execution": "Limit orders at Alpaca Bid–Ask midpoint. 100% of collected premium reinvested into GOOG shares.",
+            "execution": "2-Tranche Staggered (Tranche A Even / Tranche B Odd ISO weeks). Limit orders at Alpaca midpoint; 100% of premium reinvested into GOOG shares.",
         },
     },
     {
@@ -348,9 +348,23 @@ def _simulate_real_alpaca_ledger(client, sym: str, hist: pd.DataFrame, reg_arr: 
                 in_blk[i] = True
 
     bh_sh = init_cash / float(closes[0])
-    sh, cash, st, ot, K, ei = bh_sh, 0.0, "SHARES", None, 0.0, 0
-    avg_cost = float(closes[0])
-    open_tr = None
+    n_tranches = int(cfg.get("tranches", 1))
+    # Initialize N independent tranches (1 for full-block tickers; 2 for GOOG Even/Odd ISO week stagger)
+    tranches = []
+    for t_idx in range(n_tranches):
+        tranches.append({
+            "label": f"T{'A' if t_idx == 0 else 'B'}" if n_tranches == 2 else "",
+            "parity": t_idx,  # 0 = Even ISO week, 1 = Odd ISO week
+            "sh": bh_sh / n_tranches,
+            "cash": 0.0,
+            "st": "SHARES",
+            "ot": None,
+            "K": 0.0,
+            "ei": 0,
+            "avg_cost": float(closes[0]),
+            "open_tr": None,
+        })
+
     trades = [{
         "entry_date": dates[0].strftime("%Y-%m-%d"),
         "exit_date": dates[0].strftime("%Y-%m-%d"),
@@ -375,128 +389,145 @@ def _simulate_real_alpaca_ledger(client, sym: str, hist: pd.DataFrame, reg_arr: 
 
     for i in range(len(closes)):
         s, iv, reg = float(closes[i]), float(ivs[i]), int(regs_r[i])
-        if ot is not None and i >= ei:
-            asgn = False
-            if ot == "PUT":
-                if s <= K:
-                    sh += cash / K; avg_cost = K; cash = 0.0; st = "SHARES"; asgn = True
-                else:
-                    st = "CASH"
-                net_pnl = (open_tr["entry_px"] - max(0.0, K - s)) * open_tr["contracts"] * 100.0
-            else:
-                if s >= K:
-                    cash += sh * K; sh = 0.0; st = "CASH"; asgn = True
-                else:
-                    st = "SHARES"
-                net_pnl = (open_tr["entry_px"] - max(0.0, s - K)) * open_tr["contracts"] * 100.0
-            open_tr["exit_date"] = dates[i].strftime("%Y-%m-%d")
-            open_tr["exit_spot"] = round(s, 2)
-            open_tr["assigned"] = asgn
-            open_tr["outcome"] = "ASSIGNED" if asgn else "EXPIRED OTM"
-            open_tr["net_pnl_usd"] = round(float(net_pnl), 0)
-            open_tr["prem_usd"] = round(float(open_tr["entry_px"] * open_tr["contracts"] * 100.0), 0)
-            trades.append(open_tr)
-            ot = None; open_tr = None
+        iso_wk = int(dates[i].isocalendar().week)
+        day_eq = 0.0
 
-        if ot is None:
-            if st == "CASH":
-                if cfg["cash_mode"] == "hybrid_r12" and reg in (1, 2):
-                    bought_sh = cash / s
-                    sh += bought_sh; avg_cost = s; cash = 0.0; st = "SHARES"
-                    trades.append({
-                        "entry_date": dates[i].strftime("%Y-%m-%d"),
-                        "exit_date": dates[i].strftime("%Y-%m-%d"),
-                        "expiry": "SPOT",
-                        "type": "BUY_SHARES",
-                        "occ": f"BUY {int(round(bought_sh)):,} {sym}",
-                        "regime": reg,
-                        "delta_target": 100,
-                        "entry_spot": round(s, 2),
-                        "exit_spot": round(s, 2),
-                        "strike": round(s, 2),
-                        "contracts": int(round(bought_sh)),
-                        "entry_px": round(s, 2),
-                        "bs_px": round(s, 2),
-                        "assigned": False,
-                        "outcome": f"RE-BOUGHT {int(round(bought_sh)):,} SH",
-                        "prem_usd": 0.0,
-                        "net_pnl_usd": 0.0,
-                        "source": "SPOT",
-                    })
+        for tr in tranches:
+            t_tag = f"[{tr['label']}] " if tr["label"] else ""
+            if tr["ot"] is not None and i >= tr["ei"]:
+                asgn = False
+                if tr["ot"] == "PUT":
+                    if s <= tr["K"]:
+                        tr["sh"] += tr["cash"] / tr["K"]; tr["avg_cost"] = tr["K"]; tr["cash"] = 0.0; tr["st"] = "SHARES"; asgn = True
+                    else:
+                        tr["st"] = "CASH"
+                    net_pnl = (tr["open_tr"]["entry_px"] - max(0.0, tr["K"] - s)) * tr["open_tr"]["contracts"] * 100.0
                 else:
-                    T = 5 / 252.0
-                    K_tgt = _strike_put(s, T, r, iv, cfg["put_delta"])
-                    exp_dt = _next_friday(dates[i], 4)
-                    real_px, k_m, occ = _fetch_real_bar(client, sym, dates[i], exp_dt, "P", K_tgt)
-                    T_real = max(1, (exp_dt - dates[i]).days) / 365.0
-                    bs_px = _bs_put(s, k_m, T_real, r, iv)
-                    px = real_px if real_px is not None else bs_px
-                    K = k_m
-                    cts = max(1, int((cash / K) // 100))
-                    sh += px * (cash / K) / s
-                    ot = "PUT"; ei = i + 5
-                    open_tr = {
-                        "entry_date": dates[i].strftime("%Y-%m-%d"), "expiry": exp_dt.strftime("%Y-%m-%d"),
-                        "type": "PUT", "occ": occ, "regime": reg, "delta_target": int(cfg["put_delta"] * 100),
-                        "entry_spot": round(s, 2), "strike": round(K, 2), "contracts": cts,
-                        "entry_px": round(px, 2), "bs_px": round(bs_px, 2),
-                        "source": "ALPACA" if real_px is not None else "BS_FALLBACK",
-                    }
-            if st == "SHARES" and ot is None and not in_blk[i]:
-                cd = cfg["call_deltas"].get(reg, 0.40)
-                if cd > 0:
-                    T = 10 / 252.0
-                    K_tgt = _strike_call(s, T, r, iv, cd)
-                    exp_dt = _next_friday(dates[i], 11)
-                    real_px, k_m, occ = _fetch_real_bar(client, sym, dates[i], exp_dt, "C", K_tgt)
-                    T_real = max(1, (exp_dt - dates[i]).days) / 365.0
-                    bs_px = _bs_call(s, k_m, T_real, r, iv)
-                    px = real_px if real_px is not None else bs_px
-                    K = k_m
-                    cts = max(1, int(sh // 100))
-                    sh += px * sh / s
-                    ot = "CALL"; ei = i + 10
-                    open_tr = {
-                        "entry_date": dates[i].strftime("%Y-%m-%d"), "expiry": exp_dt.strftime("%Y-%m-%d"),
-                        "type": "CALL", "occ": occ, "regime": reg, "delta_target": int(cd * 100),
-                        "entry_spot": round(s, 2), "strike": round(K, 2), "contracts": cts,
-                        "entry_px": round(px, 2), "bs_px": round(bs_px, 2),
-                        "source": "ALPACA" if real_px is not None else "BS_FALLBACK",
-                    }
+                    if s >= tr["K"]:
+                        tr["cash"] += tr["sh"] * tr["K"]; tr["sh"] = 0.0; tr["st"] = "CASH"; asgn = True
+                    else:
+                        tr["st"] = "SHARES"
+                    net_pnl = (tr["open_tr"]["entry_px"] - max(0.0, s - tr["K"])) * tr["open_tr"]["contracts"] * 100.0
+                tr["open_tr"]["exit_date"] = dates[i].strftime("%Y-%m-%d")
+                tr["open_tr"]["exit_spot"] = round(s, 2)
+                tr["open_tr"]["assigned"] = asgn
+                tr["open_tr"]["outcome"] = f"{t_tag}{'ASSIGNED' if asgn else 'EXPIRED OTM'}"
+                tr["open_tr"]["net_pnl_usd"] = round(float(net_pnl), 0)
+                tr["open_tr"]["prem_usd"] = round(float(tr["open_tr"]["entry_px"] * tr["open_tr"]["contracts"] * 100.0), 0)
+                trades.append(tr["open_tr"])
+                tr["ot"] = None; tr["open_tr"] = None
 
-        rem = max(0, (ei - i) / 252.0)
-        liab = _bs_put(s, K, rem, r, iv) * (cash / K) if ot == "PUT" else (_bs_call(s, K, rem, r, iv) * sh if ot == "CALL" else 0.0)
-        eq_w.append(cash + sh * s - liab)
+            if tr["ot"] is None:
+                if tr["st"] == "CASH":
+                    instant_buy = (cfg["cash_mode"] == "instant_all") or (cfg["cash_mode"] == "hybrid_r12" and reg in (1, 2))
+                    if instant_buy:
+                        bought_sh = tr["cash"] / s
+                        tr["sh"] += bought_sh; tr["avg_cost"] = s; tr["cash"] = 0.0; tr["st"] = "SHARES"
+                        trades.append({
+                            "entry_date": dates[i].strftime("%Y-%m-%d"),
+                            "exit_date": dates[i].strftime("%Y-%m-%d"),
+                            "expiry": "SPOT",
+                            "type": "BUY_SHARES",
+                            "occ": f"{t_tag}BUY {int(round(bought_sh)):,} {sym}",
+                            "regime": reg,
+                            "delta_target": 100,
+                            "entry_spot": round(s, 2),
+                            "exit_spot": round(s, 2),
+                            "strike": round(s, 2),
+                            "contracts": int(round(bought_sh)),
+                            "entry_px": round(s, 2),
+                            "bs_px": round(s, 2),
+                            "assigned": False,
+                            "outcome": f"{t_tag}RE-BOUGHT {int(round(bought_sh)):,} SH",
+                            "prem_usd": 0.0,
+                            "net_pnl_usd": 0.0,
+                            "source": "SPOT",
+                        })
+                    else:
+                        T = 5 / 252.0
+                        K_tgt = _strike_put(s, T, r, iv, cfg["put_delta"])
+                        exp_dt = _next_friday(dates[i], 4)
+                        real_px, k_m, occ = _fetch_real_bar(client, sym, dates[i], exp_dt, "P", K_tgt)
+                        T_real = max(1, (exp_dt - dates[i]).days) / 365.0
+                        bs_px = _bs_put(s, k_m, T_real, r, iv)
+                        px = real_px if real_px is not None else bs_px
+                        tr["K"] = k_m
+                        cts = max(1, int((tr["cash"] / tr["K"]) // 100))
+                        tr["sh"] += px * (tr["cash"] / tr["K"]) / s
+                        tr["ot"] = "PUT"; tr["ei"] = i + 5
+                        tr["open_tr"] = {
+                            "entry_date": dates[i].strftime("%Y-%m-%d"), "expiry": exp_dt.strftime("%Y-%m-%d"),
+                            "type": "PUT", "occ": occ, "regime": reg, "delta_target": int(cfg["put_delta"] * 100),
+                            "entry_spot": round(s, 2), "strike": round(tr["K"], 2), "contracts": cts,
+                            "entry_px": round(px, 2), "bs_px": round(bs_px, 2),
+                            "source": "ALPACA" if real_px is not None else "BS_FALLBACK",
+                        }
+
+                # For 2-tranche staggering: Tranche A opens on Even ISO weeks, Tranche B on Odd ISO weeks
+                tranche_turn = (n_tranches == 1) or (iso_wk % 2 == tr["parity"])
+                if tr["st"] == "SHARES" and tr["ot"] is None and not in_blk[i] and tranche_turn:
+                    cd = cfg["call_deltas"].get(reg, 0.40)
+                    if cd > 0:
+                        T = 10 / 252.0
+                        K_tgt = _strike_call(s, T, r, iv, cd)
+                        exp_dt = _next_friday(dates[i], 11)
+                        real_px, k_m, occ = _fetch_real_bar(client, sym, dates[i], exp_dt, "C", K_tgt)
+                        T_real = max(1, (exp_dt - dates[i]).days) / 365.0
+                        bs_px = _bs_call(s, k_m, T_real, r, iv)
+                        px = real_px if real_px is not None else bs_px
+                        tr["K"] = k_m
+                        cts = max(1, int(tr["sh"] // 100))
+                        tr["sh"] += px * tr["sh"] / s
+                        tr["ot"] = "CALL"; tr["ei"] = i + 10
+                        tr["open_tr"] = {
+                            "entry_date": dates[i].strftime("%Y-%m-%d"), "expiry": exp_dt.strftime("%Y-%m-%d"),
+                            "type": "CALL", "occ": occ, "regime": reg, "delta_target": int(cd * 100),
+                            "entry_spot": round(s, 2), "strike": round(tr["K"], 2), "contracts": cts,
+                            "entry_px": round(px, 2), "bs_px": round(bs_px, 2),
+                            "source": "ALPACA" if real_px is not None else "BS_FALLBACK",
+                        }
+
+            rem = max(0, (tr["ei"] - i) / 252.0)
+            liab = _bs_put(s, tr["K"], rem, r, iv) * (tr["cash"] / tr["K"]) if tr["ot"] == "PUT" else (_bs_call(s, tr["K"], rem, r, iv) * tr["sh"] if tr["ot"] == "CALL" else 0.0)
+            day_eq += tr["cash"] + tr["sh"] * s - liab
+
+        eq_w.append(day_eq)
         eq_bh.append(bh_sh * s)
 
-    # Current open position snapshot (Stock + Open Option Mark-to-Market P&L)
+    # Current open position snapshot aggregated across tranches
     last_s = float(closes[-1])
     last_iv = float(ivs[-1])
-    stock_val = round(sh * last_s, 2)
-    stock_cost = round(sh * avg_cost, 2)
+    tot_sh = sum(tr["sh"] for tr in tranches)
+    tot_cash = sum(tr["cash"] for tr in tranches)
+    w_avg_cost = (sum(tr["sh"] * tr["avg_cost"] for tr in tranches) / tot_sh) if tot_sh > 0 else last_s
+    stock_val = round(tot_sh * last_s, 2)
+    stock_cost = round(tot_sh * w_avg_cost, 2)
     stock_pnl = round(stock_val - stock_cost, 2)
-    stock_pnl_pct = round(((last_s / avg_cost) - 1.0) * 100.0, 2) if avg_cost > 0 else 0.0
+    stock_pnl_pct = round(((last_s / w_avg_cost) - 1.0) * 100.0, 2) if w_avg_cost > 0 else 0.0
 
+    # Pick latest open option across tranches for summary card
+    open_opts = [tr["open_tr"] for tr in tranches if tr["open_tr"] is not None]
     opt_pos = None
-    if open_tr is not None:
-        rem_t = max(1, (pd.Timestamp(open_tr["expiry"]) - dates[-1]).days) / 365.0
-        mark = _bs_put(last_s, open_tr["strike"], rem_t, r, last_iv) if open_tr["type"] == "PUT" else _bs_call(last_s, open_tr["strike"], rem_t, r, last_iv)
-        opt_pnl = (open_tr["entry_px"] - mark) * open_tr["contracts"] * 100.0
-        opt_pnl_pct = ((open_tr["entry_px"] - mark) / max(0.01, open_tr["entry_px"])) * 100.0
+    if open_opts:
+        latest_op = sorted(open_opts, key=lambda x: x["entry_date"])[-1]
+        rem_t = max(1, (pd.Timestamp(latest_op["expiry"]) - dates[-1]).days) / 365.0
+        mark = _bs_put(last_s, latest_op["strike"], rem_t, r, last_iv) if latest_op["type"] == "PUT" else _bs_call(last_s, latest_op["strike"], rem_t, r, last_iv)
+        opt_pnl = (latest_op["entry_px"] - mark) * latest_op["contracts"] * 100.0
+        opt_pnl_pct = ((latest_op["entry_px"] - mark) / max(0.01, latest_op["entry_px"])) * 100.0
         opt_pos = {
-            "type": open_tr["type"], "occ": open_tr["occ"], "strike": open_tr["strike"],
-            "expiry": open_tr["expiry"], "contracts": open_tr["contracts"],
-            "entry_date": open_tr["entry_date"], "entry_px": open_tr["entry_px"],
+            "type": latest_op["type"], "occ": latest_op["occ"], "strike": latest_op["strike"],
+            "expiry": latest_op["expiry"], "contracts": latest_op["contracts"],
+            "entry_date": latest_op["entry_date"], "entry_px": latest_op["entry_px"],
             "mark_px": round(mark, 2), "pnl_usd": round(opt_pnl, 2), "pnl_pct": round(opt_pnl_pct, 1),
-            "source": open_tr["source"],
+            "source": latest_op["source"],
         }
 
     positions = {
-        "state": st,
-        "cash_usd": round(cash, 2),
+        "state": "SHARES" if tot_sh > 0 else "CASH",
+        "cash_usd": round(tot_cash, 2),
         "stock": {
-            "shares": round(sh, 2),
-            "avg_cost": round(avg_cost, 2),
+            "shares": round(tot_sh, 2),
+            "avg_cost": round(w_avg_cost, 2),
             "spot": round(last_s, 2),
             "market_value": stock_val,
             "pnl_usd": stock_pnl,
@@ -643,11 +674,15 @@ def _fetch_live_snapshot(client, cfg: dict) -> dict:
     live_put = _pick_live_option(tk, sym, spot, hv20, "PUT", cfg["put_delta"], min_days=3, target_days=6)
     live_call = _pick_live_option(tk, sym, spot, hv20, "CALL", active_cd, min_days=8, target_days=14) if active_cd > 0 else None
 
-    if cfg["cash_mode"] == "hybrid_r12" and regime in (1, 2):
+    if cfg["cash_mode"] == "instant_all" or (cfg["cash_mode"] == "hybrid_r12" and regime in (1, 2)):
         cash_directive = {
             "action": "INSTANT_BUY",
             "headline": f"Buy {sym} Shares Immediately @ ~${spot:.2f}",
-            "detail": f"Hybrid rule active in R{regime} uptrend — skip puts and re-enter shares immediately.",
+            "detail": (
+                f"Immediate Re-Buy rule (All Regimes) — re-enter {sym} shares as soon as cash is available after call assignment."
+                if cfg["cash_mode"] == "instant_all"
+                else f"Hybrid rule active in R{regime} uptrend — skip puts and re-enter shares immediately."
+            ),
             "option": live_put,
         }
     else:
