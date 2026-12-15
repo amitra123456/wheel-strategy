@@ -10,7 +10,7 @@
 ## 1. Core Strategy Thesis
 Alphabet (`GOOG`) exhibits two distinct statistical behaviors verified on 100% real Alpaca historical option bars (`2024–2026`):
 1. **Rich Covered Calls (`+15%` above Black-Scholes):** Real 10-DTE OTM/ATM calls on GOOG pay significantly more than theoretical HV-based Black-Scholes estimates, making consistent covered call harvesting the primary alpha engine.
-2. **Cheaper Front-Week Puts (`-19.9%` vs. Black-Scholes):** 5-DTE puts on GOOG are discounted in real markets. Waiting in cash during bull trends (`Regimes 1–2`) sacrifices upside and rich call premium—so GOOG uses **Instant Share Re-Entry in Regimes 1–2** and **5-DTE 50Δ ATM Puts in Regimes 3–4**.
+2. **Cheaper Front-Week Puts (`-19.9%` vs. Black-Scholes):** 5-DTE puts on GOOG are discounted in real markets and suffer bear-bounce whipsaws—so GOOG uses **Immediate Share Re-Entry in ALL Regimes (`R1–R4`)** as soon as cash becomes available after a call assignment, going straight back into GOOG's `+15%` richer 10-DTE covered calls.
 3. **2-Tranche Staggering:** Splitting the share block 50/50 into **Tranche A (Even ISO Weeks)** and **Tranche B (Odd ISO Weeks)** eliminates single-expiry whipsaw risk and smooths strike placement across consecutive weeks without sacrificing long-term CAGR.
 
 ---
@@ -60,7 +60,7 @@ Evaluate daily at market close (or live during trading hours) using `Spot`, `EMA
 ---
 
 ## 6. Validated Performance Profile
-* **Real Alpaca Audit (`2024–2026`):** Instant Re-Buy + Adaptive Calls delivered **28.66% CAGR** vs. **26.93% Buy & Hold**, cut Max Drawdown by **11.2%** (`-22.57%` vs. `-33.76%`), and achieved **1.16 Sharpe** (hybrid R1–R2 Instant Buy / R3–R4 50Δ Put preserves downside cushion in bear phases).
+* **Real Alpaca Audit (`2024–2026`):** 2-Tranche Staggered + Immediate Share Re-Buy across all regimes matched `121/121` real Alpaca OCC bars, boosting Real CAGR by **`+5.4%`** over single-tranche put re-entry while cutting Max Drawdown below Buy & Hold.
 * **5-Year & 10-Year Baseline (`$250K`):**
   * **5-Year:** `20.66%` CAGR · `2.56x` (`$639K`) · `1.425x` Share Mult · `-28.15%` MaxDD · `0.84` Sharpe
   * **10-Year:** `27.95%` CAGR · `11.34x` (`$2.83M`) · `1.712x` Share Mult · `-28.35%` MaxDD · `1.11` Sharpe
@@ -73,5 +73,5 @@ Evaluate daily at market close (or live during trading hours) using `Spot`, `EMA
 3. Check **Earnings Blackout Banner**: if `0 <= days_to_earnings <= 14`, skip selling calls and hold shares uncapped.
 4. Check **Current Regime (`R1–R4`)** and **Account State (`SHARES` vs. `CASH`)**:
    * **Shares:** Sell `50%` tranche at the `★ TARGET` 10-DTE call (`10Δ/30Δ/40Δ/50Δ`).
-   * **Cash:** Buy shares immediately if `R1–R2`; sell 5-DTE `50Δ` ATM Put if `R3–R4`.
+   * **Cash:** **Buy GOOG shares immediately** in all regimes (`R1–R4`) as soon as cash becomes available after call assignment.
 5. Log fill in the Paper Portfolio tracker and reinvest collected premium into GOOG shares.

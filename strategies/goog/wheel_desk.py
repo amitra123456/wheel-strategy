@@ -880,19 +880,12 @@ def fetch_goog_live_state() -> dict:
     sniper_vrocket_px = round(spot * 1.03, 2)
     is_exhaustion_turn_candle = (spot >= open_today) or (spot >= prev_close)
 
-    # Primary Cash Re-Entry Rule: Instant Buy Shares in R1-R2 (Uptrend) | 5-DTE 50Δ ATM Put in R3-R4 (Downtrend)
-    if regime_id in (1, 2):
-        cash_reentry_mode = "⚡ INSTANT BUY SHARES (R1–R2 Uptrend: Skip Put Wait → Go Straight to Covered Call)"
-        cash_reentry_reason = (
-            f"Regime {regime_id} Uptrend (Spot ${spot:.2f} > EMA30 ${ema30:.2f}): Immediately buy GOOG shares "
-            f"to avoid cash drag and capture +15% richer real-market covered call premiums (31.46% CAGR / 1.27 Sharpe on real Alpaca 2024–2026)."
-        )
-    else:
-        cash_reentry_mode = "📥 5-DTE 50Δ ATM PUT (R3–R4 Downtrend: Peak Extrinsic Put Entry)"
-        cash_reentry_reason = (
-            f"Regime {regime_id} Downtrend (Spot ${spot:.2f} <= EMA30 ${ema30:.2f}): Sell 1-Week 50Δ ATM Put "
-            f"to harvest peak extrinsic (~1.18%) and cushion downside instead of catching a falling knife."
-        )
+    # Primary Cash Re-Entry Rule: Immediate Share Re-Buy in ALL Regimes (R1-R4) as soon as cash is available
+    cash_reentry_mode = "⚡ INSTANT BUY SHARES (All Regimes R1–R4: Skip Puts → Go Straight to Covered Call)"
+    cash_reentry_reason = (
+        f"Regime {regime_id} (Spot ${spot:.2f}): Immediately re-buy GOOG shares as soon as cash becomes available "
+        f"after call assignment to avoid discounted 5-DTE put whipsaws and capture +15% richer 10-DTE covered call premiums."
+    )
 
     return {
         "symbol": SYMBOL,
@@ -2182,7 +2175,7 @@ Options to Sell — Active Tranche (5 Contracts = 500 Shares | 50% of 1,000-sh B
 <span><b>Target:</b> <code>{int(live['target_call_delta']*100)}Δ Call</code></span>
 </div>
 <div style="color:#10b981;">
-<b>Policy:</b> Calls <code>10Δ/30Δ/40Δ/50Δ</code> + Blackout <code>0–14d (incl. T0, Resume D+1)</code> &nbsp;|&nbsp; Cash: <code>Instant R1–R2</code> / <code>50Δ Put R3–R4</code> &nbsp;|&nbsp; <span style="color:#f59e0b;"><b>Active Roll:</b> {live.get('active_tranche_live', 'Tranche B')}</span>
+<b>Policy:</b> Calls <code>10Δ/30Δ/40Δ/50Δ</code> + Blackout <code>0–14d (incl. T0, Resume D+1)</code> &nbsp;|&nbsp; Cash: <code>Instant Buy Shares (All Regimes)</code> &nbsp;|&nbsp; <span style="color:#f59e0b;"><b>Active Roll:</b> {live.get('active_tranche_live', 'Tranche B')}</span>
 </div>
 </div>
 <div style="font-size:0.70rem; font-weight:700; color:#94a3b8; margin-bottom:4px; text-transform:uppercase; letter-spacing:0.4px;">

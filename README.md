@@ -10,7 +10,7 @@ Each ticker lives in its own self-contained folder under `strategies/<ticker>/` 
 
 | Ticker | Folder | Regime Engine | 10-DTE Call Deltas (`R1 / R2 / R3 / R4`) | Cash Re-Entry Rule | Cadence | Earnings Blackout |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **GOOG** | [`strategies/goog/`](strategies/goog/STRATEGY_MANUAL.md) | `EMA(10/30/200)` | `10Δ / 30Δ / 40Δ / 50Δ` | **R1–R2:** Instant Buy Shares<br>**R3–R4:** 5-DTE `50Δ` ATM Put | **2-Tranche Staggered** (`50%` Even / `50%` Odd ISO Weeks) | `0–14d` (incl. `T0`, resume `Day +1`) |
+| **GOOG** | [`strategies/goog/`](strategies/goog/STRATEGY_MANUAL.md) | `EMA(10/30/200)` | `10Δ / 30Δ / 40Δ / 50Δ` | **All Regimes:** Instant Buy Shares Immediately | **2-Tranche Staggered** (`50%` Even / `50%` Odd ISO Weeks) | `0–14d` (incl. `T0`, resume `Day +1`) |
 | **AMZN** | [`strategies/amzn/`](strategies/amzn/STRATEGY_MANUAL.md) | `EMA(10/50/150)` + `SMA(180)` | `20Δ / 35Δ / 25Δ / 18Δ (R4A) / 25Δ (R4B)` | **All Regimes:** 5-DTE `50Δ` ATM Put | Full 100% block (10 DTE) | `0–14d` (incl. `T0`, resume `Day +1`) |
 | **NVDA** | [`strategies/nvda/`](strategies/nvda/STRATEGY_MANUAL.md) | `SMA(10/30/100)` | `10Δ / 35Δ / 30Δ / 40Δ` | **All Regimes:** 5-DTE `60Δ` (+1 Strike ITM) Put | Full 100% block (10 DTE) | `0–14d` (incl. `T0`, resume `Day +1`) |
 | **MSFT** | [`strategies/msft/`](strategies/msft/STRATEGY_MANUAL.md) | `EMA(10/50/200)` | `10Δ / 30Δ / 35Δ / 45Δ` | **All Regimes:** 5-DTE `50Δ` ATM Put | Full 100% block (10 DTE) | `0–14d` (incl. `T0`, resume `Day +1`) |
