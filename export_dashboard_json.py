@@ -217,6 +217,14 @@ def _next_friday(dt: pd.Timestamp, min_cal_days: int) -> pd.Timestamp:
     return tgt + pd.Timedelta(days=(4 - tgt.weekday()) % 7)
 
 
+def _tranche_friday(dt: pd.Timestamp, min_cal_days: int, parity: int | None = None) -> pd.Timestamp:
+    """Returns a Friday expiry >= min_cal_days out; for 2-tranche tickers enforces Even (0) vs Odd (1) ISO-week Friday so tranches never collide."""
+    exp = _next_friday(dt, min_cal_days)
+    if parity is not None and (int(exp.isocalendar().week) % 2) != parity:
+        exp = exp + pd.Timedelta(days=7)
+    return exp
+
+
 def _occ_symbol(sym: str, exp_dt: pd.Timestamp, cp: str, strike: float) -> str:
     return f"{sym}{exp_dt.strftime('%y%m%d')}{cp}{int(round(strike * 1000)):08d}"
 
@@ -291,7 +299,10 @@ def _pick_live_option(tk, sym: str, spot: float, hv20: float, opt_type: str, tar
     """Fetches the live target option strike/expiry/mid/delta from Alpaca (YF fallback)."""
     today = pd.Timestamp.now().normalize()
     exps = list(tk.options or [])
-    exp_days = [(e, (pd.Timestamp(e) - today).days) for e in exps if (pd.Timestamp(e) - today).days >= min_days]
+    # Prefer Friday expirations (weekday == 4) so live recommendations never pick mid-week calls
+    fri_exps = [e for e in exps if pd.Timestamp(e).weekday() == 4]
+    use_exps = fri_exps if fri_exps else exps
+    exp_days = [(e, (pd.Timestamp(e) - today).days) for e in use_exps if (pd.Timestamp(e) - today).days >= min_days]
     if not exp_days:
         return None
     best_exp, dte = min(exp_days, key=lambda x: abs(x[1] - target_days))
@@ -478,7 +489,9 @@ def _simulate_real_alpaca_ledger(client, sym: str, hist: pd.DataFrame, reg_arr: 
                         px = real_px if real_px is not None else bs_px
                         tr["K"] = k_m
                         cts = max(1, int((tr["cash"] / tr["K"]) // 100))
-                        tr["sh"] += px * (tr["cash"] / tr["K"]) / s
+                        prem_credit = round(float(round(px, 2) * cts * 100.0), 0)
+                        reinv_sh = (px * (tr["cash"] / tr["K"])) / s
+                        tr["sh"] += reinv_sh
                         tr["ot"] = "PUT"; tr["exp_dt"] = exp_dt
                         tr["open_tr"] = {
                             "entry_date": dates[i].strftime("%Y-%m-%d"), "expiry": exp_dt.strftime("%Y-%m-%d"),
@@ -487,23 +500,45 @@ def _simulate_real_alpaca_ledger(client, sym: str, hist: pd.DataFrame, reg_arr: 
                             "entry_px": round(px, 2), "bs_px": round(bs_px, 2),
                             "source": "ALPACA" if real_px is not None else "BS_FALLBACK",
                         }
+                        if prem_credit > 0:
+                            trades.append({
+                                "entry_date": dates[i].strftime("%Y-%m-%d"),
+                                "exit_date": dates[i].strftime("%Y-%m-%d"),
+                                "expiry": "SPOT",
+                                "type": "BUY_SHARES",
+                                "occ": f"{t_tag}BUY {reinv_sh:.1f} {sym}",
+                                "regime": reg,
+                                "delta_target": 100,
+                                "entry_spot": round(s, 2),
+                                "exit_spot": round(s, 2),
+                                "strike": round(s, 2),
+                                "contracts": round(reinv_sh, 2),
+                                "entry_px": round(s, 2),
+                                "bs_px": round(s, 2),
+                                "assigned": False,
+                                "outcome": f"{t_tag}BOUGHT {reinv_sh:.1f} SH (PREM)",
+                                "prem_usd": 0.0,
+                                "cash_flow_usd": -prem_credit,
+                                "source": "SPOT",
+                            })
 
-                # For 2-tranche staggering: Tranche A opens on Even ISO weeks, Tranche B on Odd ISO weeks
-                tranche_turn = (n_tranches == 1) or (iso_wk % 2 == tr["parity"])
+                # For 2-tranche staggering: Tranche A always expires on Even ISO-week Fridays, Tranche B on Odd ISO-week Fridays (2–3 weeks out if starting mid-week)
                 flush_skip = (skip_r34_thresh is not None) and (reg >= 3) and (float(ret5_r[i]) <= float(skip_r34_thresh))
-                if tr["st"] == "SHARES" and tr["ot"] is None and not in_blk[i] and tranche_turn and not flush_skip:
+                if tr["st"] == "SHARES" and tr["ot"] is None and not in_blk[i] and not flush_skip:
                     cd = cfg["call_deltas"].get(reg, 0.40)
                     if cd > 0:
-                        T = 10 / 252.0
-                        K_tgt = _strike_call(s, T, r, iv, cd)
-                        exp_dt = _next_friday(dates[i], 11)
+                        exp_dt = _tranche_friday(dates[i], 11, tr["parity"] if n_tranches == 2 else None)
+                        T_est = max(7, (exp_dt - dates[i]).days) / 365.0
+                        K_tgt = _strike_call(s, T_est, r, iv, cd)
                         real_px, k_m, occ = _fetch_real_bar(client, sym, dates[i], exp_dt, "C", K_tgt)
                         T_real = max(1, (exp_dt - dates[i]).days) / 365.0
                         bs_px = _bs_call(s, k_m, T_real, r, iv)
                         px = real_px if real_px is not None else bs_px
                         tr["K"] = k_m
                         cts = max(1, int(tr["sh"] // 100))
-                        tr["sh"] += px * tr["sh"] / s
+                        prem_credit = round(float(round(px, 2) * cts * 100.0), 0)
+                        reinv_sh = (px * tr["sh"]) / s
+                        tr["sh"] += reinv_sh
                         tr["ot"] = "CALL"; tr["exp_dt"] = exp_dt
                         tr["open_tr"] = {
                             "entry_date": dates[i].strftime("%Y-%m-%d"), "expiry": exp_dt.strftime("%Y-%m-%d"),
@@ -512,6 +547,27 @@ def _simulate_real_alpaca_ledger(client, sym: str, hist: pd.DataFrame, reg_arr: 
                             "entry_px": round(px, 2), "bs_px": round(bs_px, 2),
                             "source": "ALPACA" if real_px is not None else "BS_FALLBACK",
                         }
+                        if prem_credit > 0:
+                            trades.append({
+                                "entry_date": dates[i].strftime("%Y-%m-%d"),
+                                "exit_date": dates[i].strftime("%Y-%m-%d"),
+                                "expiry": "SPOT",
+                                "type": "BUY_SHARES",
+                                "occ": f"{t_tag}BUY {reinv_sh:.1f} {sym}",
+                                "regime": reg,
+                                "delta_target": 100,
+                                "entry_spot": round(s, 2),
+                                "exit_spot": round(s, 2),
+                                "strike": round(s, 2),
+                                "contracts": round(reinv_sh, 2),
+                                "entry_px": round(s, 2),
+                                "bs_px": round(s, 2),
+                                "assigned": False,
+                                "outcome": f"{t_tag}BOUGHT {reinv_sh:.1f} SH (PREM)",
+                                "prem_usd": 0.0,
+                                "cash_flow_usd": -prem_credit,
+                                "source": "SPOT",
+                            })
 
             rem = max(0, (tr["exp_dt"] - dates[i]).days / 365.0) if tr["exp_dt"] is not None else 0.0
             liab = _bs_put(s, tr["K"], rem, r, iv) * (tr["cash"] / tr["K"]) if tr["ot"] == "PUT" else (_bs_call(s, tr["K"], rem, r, iv) * tr["sh"] if tr["ot"] == "CALL" else 0.0)
@@ -593,8 +649,12 @@ def _simulate_real_alpaca_ledger(client, sym: str, hist: pd.DataFrame, reg_arr: 
         "share_mult": round(float((ew[-1] / float(closes[-1])) / bh_sh), 3),
     }
 
-    # Return newest trades first
-    trades_desc = list(reversed(trades))
+    # Return newest trades first, keeping same-day BUY_SHARES right beside the option sale on that date
+    trades_desc = sorted(
+        trades,
+        key=lambda tr: (tr["entry_date"], 0 if tr["type"] == "BUY_SHARES" else 1),
+        reverse=True,
+    )
     return positions, trades_desc, real_curve, real_metrics
 
 
