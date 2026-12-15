@@ -1,4 +1,4 @@
-# 🎡 Adaptive Wheel Strategy Portfolio (`GOOG` · `AMZN` · `NVDA` · `MSFT`)
+# 🎡 Adaptive Wheel Strategy Portfolio (`GOOG` · `AMZN` · `NVDA` · `MSFT` · `JPM` · `ISRG`)
 
 A modular, regime-adaptive options wheel trading terminal and research repository validated on **100% real Alpaca historical option bars (`2024–2026`)**, **5-Year**, and **10-Year** backtests.
 
@@ -14,6 +14,8 @@ Each ticker lives in its own self-contained folder under `strategies/<ticker>/` 
 | **AMZN** | [`strategies/amzn/`](strategies/amzn/STRATEGY_MANUAL.md) | `EMA(10/50/150)` + `SMA(180)` | `20Δ / 35Δ / 25Δ / 18Δ (R4A) / 25Δ (R4B)` | **All Regimes:** 5-DTE `50Δ` ATM Put | Full 100% block (10 DTE) | `0–14d` (incl. `T0`, resume `Day +1`) |
 | **NVDA** | [`strategies/nvda/`](strategies/nvda/STRATEGY_MANUAL.md) | `SMA(10/30/100)` | `10Δ / 35Δ / 30Δ / 40Δ` | **All Regimes:** 5-DTE `60Δ` (+1 Strike ITM) Put | Full 100% block (10 DTE) | `0–14d` (incl. `T0`, resume `Day +1`) |
 | **MSFT** | [`strategies/msft/`](strategies/msft/STRATEGY_MANUAL.md) | `EMA(10/50/200)` | `10Δ / 30Δ / 35Δ / 45Δ` | **All Regimes:** 5-DTE `50Δ` ATM Put | Full 100% block (10 DTE) | `0–14d` (incl. `T0`, resume `Day +1`) |
+| **JPM** | [`strategies/jpm/`](strategies/jpm/STRATEGY_MANUAL.md) | `EMA(10/50/200)` | `15Δ / 35Δ / 25Δ / 30Δ` | **All Regimes:** 5-DTE `55Δ` Put *(or `50Δ`)* | Full 100% block (10 DTE) | `0–14d` (incl. `T0`, resume `Day +1`) |
+| **ISRG** | [`strategies/isrg/`](strategies/isrg/STRATEGY_MANUAL.md) | `EMA(10/30/200)` | `0Δ (NoCall) / 25Δ / 35Δ / 45Δ` | **R1–R2:** Instant Buy Shares<br>**R3–R4:** 5-DTE `50Δ` ATM Put | Full 100% block (10 DTE) | `0–14d` (incl. `T0`, resume `Day +1`) |
 
 ---
 
@@ -42,11 +44,21 @@ wheel-strategy/
     │   ├── wheel_desk.py
     │   ├── forecast_model.py
     │   └── data/
-    └── msft/
+    ├── msft/
+    │   ├── STRATEGY_MANUAL.md
+    │   ├── wheel_desk.py
+    │   ├── forecast_model.py
+    │   ├── ma_regime_optimizer.py
+    │   └── data/
+    ├── jpm/
+    │   ├── STRATEGY_MANUAL.md
+    │   ├── wheel_desk.py
+    │   ├── forecast_model.py
+    │   └── data/
+    └── isrg/
         ├── STRATEGY_MANUAL.md
         ├── wheel_desk.py
         ├── forecast_model.py
-        ├── ma_regime_optimizer.py
         └── data/
 ```
 
@@ -78,4 +90,6 @@ python strategies/goog/forecast_model.py
 python strategies/amzn/forecast_model.py
 python strategies/nvda/forecast_model.py
 python strategies/msft/forecast_model.py
+python strategies/jpm/forecast_model.py
+python strategies/isrg/forecast_model.py
 ```

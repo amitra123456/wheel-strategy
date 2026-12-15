@@ -1,6 +1,6 @@
 """
 Adaptive Wheel Strategy Terminal — Multi-Ticker Production Desk
-Modular, per-ticker Adaptive Wheel portfolio covering GOOG, AMZN, NVDA, and MSFT.
+Modular, per-ticker Adaptive Wheel portfolio covering GOOG, AMZN, NVDA, MSFT, JPM, and ISRG.
 Run locally:
     streamlit run app.py
 """
@@ -41,11 +41,13 @@ def _safe_render(mod_name: str, fn_name: str) -> None:
         st.error(f"Error rendering `{mod_name}.{fn_name}`: {exc}")
 
 
-tab_goog, tab_amzn, tab_nvda, tab_msft = st.tabs([
+tab_goog, tab_amzn, tab_nvda, tab_msft, tab_jpm, tab_isrg = st.tabs([
     "🔵 GOOG Adaptive Wheel",
     "🟠 AMZN Adaptive Wheel",
     "🟢 NVDA Adaptive Wheel",
     "🪟 MSFT Adaptive Wheel",
+    "🏦 JPM Adaptive Wheel",
+    "🏥 ISRG Adaptive Wheel",
 ])
 
 with tab_goog:
@@ -59,3 +61,9 @@ with tab_nvda:
 
 with tab_msft:
     _safe_render("strategies.msft.wheel_desk", "render_msft_wheel_tab")
+
+with tab_jpm:
+    _safe_render("strategies.jpm.wheel_desk", "render_jpm_wheel_tab")
+
+with tab_isrg:
+    _safe_render("strategies.isrg.wheel_desk", "render_isrg_wheel_tab")
