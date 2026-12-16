@@ -2175,7 +2175,7 @@ Options to Sell — Active Tranche (5 Contracts = 500 Shares | 50% of 1,000-sh B
 <span><b>Target:</b> <code>{int(live['target_call_delta']*100)}Δ Call</code></span>
 </div>
 <div style="color:#10b981;">
-<b>Policy:</b> Calls <code>10Δ/25Δ/35Δ/40Δ</code> + Flush Guard <code>Skip R3–R4 if 5D Ret ≤ -6%</code> + Blackout <code>0–14d</code> &nbsp;|&nbsp; Cash: <code>Instant Buy Shares (All Regimes)</code> &nbsp;|&nbsp; <span style="color:#f59e0b;"><b>Active Roll:</b> {live.get('active_tranche_live', 'Tranche B')}</span>
+<b>Policy:</b> Calls <code>10Δ/0Δ(NoCall)/25Δ/40Δ</code> (1-Tranche) + Flush Guard <code>R3–R4 Ret5d ≤ -6%</code> + Surge Guard <code>R3 Ret5d ≥ +3%</code> + Blackout <code>0–14d</code> &nbsp;|&nbsp; Cash: <code>Instant Buy Shares (All Regimes)</code> &nbsp;|&nbsp; <span style="color:#f59e0b;"><b>Active Roll:</b> {live.get('active_tranche_live', 'Tranche B')}</span>
 </div>
 </div>
 <div style="font-size:0.70rem; font-weight:700; color:#94a3b8; margin-bottom:4px; text-transform:uppercase; letter-spacing:0.4px;">

@@ -84,3 +84,13 @@ Evaluate daily at market close (or live during trading hours) using `Spot`, `EMA
   - **Real 2.8Y (`2024–2026`):** `29.57%` → **`30.57%` CAGR** (`+1.00%`, `1.11` Sharpe, `14.0%` call assign)
   - **Cal 5Y (`2021–2026`):** `21.80%` → **`22.86%` CAGR** (`+1.06%`, `0.89` Sharpe)
   - **Cal 10Y (`2017–2026`):** `22.72%` → **`22.94%` CAGR** (`+0.22%`, `0.91` Sharpe, `1.18x` shares vs `1.16x`)
+
+---
+
+## Option B + 1-Tranche Full Block Upgrade (2026-12-15)
+- **Change:** Upgraded GOOG to **1-Tranche Full Block (`11d` Friday rolls)** with **`10Δ / 0Δ(NoCall) / 25Δ / 40Δ`** calls, **`R3–R4 Oversold Flush Guard (5D Ret ≤ -6%)`**, **`R3 Surge Guard (5D Ret ≥ +3%)`**, `Instant Buy Shares (All Regimes)`, and `0–14d` Pre-Earnings Blackout.
+- **Root Cause Fixed:** GOOG R2 calls trade at `-30.7%` below BS (`0.693x`) during low-vol pullbacks (`HV20 22.3%` vs `32.6%` OTM), making R2 negative-EV; widening R3 `35Δ → 25Δ` and pausing R3 calls on `+3%` 5-day V-rebounds flips R3 net edge positive and lets 1-Tranche (`11d` Friday rolls) decisively outperform 2-Tranche across all 3 horizons.
+- **Verified 3-Horizon Performance:**
+  - **Real 2.8Y (`2024–2026`):** **`33.52%` CAGR** vs `26.11%` B&H (`+7.40%` α, `1.18` Sharpe, `-28.61%` DD, **`8.3%`** call assign)
+  - **Cal 5Y (`2021–2026`):** **`26.81%` CAGR** vs `20.66%` B&H (`+6.15%` α, `0.99` Sharpe, `1.34x` shares)
+  - **Cal 10Y (`2017–2026`):** **`23.90%` CAGR** vs `21.11%` B&H (`+2.79%` α, `0.93` Sharpe, `1.25x` shares)
