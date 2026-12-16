@@ -623,6 +623,8 @@ def _simulate_real_alpaca_ledger(client, sym: str, hist: pd.DataFrame, reg_arr: 
             "market_value": stock_val,
             "pnl_usd": stock_pnl,
             "pnl_pct": stock_pnl_pct,
+            "bh_shares": round(bh_sh, 2),
+            "bh_market_value": round(bh_sh * last_s, 2),
         },
         "option": opt_pos,
         "total_equity": round(eq_w[-1], 2),
@@ -657,6 +659,12 @@ def _simulate_real_alpaca_ledger(client, sym: str, hist: pd.DataFrame, reg_arr: 
         "wheel_sharpe": round(float((w_rets.mean() / w_rets.std()) * np.sqrt(252)) if w_rets.std() > 0 else 0.0, 2),
         "share_mult": round(float((ew[-1] / float(closes[-1])) / bh_sh), 3),
     }
+
+    # Stamp exact mark-to-market Current Equity on every transaction (entry/exit date)
+    date_to_eq = {dates[idx].strftime("%Y-%m-%d"): round(float(eq_w[idx]), 0) for idx in range(len(dates))}
+    for tr in trades:
+        ref_dt = tr.get("exit_date") or tr["entry_date"]
+        tr["equity_after_usd"] = date_to_eq.get(ref_dt, round(float(eq_w[-1]), 0))
 
     # Return newest trades first, keeping same-day BUY_SHARES right beside the option sale on that date
     trades_desc = sorted(
@@ -787,6 +795,7 @@ def _fetch_live_snapshot(client, cfg: dict) -> dict:
                 if cfg["cash_mode"] == "instant_all"
                 else f"Hybrid rule active in R{regime} uptrend — skip puts and re-enter shares immediately."
             ),
+            "target_delta_label": "100% (Spot)",
             "option": live_put,
         }
     else:
@@ -797,6 +806,7 @@ def _fetch_live_snapshot(client, cfg: dict) -> dict:
                 if live_put else f"Sell 5-DTE {int(cfg['put_delta']*100)}Δ Put"
             ),
             "detail": f"Target {int(cfg['put_delta']*100)}Δ 5-DTE Put ({cfg['cash_rule']})",
+            "target_delta_label": f"{int(cfg['put_delta']*100)}Δ",
             "option": live_put,
         }
 
@@ -805,34 +815,39 @@ def _fetch_live_snapshot(client, cfg: dict) -> dict:
             "action": "BLACKOUT",
             "headline": f"PAUSE CALLS (0Δ) — Pre-Earnings Blackout (T-{days_to_earn}d to {next_earn})",
             "detail": "Hold shares uncapped through earnings; resume 10-DTE covered calls on Day +1.",
+            "target_delta_label": "0Δ (Blackout)",
             "option": None,
         }
     elif in_lowvol_guard:
         share_directive = {
             "action": "LOWVOL_GUARD",
-            "headline": f"PAUSE CALLS (0Δ) — R{regime} Low-Vol Compression Guard (HV20 {hv20*100.0:.1f}% < {hv20_thresh_live:.0f}%)",
+            "headline": f"PAUSE CALLS (0Δ) — R{regime} Low-Vol Compression Guard (20-Day Volatility {hv20*100.0:.1f}% < {hv20_thresh_live:.0f}%)",
             "detail": f"Wait for 20-day realized volatility to rise above {hv20_thresh_live:.0f}% before selling {int(base_cd*100)}Δ calls — avoids selling overly tight strikes during calm breakouts.",
+            "target_delta_label": "0Δ (Paused)",
             "option": None,
         }
     elif in_flush_guard:
         share_directive = {
             "action": "FLUSH_GUARD",
-            "headline": f"PAUSE CALLS (0Δ) — R{regime} Oversold Flush Guard (5D Ret {ret5_live:+.1f}% ≤ {skip_r34_thresh:.0f}%)",
+            "headline": f"PAUSE CALLS (0Δ) — R{regime} Oversold Flush Guard (5-Day Return {ret5_live:+.1f}% ≤ {skip_r34_thresh:.0f}%)",
             "detail": f"Wait for 5-day return to recover above {skip_r34_thresh:.0f}% before selling {int(base_cd*100)}Δ calls — avoids panic-bottom assignment whipsaws.",
+            "target_delta_label": "0Δ (Paused)",
             "option": None,
         }
     elif in_surge_guard:
         share_directive = {
             "action": "SURGE_GUARD",
-            "headline": f"PAUSE CALLS (0Δ) — R3 Surge Guard (5D Ret {ret5_live:+.1f}% ≥ +{skip_r3_surge:.0f}%)",
+            "headline": f"PAUSE CALLS (0Δ) — R3 Surge Guard (5-Day Return {ret5_live:+.1f}% ≥ +{skip_r3_surge:.0f}%)",
             "detail": f"Wait for 5-day rebound momentum to cool below +{skip_r3_surge:.0f}% before selling {int(base_cd*100)}Δ calls — avoids selling into V-bottom reversals.",
+            "target_delta_label": "0Δ (Paused)",
             "option": None,
         }
     elif active_cd == 0:
         share_directive = {
             "action": "NO_CALL",
-            "headline": f"HOLD UNCAPPED (0Δ NoCall) — R{regime} Super-Bull Breakout",
-            "detail": f"Strategy pauses calls in R{regime} to capture full upside.",
+            "headline": f"HOLD UNCAPPED (0Δ No Call) — Regime {regime}",
+            "detail": f"Strategy pauses calls in Regime {regime} to capture full upside.",
+            "target_delta_label": "0Δ (No Call)",
             "option": None,
         }
     else:
@@ -843,6 +858,7 @@ def _fetch_live_snapshot(client, cfg: dict) -> dict:
                 if live_call else f"Sell 10-DTE {int(active_cd*100)}Δ Call"
             ),
             "detail": f"Target {int(active_cd*100)}Δ 10-DTE Call · {('Tranche A (Even Week)' if iso_week % 2 == 0 else 'Tranche B (Odd Week)') if cfg.get('tranches', 1) == 2 else 'Full 100% Block'}",
+            "target_delta_label": f"{int(active_cd*100)}Δ",
             "option": live_call,
         }
 
