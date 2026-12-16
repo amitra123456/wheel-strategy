@@ -51,19 +51,19 @@ TICKER_CONFIGS = [
         "symbol": "GOOG", "key": "goog", "name": "Alphabet Inc.", "sector": "Communication Services (XLC)",
         "ma_engine": "EMA(10/30/200)", "ma_type": "EMA", "ma_params": (10, 30, 200),
         "call_deltas": {1: 0.10, 2: 0.00, 3: 0.25, 4: 0.40},
-        "cash_mode": "instant_all", "put_delta": 0.50, "tranches": 1, "skip_r34_ret5d_pct": -6.0, "skip_r3_surge_ret5d_pct": 3.0,
+        "cash_mode": "instant_all", "put_delta": 0.50, "tranches": 1, "skip_r1_hv20_pct": 20.0, "skip_r34_ret5d_pct": -6.0, "skip_r3_surge_ret5d_pct": 3.0,
         "cash_rule": "All Regimes: Instant Buy Shares Immediately (Skip Puts)",
         "cadence": "Full 100% Block (10-DTE Friday Rolls, R2 NoCall)",
         "manual_path": "strategies/goog/STRATEGY_MANUAL.md",
         "rules_summary": {
-            "thesis": "Forensic-upgraded Option B + 1-Tranche Full Block beats Buy & Hold across all 3 horizons: Real 2.8Y (33.5% vs 26.1% B&H, 1.18 Sharpe, 8.3% asgn), Cal 5Y (26.8% vs 20.7%, 0.99 Sharpe), and Cal 10Y (23.9% vs 21.1%, 1.25x shares). Turning off underpriced R2 calls (0Δ NoCall, -30.7% Real/BS discount), widening R3 to 25Δ, and adding R3 Surge Guard (skip if 5D Ret ≥ +3%) + R3–R4 Flush Guard (skip if 5D Ret ≤ -6%) eliminates pullback/rebound whipsaws.",
+            "thesis": "Forensic-upgraded Option B + 1-Tranche Full Block + R1 Low-Vol Guard beats Buy & Hold across all 3 horizons with EVERY active regime net positive: Real 2.8Y (35.5% vs 26.1% B&H, 6.7% R1 asgn), Cal 5Y (28.7% vs 20.7%, 1.04 Sharpe), and Cal 10Y (25.0% vs 21.1%, 4.8% R1 asgn). Pausing R1 calls when HV20 < 20% avoids low-vol squeezes; R2 NoCall eliminates -30.7% underpriced pullbacks; R3 25Δ + Flush/Surge guards eliminate V-bottom whipsaws.",
             "regime_table": [
-                {"regime": "R1 · Super Bull", "condition": "Spot > EMA10 AND EMA10 > EMA30", "call_delta": "10Δ (10 DTE)", "cash_action": "Instant Buy Shares"},
+                {"regime": "R1 · Super Bull", "condition": "Spot > EMA10 AND EMA10 > EMA30", "call_delta": "10Δ (Skip if HV20 < 20%)", "cash_action": "Instant Buy Shares"},
                 {"regime": "R2 · Pullback Bull", "condition": "Spot > EMA30 (not R1)", "call_delta": "0Δ (NoCall — Uncapped)", "cash_action": "Instant Buy Shares"},
                 {"regime": "R3 · Correction", "condition": "Spot > EMA200 (not R1/R2)", "call_delta": "25Δ (Skip if 5D Ret ≤ -6% or ≥ +3%)", "cash_action": "Instant Buy Shares"},
                 {"regime": "R4 · Macro Bear", "condition": "Spot ≤ EMA200", "call_delta": "40Δ (Skip if 5D Ret ≤ -6%)", "cash_action": "Instant Buy Shares"},
             ],
-            "blackout": "0–14 calendar days before earnings (incl. T0; resume Day +1) + R3–R4 Flush Guard (5D Ret ≤ -6%) + R3 Surge Guard (5D Ret ≥ +3%).",
+            "blackout": "0–14 calendar days before earnings (incl. T0; resume Day +1) + R1 Low-Vol Guard (HV20 < 20%) + R3–R4 Flush Guard (5D Ret ≤ -6%) + R3 Surge Guard (5D Ret ≥ +3%).",
             "execution": "Full 100% Block (Friday expiries only, 11d min calendar roll). Limit orders at Alpaca midpoint; 100% of premium reinvested into GOOG shares same-day.",
         },
     },
@@ -370,8 +370,11 @@ def _simulate_real_alpaca_ledger(client, sym: str, hist: pd.DataFrame, reg_arr: 
     closes = df_r["Close"].values
     dates = df_r.index
     ivs = (df_r["Close"].pct_change(1).rolling(20).std() * np.sqrt(252) * 1.10).clip(0.16, 0.85).bfill().values
+    hv20_full = (hist["Close"].pct_change(1).rolling(20).std() * np.sqrt(252) * 100.0).bfill()
+    hv20_r = hv20_full.loc[mask_real].values
     ret5_full = (hist["Close"].pct_change(5) * 100.0).fillna(0.0)
     ret5_r = ret5_full.loc[mask_real].values
+    skip_r1_hv20 = cfg.get("skip_r1_hv20_pct", None)
     skip_r34_thresh = cfg.get("skip_r34_ret5d_pct", None)
     skip_r3_surge = cfg.get("skip_r3_surge_ret5d_pct", None)
     r = 0.0425
@@ -524,9 +527,10 @@ def _simulate_real_alpaca_ledger(client, sym: str, hist: pd.DataFrame, reg_arr: 
                             })
 
                 # For 2-tranche staggering: Tranche A always expires on Even ISO-week Fridays, Tranche B on Odd ISO-week Fridays (2–3 weeks out if starting mid-week)
+                lowvol_skip = (skip_r1_hv20 is not None) and (reg == 1) and (float(hv20_r[i]) < float(skip_r1_hv20))
                 flush_skip = (skip_r34_thresh is not None) and (reg >= 3) and (float(ret5_r[i]) <= float(skip_r34_thresh))
                 surge_skip = (skip_r3_surge is not None) and (reg == 3) and (float(ret5_r[i]) >= float(skip_r3_surge))
-                if tr["st"] == "SHARES" and tr["ot"] is None and not in_blk[i] and not flush_skip and not surge_skip:
+                if tr["st"] == "SHARES" and tr["ot"] is None and not in_blk[i] and not lowvol_skip and not flush_skip and not surge_skip:
                     cd = cfg["call_deltas"].get(reg, 0.40)
                     if cd > 0:
                         exp_dt = _tranche_friday(dates[i], 8 if n_tranches == 2 else 11, tr["parity"] if n_tranches == 2 else None)
@@ -756,11 +760,13 @@ def _fetch_live_snapshot(client, cfg: dict) -> dict:
 
     base_cd = cfg["call_deltas"].get(regime, 0.40)
     ret5_live = float((c.pct_change(5) * 100.0).iloc[-1]) if len(c) >= 6 else 0.0
+    skip_r1_hv20 = cfg.get("skip_r1_hv20_pct", None)
     skip_r34_thresh = cfg.get("skip_r34_ret5d_pct", None)
     skip_r3_surge = cfg.get("skip_r3_surge_ret5d_pct", None)
+    in_lowvol_guard = (skip_r1_hv20 is not None) and (regime == 1) and (hv20 * 100.0 < float(skip_r1_hv20))
     in_flush_guard = (skip_r34_thresh is not None) and (regime >= 3) and (ret5_live <= float(skip_r34_thresh))
     in_surge_guard = (skip_r3_surge is not None) and (regime == 3) and (ret5_live >= float(skip_r3_surge))
-    active_cd = 0.0 if (in_blk or in_flush_guard or in_surge_guard) else base_cd
+    active_cd = 0.0 if (in_blk or in_lowvol_guard or in_flush_guard or in_surge_guard) else base_cd
     iso_week = int(datetime.now().isocalendar().week)
 
     # Live actionable option recommendations (IF IN CASH Put & IF IN SHARES Call)
@@ -794,6 +800,13 @@ def _fetch_live_snapshot(client, cfg: dict) -> dict:
             "action": "BLACKOUT",
             "headline": f"PAUSE CALLS (0Δ) — Pre-Earnings Blackout (T-{days_to_earn}d to {next_earn})",
             "detail": "Hold shares uncapped through earnings; resume 10-DTE covered calls on Day +1.",
+            "option": None,
+        }
+    elif in_lowvol_guard:
+        share_directive = {
+            "action": "LOWVOL_GUARD",
+            "headline": f"PAUSE CALLS (0Δ) — R1 Low-Vol Compression Guard (HV20 {hv20*100.0:.1f}% < {skip_r1_hv20:.0f}%)",
+            "detail": f"Wait for 20-day realized volatility to rise above {skip_r1_hv20:.0f}% before selling {int(base_cd*100)}Δ calls — avoids selling overly tight strikes during calm breakouts.",
             "option": None,
         }
     elif in_flush_guard:
@@ -862,7 +875,7 @@ def _fetch_live_snapshot(client, cfg: dict) -> dict:
         "regime_label": REGIME_LABELS.get(regime, f"Regime {regime}"),
         "regime_reason": regime_reason,
         "active_call_delta": active_cd,
-        "active_call_label": "BLACKOUT (0Δ)" if in_blk else ("FLUSH GUARD (0Δ)" if in_flush_guard else ("SURGE GUARD (0Δ)" if in_surge_guard else ("NoCall (0Δ)" if active_cd == 0 else f"{int(active_cd * 100)}Δ Call (10 DTE)"))),
+        "active_call_label": "BLACKOUT (0Δ)" if in_blk else ("LOW-VOL GUARD (0Δ)" if in_lowvol_guard else ("FLUSH GUARD (0Δ)" if in_flush_guard else ("SURGE GUARD (0Δ)" if in_surge_guard else ("NoCall (0Δ)" if active_cd == 0 else f"{int(active_cd * 100)}Δ Call (10 DTE)")))),
         "cash_reentry_rule": cfg["cash_rule"],
         "cadence": cfg["cadence"],
         "active_tranche": ("Tranche A (Even ISO Week)" if iso_week % 2 == 0 else "Tranche B (Odd ISO Week)") if cfg.get("tranches", 1) == 2 else "Full Block",

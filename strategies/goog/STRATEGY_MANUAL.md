@@ -94,3 +94,13 @@ Evaluate daily at market close (or live during trading hours) using `Spot`, `EMA
   - **Real 2.8Y (`2024–2026`):** **`33.52%` CAGR** vs `26.11%` B&H (`+7.40%` α, `1.18` Sharpe, `-28.61%` DD, **`8.3%`** call assign)
   - **Cal 5Y (`2021–2026`):** **`26.81%` CAGR** vs `20.66%` B&H (`+6.15%` α, `0.99` Sharpe, `1.34x` shares)
   - **Cal 10Y (`2017–2026`):** **`23.90%` CAGR** vs `21.11%` B&H (`+2.79%` α, `0.93` Sharpe, `1.25x` shares)
+
+---
+
+## R1 Low-Volatility Compression Guard Upgrade (2026-12-15)
+- **Change:** Added **`R1 Low-Vol Guard (Skip R1 10Δ calls when HV20 < 20%)`** on top of Option B + 1-Tranche Full Block.
+- **Root Cause Fixed:** 7/12 (58%) of 10-year R1 assignments occurred during low-vol squeezes (`HV20` 10.5%–17.1%, median `17.05%` vs `24.67%` OTM), where `10Δ` strikes sat only `1.8%–5.7%` OTM for `0.10%–0.29%` premium.
+- **Verified 3-Horizon Lift (Makes EVERY Active Regime R1/R3/R4 Net Positive):**
+  - **Real 2.8Y (`2024–2026`):** `33.52%` → **`35.52%` CAGR** (`+2.00%`, R1 P&L `-$9.5K → +$8.8K`, `6.7%` R1 assign)
+  - **Cal 5Y (`2021–2026`):** `26.81%` → **`28.72%` CAGR** (`+1.91%`, `1.04` Sharpe)
+  - **Cal 10Y (`2017–2026`):** `23.90%` → **`24.96%` CAGR** (`+1.06%`, R1 P&L `-$40.4K → +$95.9K`, `4.8%` R1 assign)
