@@ -2,7 +2,7 @@
   "schema_version": "2.0",
   "strategy_id": "wheel-strategy",
   "repo": "https://github.com/amitra123456/wheel-strategy",
-  "generated_at_utc": "2026-12-16T03:10:39Z",
+  "generated_at_utc": "2026-12-16T03:22:21Z",
   "ticker_count": 6,
   "tickers": [
     {
@@ -45,7 +45,7 @@
             "ask": 5.25,
             "mid": 5.1,
             "delta": 0.52,
-            "iv_pct": 53.9,
+            "iv_pct": 53.6,
             "ann_yield_pct": 238.7,
             "source": "ALPACA"
           }
@@ -3822,7 +3822,7 @@
             "ask": 3.65,
             "mid": 3.62,
             "delta": 0.46,
-            "iv_pct": 48.4,
+            "iv_pct": 49.3,
             "ann_yield_pct": 176.4,
             "source": "ALPACA"
           }
@@ -3839,7 +3839,7 @@
             "ask": 2.87,
             "mid": 2.87,
             "delta": 0.22,
-            "iv_pct": 34.2,
+            "iv_pct": 34.0,
             "ann_yield_pct": 17.4,
             "source": "ALPACA"
           }
@@ -3849,11 +3849,11 @@
         "state": "SHARES",
         "cash_usd": 0.0,
         "stock": {
-          "shares": 1780.24,
+          "shares": 1896.66,
           "avg_cost": 267.5,
           "spot": 253.28,
-          "market_value": 450898.56,
-          "pnl_usd": -25314.98,
+          "market_value": 480386.96,
+          "pnl_usd": -26970.56,
           "pnl_pct": -5.32
         },
         "option": {
@@ -3861,20 +3861,20 @@
           "occ": "AMZN261218C00270000",
           "strike": 270.0,
           "expiry": "2026-12-18",
-          "contracts": 17,
+          "contracts": 18,
           "entry_date": "2026-12-04",
           "entry_px": 1.95,
           "mark_px": 0.45,
-          "pnl_usd": 2550.75,
+          "pnl_usd": 2700.79,
           "pnl_pct": 76.9,
           "source": "ALPACA"
         },
-        "total_equity": 450098.23,
-        "total_pnl_usd": 200098.23,
-        "total_pnl_pct": 80.04,
-        "total_premium_collected": 269268.0,
-        "alpaca_matched": 77,
-        "total_closed_trades": 77
+        "total_equity": 479534.29,
+        "total_pnl_usd": 229534.29,
+        "total_pnl_pct": 91.81,
+        "total_premium_collected": 258111.0,
+        "alpaca_matched": 72,
+        "total_closed_trades": 72
       },
       "recent_transactions": [
         {
@@ -3882,19 +3882,19 @@
           "exit_date": "2026-12-04",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 13.5 AMZN",
+          "occ": "BUY 14.4 AMZN",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 254.52,
           "exit_spot": 254.52,
           "strike": 254.52,
-          "contracts": 13.55,
+          "contracts": 14.43,
           "entry_px": 254.52,
           "bs_px": 254.52,
           "assigned": false,
-          "outcome": "BOUGHT 13.5 SH (PREM)",
+          "outcome": "BOUGHT 14.4 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -3315.0,
+          "cash_flow_usd": -3510.0,
           "source": "SPOT"
         },
         {
@@ -3906,7 +3906,7 @@
           "delta_target": 25,
           "entry_spot": 246.82,
           "strike": 265.0,
-          "contracts": 17,
+          "contracts": 18,
           "entry_px": 3.32,
           "bs_px": 3.28,
           "source": "ALPACA",
@@ -3914,27 +3914,27 @@
           "exit_spot": 254.52,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 5644.0,
-          "cash_flow_usd": 5644.0
+          "prem_usd": 5976.0,
+          "cash_flow_usd": 5976.0
         },
         {
           "entry_date": "2026-11-20",
           "exit_date": "2026-11-20",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 23.4 AMZN",
+          "occ": "BUY 25.0 AMZN",
           "regime": 5,
           "delta_target": 100,
           "entry_spot": 246.82,
           "exit_spot": 246.82,
           "strike": 246.82,
-          "contracts": 23.43,
+          "contracts": 24.96,
           "entry_px": 246.82,
           "bs_px": 246.82,
           "assigned": false,
-          "outcome": "BOUGHT 23.4 SH (PREM)",
+          "outcome": "BOUGHT 25.0 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -5644.0,
+          "cash_flow_usd": -5976.0,
           "source": "SPOT"
         },
         {
@@ -3946,7 +3946,7 @@
           "delta_target": 50,
           "entry_spot": 266.66,
           "strike": 267.5,
-          "contracts": 17,
+          "contracts": 18,
           "entry_px": 6.15,
           "bs_px": 7.12,
           "source": "ALPACA",
@@ -3954,27 +3954,27 @@
           "exit_spot": 246.82,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 10455.0,
-          "cash_flow_usd": 10455.0
+          "prem_usd": 11070.0,
+          "cash_flow_usd": 11070.0
         },
         {
           "entry_date": "2026-11-13",
           "exit_date": "2026-11-13",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 39.3 AMZN",
+          "occ": "BUY 41.8 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 266.66,
           "exit_spot": 266.66,
           "strike": 266.66,
-          "contracts": 39.27,
+          "contracts": 41.84,
           "entry_px": 266.66,
           "bs_px": 266.66,
           "assigned": false,
-          "outcome": "BOUGHT 39.3 SH (PREM)",
+          "outcome": "BOUGHT 41.8 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -10455.0,
+          "cash_flow_usd": -11070.0,
           "source": "SPOT"
         },
         {
@@ -3986,7 +3986,7 @@
           "delta_target": 25,
           "entry_spot": 240.35,
           "strike": 255.0,
-          "contracts": 17,
+          "contracts": 18,
           "entry_px": 1.5,
           "bs_px": 2.58,
           "source": "ALPACA",
@@ -3994,27 +3994,27 @@
           "exit_spot": 266.66,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 2550.0,
-          "cash_flow_usd": 2550.0
+          "prem_usd": 2700.0,
+          "cash_flow_usd": 2700.0
         },
         {
           "entry_date": "2026-10-30",
           "exit_date": "2026-10-30",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 11.1 AMZN",
+          "occ": "BUY 11.8 AMZN",
           "regime": 5,
           "delta_target": 100,
           "entry_spot": 240.35,
           "exit_spot": 240.35,
           "strike": 240.35,
-          "contracts": 11.11,
+          "contracts": 11.84,
           "entry_px": 240.35,
           "bs_px": 240.35,
           "assigned": false,
-          "outcome": "BOUGHT 11.1 SH (PREM)",
+          "outcome": "BOUGHT 11.8 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -2550.0,
+          "cash_flow_usd": -2700.0,
           "source": "SPOT"
         },
         {
@@ -4026,7 +4026,7 @@
           "delta_target": 50,
           "entry_spot": 262.43,
           "strike": 262.5,
-          "contracts": 17,
+          "contracts": 18,
           "entry_px": 4.36,
           "bs_px": 3.99,
           "source": "ALPACA",
@@ -4034,27 +4034,27 @@
           "exit_spot": 250.0,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 7412.0,
-          "cash_flow_usd": 7412.0
+          "prem_usd": 7848.0,
+          "cash_flow_usd": 7848.0
         },
         {
           "entry_date": "2026-10-09",
           "exit_date": "2026-10-09",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 29.0 AMZN",
+          "occ": "BUY 30.9 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 262.43,
           "exit_spot": 262.43,
           "strike": 262.43,
-          "contracts": 29.05,
+          "contracts": 30.95,
           "entry_px": 262.43,
           "bs_px": 262.43,
           "assigned": false,
-          "outcome": "BOUGHT 29.0 SH (PREM)",
+          "outcome": "BOUGHT 30.9 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -7412.0,
+          "cash_flow_usd": -7848.0,
           "source": "SPOT"
         },
         {
@@ -4066,7 +4066,7 @@
           "delta_target": 25,
           "entry_spot": 249.67,
           "strike": 260.0,
-          "contracts": 17,
+          "contracts": 18,
           "entry_px": 2.03,
           "bs_px": 2.33,
           "source": "ALPACA",
@@ -4074,8 +4074,8 @@
           "exit_spot": 262.43,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 3451.0,
-          "cash_flow_usd": 3451.0
+          "prem_usd": 3654.0,
+          "cash_flow_usd": 3654.0
         }
       ],
       "historical_trades": [
@@ -4084,19 +4084,19 @@
           "exit_date": "2026-12-04",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 13.5 AMZN",
+          "occ": "BUY 14.4 AMZN",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 254.52,
           "exit_spot": 254.52,
           "strike": 254.52,
-          "contracts": 13.55,
+          "contracts": 14.43,
           "entry_px": 254.52,
           "bs_px": 254.52,
           "assigned": false,
-          "outcome": "BOUGHT 13.5 SH (PREM)",
+          "outcome": "BOUGHT 14.4 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -3315.0,
+          "cash_flow_usd": -3510.0,
           "source": "SPOT"
         },
         {
@@ -4108,7 +4108,7 @@
           "delta_target": 25,
           "entry_spot": 246.82,
           "strike": 265.0,
-          "contracts": 17,
+          "contracts": 18,
           "entry_px": 3.32,
           "bs_px": 3.28,
           "source": "ALPACA",
@@ -4116,27 +4116,27 @@
           "exit_spot": 254.52,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 5644.0,
-          "cash_flow_usd": 5644.0
+          "prem_usd": 5976.0,
+          "cash_flow_usd": 5976.0
         },
         {
           "entry_date": "2026-11-20",
           "exit_date": "2026-11-20",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 23.4 AMZN",
+          "occ": "BUY 25.0 AMZN",
           "regime": 5,
           "delta_target": 100,
           "entry_spot": 246.82,
           "exit_spot": 246.82,
           "strike": 246.82,
-          "contracts": 23.43,
+          "contracts": 24.96,
           "entry_px": 246.82,
           "bs_px": 246.82,
           "assigned": false,
-          "outcome": "BOUGHT 23.4 SH (PREM)",
+          "outcome": "BOUGHT 25.0 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -5644.0,
+          "cash_flow_usd": -5976.0,
           "source": "SPOT"
         },
         {
@@ -4148,7 +4148,7 @@
           "delta_target": 50,
           "entry_spot": 266.66,
           "strike": 267.5,
-          "contracts": 17,
+          "contracts": 18,
           "entry_px": 6.15,
           "bs_px": 7.12,
           "source": "ALPACA",
@@ -4156,27 +4156,27 @@
           "exit_spot": 246.82,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 10455.0,
-          "cash_flow_usd": 10455.0
+          "prem_usd": 11070.0,
+          "cash_flow_usd": 11070.0
         },
         {
           "entry_date": "2026-11-13",
           "exit_date": "2026-11-13",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 39.3 AMZN",
+          "occ": "BUY 41.8 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 266.66,
           "exit_spot": 266.66,
           "strike": 266.66,
-          "contracts": 39.27,
+          "contracts": 41.84,
           "entry_px": 266.66,
           "bs_px": 266.66,
           "assigned": false,
-          "outcome": "BOUGHT 39.3 SH (PREM)",
+          "outcome": "BOUGHT 41.8 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -10455.0,
+          "cash_flow_usd": -11070.0,
           "source": "SPOT"
         },
         {
@@ -4188,7 +4188,7 @@
           "delta_target": 25,
           "entry_spot": 240.35,
           "strike": 255.0,
-          "contracts": 17,
+          "contracts": 18,
           "entry_px": 1.5,
           "bs_px": 2.58,
           "source": "ALPACA",
@@ -4196,27 +4196,27 @@
           "exit_spot": 266.66,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 2550.0,
-          "cash_flow_usd": 2550.0
+          "prem_usd": 2700.0,
+          "cash_flow_usd": 2700.0
         },
         {
           "entry_date": "2026-10-30",
           "exit_date": "2026-10-30",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 11.1 AMZN",
+          "occ": "BUY 11.8 AMZN",
           "regime": 5,
           "delta_target": 100,
           "entry_spot": 240.35,
           "exit_spot": 240.35,
           "strike": 240.35,
-          "contracts": 11.11,
+          "contracts": 11.84,
           "entry_px": 240.35,
           "bs_px": 240.35,
           "assigned": false,
-          "outcome": "BOUGHT 11.1 SH (PREM)",
+          "outcome": "BOUGHT 11.8 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -2550.0,
+          "cash_flow_usd": -2700.0,
           "source": "SPOT"
         },
         {
@@ -4228,7 +4228,7 @@
           "delta_target": 50,
           "entry_spot": 262.43,
           "strike": 262.5,
-          "contracts": 17,
+          "contracts": 18,
           "entry_px": 4.36,
           "bs_px": 3.99,
           "source": "ALPACA",
@@ -4236,27 +4236,27 @@
           "exit_spot": 250.0,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 7412.0,
-          "cash_flow_usd": 7412.0
+          "prem_usd": 7848.0,
+          "cash_flow_usd": 7848.0
         },
         {
           "entry_date": "2026-10-09",
           "exit_date": "2026-10-09",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 29.0 AMZN",
+          "occ": "BUY 30.9 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 262.43,
           "exit_spot": 262.43,
           "strike": 262.43,
-          "contracts": 29.05,
+          "contracts": 30.95,
           "entry_px": 262.43,
           "bs_px": 262.43,
           "assigned": false,
-          "outcome": "BOUGHT 29.0 SH (PREM)",
+          "outcome": "BOUGHT 30.9 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -7412.0,
+          "cash_flow_usd": -7848.0,
           "source": "SPOT"
         },
         {
@@ -4268,7 +4268,7 @@
           "delta_target": 25,
           "entry_spot": 249.67,
           "strike": 260.0,
-          "contracts": 17,
+          "contracts": 18,
           "entry_px": 2.03,
           "bs_px": 2.33,
           "source": "ALPACA",
@@ -4276,27 +4276,27 @@
           "exit_spot": 262.43,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 3451.0,
-          "cash_flow_usd": 3451.0
+          "prem_usd": 3654.0,
+          "cash_flow_usd": 3654.0
         },
         {
           "entry_date": "2026-09-25",
           "exit_date": "2026-09-25",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 14.2 AMZN",
+          "occ": "BUY 15.1 AMZN",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 249.67,
           "exit_spot": 249.67,
           "strike": 249.67,
-          "contracts": 14.19,
+          "contracts": 15.12,
           "entry_px": 249.67,
           "bs_px": 249.67,
           "assigned": false,
-          "outcome": "BOUGHT 14.2 SH (PREM)",
+          "outcome": "BOUGHT 15.1 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -3451.0,
+          "cash_flow_usd": -3654.0,
           "source": "SPOT"
         },
         {
@@ -4308,7 +4308,7 @@
           "delta_target": 20,
           "entry_spot": 256.78,
           "strike": 270.0,
-          "contracts": 17,
+          "contracts": 18,
           "entry_px": 1.52,
           "bs_px": 1.61,
           "source": "ALPACA",
@@ -4316,27 +4316,27 @@
           "exit_spot": 249.67,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 2584.0,
-          "cash_flow_usd": 2584.0
+          "prem_usd": 2736.0,
+          "cash_flow_usd": 2736.0
         },
         {
           "entry_date": "2026-09-11",
           "exit_date": "2026-09-11",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 10.3 AMZN",
+          "occ": "BUY 11.0 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 256.78,
           "exit_spot": 256.78,
           "strike": 256.78,
-          "contracts": 10.3,
+          "contracts": 10.98,
           "entry_px": 256.78,
           "bs_px": 256.78,
           "assigned": false,
-          "outcome": "BOUGHT 10.3 SH (PREM)",
+          "outcome": "BOUGHT 11.0 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -2584.0,
+          "cash_flow_usd": -2736.0,
           "source": "SPOT"
         },
         {
@@ -4348,7 +4348,7 @@
           "delta_target": 20,
           "entry_spot": 266.43,
           "strike": 282.5,
-          "contracts": 17,
+          "contracts": 18,
           "entry_px": 1.19,
           "bs_px": 2.02,
           "source": "ALPACA",
@@ -4356,27 +4356,27 @@
           "exit_spot": 256.78,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 2023.0,
-          "cash_flow_usd": 2023.0
+          "prem_usd": 2142.0,
+          "cash_flow_usd": 2142.0
         },
         {
           "entry_date": "2026-08-28",
           "exit_date": "2026-08-28",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 7.7 AMZN",
+          "occ": "BUY 8.2 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 266.43,
           "exit_spot": 266.43,
           "strike": 266.43,
-          "contracts": 7.73,
+          "contracts": 8.23,
           "entry_px": 266.43,
           "bs_px": 266.43,
           "assigned": false,
-          "outcome": "BOUGHT 7.7 SH (PREM)",
+          "outcome": "BOUGHT 8.2 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -2023.0,
+          "cash_flow_usd": -2142.0,
           "source": "SPOT"
         },
         {
@@ -4388,7 +4388,7 @@
           "delta_target": 35,
           "entry_spot": 262.65,
           "strike": 280.0,
-          "contracts": 17,
+          "contracts": 18,
           "entry_px": 1.05,
           "bs_px": 8.11,
           "source": "ALPACA",
@@ -4396,27 +4396,27 @@
           "exit_spot": 266.43,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 1785.0,
-          "cash_flow_usd": 1785.0
+          "prem_usd": 1890.0,
+          "cash_flow_usd": 1890.0
         },
         {
           "entry_date": "2026-08-14",
           "exit_date": "2026-08-14",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 6.9 AMZN",
+          "occ": "BUY 7.3 AMZN",
           "regime": 2,
           "delta_target": 100,
           "entry_spot": 262.65,
           "exit_spot": 262.65,
           "strike": 262.65,
-          "contracts": 6.88,
+          "contracts": 7.33,
           "entry_px": 262.65,
           "bs_px": 262.65,
           "assigned": false,
-          "outcome": "BOUGHT 6.9 SH (PREM)",
+          "outcome": "BOUGHT 7.3 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -1785.0,
+          "cash_flow_usd": -1890.0,
           "source": "SPOT"
         },
         {
@@ -4428,7 +4428,7 @@
           "delta_target": 35,
           "entry_spot": 271.58,
           "strike": 290.0,
-          "contracts": 17,
+          "contracts": 18,
           "entry_px": 1.33,
           "bs_px": 7.63,
           "source": "ALPACA",
@@ -4436,27 +4436,27 @@
           "exit_spot": 262.65,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 2261.0,
-          "cash_flow_usd": 2261.0
+          "prem_usd": 2394.0,
+          "cash_flow_usd": 2394.0
         },
         {
           "entry_date": "2026-07-31",
           "exit_date": "2026-07-31",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 8.4 AMZN",
+          "occ": "BUY 9.0 AMZN",
           "regime": 2,
           "delta_target": 100,
           "entry_spot": 271.58,
           "exit_spot": 271.58,
           "strike": 271.58,
-          "contracts": 8.44,
+          "contracts": 8.99,
           "entry_px": 271.58,
           "bs_px": 271.58,
           "assigned": false,
-          "outcome": "BOUGHT 8.4 SH (PREM)",
+          "outcome": "BOUGHT 9.0 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -2261.0,
+          "cash_flow_usd": -2394.0,
           "source": "SPOT"
         },
         {
@@ -4468,7 +4468,7 @@
           "delta_target": 25,
           "entry_spot": 244.16,
           "strike": 257.5,
-          "contracts": 17,
+          "contracts": 18,
           "entry_px": 1.84,
           "bs_px": 2.34,
           "source": "ALPACA",
@@ -4476,27 +4476,27 @@
           "exit_spot": 247.23,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 3128.0,
-          "cash_flow_usd": 3128.0
+          "prem_usd": 3312.0,
+          "cash_flow_usd": 3312.0
         },
         {
           "entry_date": "2026-07-06",
           "exit_date": "2026-07-06",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 12.8 AMZN",
+          "occ": "BUY 13.7 AMZN",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 244.16,
           "exit_spot": 244.16,
           "strike": 244.16,
-          "contracts": 12.82,
+          "contracts": 13.66,
           "entry_px": 244.16,
           "bs_px": 244.16,
           "assigned": false,
-          "outcome": "BOUGHT 12.8 SH (PREM)",
+          "outcome": "BOUGHT 13.7 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -3128.0,
+          "cash_flow_usd": -3312.0,
           "source": "SPOT"
         },
         {
@@ -4508,7 +4508,7 @@
           "delta_target": 25,
           "entry_spot": 232.79,
           "strike": 245.0,
-          "contracts": 16,
+          "contracts": 17,
           "entry_px": 2.15,
           "bs_px": 2.2,
           "source": "ALPACA",
@@ -4516,27 +4516,27 @@
           "exit_spot": 244.16,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 3440.0,
-          "cash_flow_usd": 3440.0
+          "prem_usd": 3655.0,
+          "cash_flow_usd": 3655.0
         },
         {
           "entry_date": "2026-06-22",
           "exit_date": "2026-06-22",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 15.6 AMZN",
+          "occ": "BUY 16.6 AMZN",
           "regime": 5,
           "delta_target": 100,
           "entry_spot": 232.79,
           "exit_spot": 232.79,
           "strike": 232.79,
-          "contracts": 15.58,
+          "contracts": 16.6,
           "entry_px": 232.79,
           "bs_px": 232.79,
           "assigned": false,
-          "outcome": "BOUGHT 15.6 SH (PREM)",
+          "outcome": "BOUGHT 16.6 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -3440.0,
+          "cash_flow_usd": -3655.0,
           "source": "SPOT"
         },
         {
@@ -4548,7 +4548,7 @@
           "delta_target": 25,
           "entry_spot": 246.03,
           "strike": 257.5,
-          "contracts": 16,
+          "contracts": 17,
           "entry_px": 4.07,
           "bs_px": 2.0,
           "source": "ALPACA",
@@ -4556,27 +4556,27 @@
           "exit_spot": 232.79,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 6512.0,
-          "cash_flow_usd": 6512.0
+          "prem_usd": 6919.0,
+          "cash_flow_usd": 6919.0
         },
         {
           "entry_date": "2026-06-05",
           "exit_date": "2026-06-05",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 27.5 AMZN",
+          "occ": "BUY 29.3 AMZN",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 246.03,
           "exit_spot": 246.03,
           "strike": 246.03,
-          "contracts": 27.5,
+          "contracts": 29.29,
           "entry_px": 246.03,
           "bs_px": 246.03,
           "assigned": false,
-          "outcome": "BOUGHT 27.5 SH (PREM)",
+          "outcome": "BOUGHT 29.3 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -6512.0,
+          "cash_flow_usd": -6919.0,
           "source": "SPOT"
         },
         {
@@ -4588,7 +4588,7 @@
           "delta_target": 50,
           "entry_spot": 270.64,
           "strike": 270.0,
-          "contracts": 16,
+          "contracts": 17,
           "entry_px": 3.6,
           "bs_px": 3.09,
           "source": "ALPACA",
@@ -4596,27 +4596,27 @@
           "exit_spot": 246.03,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 5760.0,
-          "cash_flow_usd": 5760.0
+          "prem_usd": 6120.0,
+          "cash_flow_usd": 6120.0
         },
         {
           "entry_date": "2026-05-29",
           "exit_date": "2026-05-29",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 21.8 AMZN",
+          "occ": "BUY 23.3 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 270.64,
           "exit_spot": 270.64,
           "strike": 270.64,
-          "contracts": 21.83,
+          "contracts": 23.25,
           "entry_px": 270.64,
           "bs_px": 270.64,
           "assigned": false,
-          "outcome": "BOUGHT 21.8 SH (PREM)",
+          "outcome": "BOUGHT 23.3 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -5760.0,
+          "cash_flow_usd": -6120.0,
           "source": "SPOT"
         },
         {
@@ -4628,7 +4628,7 @@
           "delta_target": 35,
           "entry_spot": 264.14,
           "strike": 270.0,
-          "contracts": 16,
+          "contracts": 17,
           "entry_px": 3.06,
           "bs_px": 2.7,
           "source": "ALPACA",
@@ -4636,27 +4636,27 @@
           "exit_spot": 270.64,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 4896.0,
-          "cash_flow_usd": 4896.0
+          "prem_usd": 5202.0,
+          "cash_flow_usd": 5202.0
         },
         {
           "entry_date": "2026-05-15",
           "exit_date": "2026-05-15",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 18.8 AMZN",
+          "occ": "BUY 20.0 AMZN",
           "regime": 2,
           "delta_target": 100,
           "entry_spot": 264.14,
           "exit_spot": 264.14,
           "strike": 264.14,
-          "contracts": 18.76,
+          "contracts": 19.99,
           "entry_px": 264.14,
           "bs_px": 264.14,
           "assigned": false,
-          "outcome": "BOUGHT 18.8 SH (PREM)",
+          "outcome": "BOUGHT 20.0 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -4896.0,
+          "cash_flow_usd": -5202.0,
           "source": "SPOT"
         },
         {
@@ -4668,7 +4668,7 @@
           "delta_target": 50,
           "entry_spot": 272.68,
           "strike": 272.5,
-          "contracts": 14,
+          "contracts": 15,
           "entry_px": 4.01,
           "bs_px": 3.33,
           "source": "ALPACA",
@@ -4676,27 +4676,27 @@
           "exit_spot": 264.14,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 5614.0,
-          "cash_flow_usd": 5614.0
+          "prem_usd": 6015.0,
+          "cash_flow_usd": 6015.0
         },
         {
           "entry_date": "2026-05-08",
           "exit_date": "2026-05-08",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 22.0 AMZN",
+          "occ": "BUY 23.4 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 272.68,
           "exit_spot": 272.68,
           "strike": 272.68,
-          "contracts": 21.97,
+          "contracts": 23.41,
           "entry_px": 272.68,
           "bs_px": 272.68,
           "assigned": false,
-          "outcome": "BOUGHT 22.0 SH (PREM)",
+          "outcome": "BOUGHT 23.4 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -5614.0,
+          "cash_flow_usd": -6015.0,
           "source": "SPOT"
         },
         {
@@ -4708,7 +4708,7 @@
           "delta_target": 50,
           "entry_spot": 268.26,
           "strike": 267.5,
-          "contracts": 15,
+          "contracts": 16,
           "entry_px": 3.08,
           "bs_px": 4.02,
           "source": "ALPACA",
@@ -4716,27 +4716,27 @@
           "exit_spot": 272.68,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 4620.0,
-          "cash_flow_usd": 4620.0
+          "prem_usd": 4928.0,
+          "cash_flow_usd": 4928.0
         },
         {
           "entry_date": "2026-05-01",
           "exit_date": "2026-05-01",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 17.5 AMZN",
+          "occ": "BUY 18.6 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 268.26,
           "exit_spot": 268.26,
           "strike": 268.26,
-          "contracts": 17.48,
+          "contracts": 18.62,
           "entry_px": 268.26,
           "bs_px": 268.26,
           "assigned": false,
-          "outcome": "BOUGHT 17.5 SH (PREM)",
+          "outcome": "BOUGHT 18.6 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -4620.0,
+          "cash_flow_usd": -4928.0,
           "source": "SPOT"
         },
         {
@@ -4748,7 +4748,7 @@
           "delta_target": 50,
           "entry_spot": 263.99,
           "strike": 265.0,
-          "contracts": 15,
+          "contracts": 16,
           "entry_px": 11.96,
           "bs_px": 5.77,
           "source": "ALPACA",
@@ -4756,27 +4756,27 @@
           "exit_spot": 268.26,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 17940.0,
-          "cash_flow_usd": 17940.0
+          "prem_usd": 19136.0,
+          "cash_flow_usd": 19136.0
         },
         {
           "entry_date": "2026-04-24",
           "exit_date": "2026-04-24",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 69.5 AMZN",
+          "occ": "BUY 74.1 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 263.99,
           "exit_spot": 263.99,
           "strike": 263.99,
-          "contracts": 69.54,
+          "contracts": 74.09,
           "entry_px": 263.99,
           "bs_px": 263.99,
           "assigned": false,
-          "outcome": "BOUGHT 69.5 SH (PREM)",
+          "outcome": "BOUGHT 74.1 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -17940.0,
+          "cash_flow_usd": -19136.0,
           "source": "SPOT"
         },
         {
@@ -4788,7 +4788,7 @@
           "delta_target": 50,
           "entry_spot": 250.56,
           "strike": 250.0,
-          "contracts": 16,
+          "contracts": 17,
           "entry_px": 2.83,
           "bs_px": 5.08,
           "source": "ALPACA",
@@ -4796,27 +4796,27 @@
           "exit_spot": 263.99,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 4528.0,
-          "cash_flow_usd": 4528.0
+          "prem_usd": 4811.0,
+          "cash_flow_usd": 4811.0
         },
         {
           "entry_date": "2026-04-17",
           "exit_date": "2026-04-17",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 18.4 AMZN",
+          "occ": "BUY 19.6 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 250.56,
           "exit_spot": 250.56,
           "strike": 250.56,
-          "contracts": 18.4,
+          "contracts": 19.6,
           "entry_px": 250.56,
           "bs_px": 250.56,
           "assigned": false,
-          "outcome": "BOUGHT 18.4 SH (PREM)",
+          "outcome": "BOUGHT 19.6 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -4528.0,
+          "cash_flow_usd": -4811.0,
           "source": "SPOT"
         },
         {
@@ -4828,7 +4828,7 @@
           "delta_target": 25,
           "entry_spot": 212.79,
           "strike": 222.5,
-          "contracts": 18,
+          "contracts": 19,
           "entry_px": 1.1,
           "bs_px": 1.62,
           "source": "ALPACA",
@@ -4836,27 +4836,27 @@
           "exit_spot": 250.56,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 1980.0,
-          "cash_flow_usd": 1980.0
+          "prem_usd": 2090.0,
+          "cash_flow_usd": 2090.0
         },
         {
           "entry_date": "2026-04-06",
           "exit_date": "2026-04-06",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 9.4 AMZN",
+          "occ": "BUY 10.0 AMZN",
           "regime": 5,
           "delta_target": 100,
           "entry_spot": 212.79,
           "exit_spot": 212.79,
           "strike": 212.79,
-          "contracts": 9.42,
+          "contracts": 10.04,
           "entry_px": 212.79,
           "bs_px": 212.79,
           "assigned": false,
-          "outcome": "BOUGHT 9.4 SH (PREM)",
+          "outcome": "BOUGHT 10.0 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -1980.0,
+          "cash_flow_usd": -2090.0,
           "source": "SPOT"
         },
         {
@@ -4868,7 +4868,7 @@
           "delta_target": 25,
           "entry_spot": 205.37,
           "strike": 215.0,
-          "contracts": 18,
+          "contracts": 19,
           "entry_px": 1.67,
           "bs_px": 1.54,
           "source": "ALPACA",
@@ -4876,27 +4876,27 @@
           "exit_spot": 212.79,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 3006.0,
-          "cash_flow_usd": 3006.0
+          "prem_usd": 3173.0,
+          "cash_flow_usd": 3173.0
         },
         {
           "entry_date": "2026-03-20",
           "exit_date": "2026-03-20",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 14.6 AMZN",
+          "occ": "BUY 15.6 AMZN",
           "regime": 5,
           "delta_target": 100,
           "entry_spot": 205.37,
           "exit_spot": 205.37,
           "strike": 205.37,
-          "contracts": 14.64,
+          "contracts": 15.6,
           "entry_px": 205.37,
           "bs_px": 205.37,
           "assigned": false,
-          "outcome": "BOUGHT 14.6 SH (PREM)",
+          "outcome": "BOUGHT 15.6 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -3006.0,
+          "cash_flow_usd": -3173.0,
           "source": "SPOT"
         },
         {
@@ -4908,7 +4908,7 @@
           "delta_target": 25,
           "entry_spot": 213.21,
           "strike": 225.0,
-          "contracts": 17,
+          "contracts": 19,
           "entry_px": 2.08,
           "bs_px": 2.17,
           "source": "ALPACA",
@@ -4916,27 +4916,27 @@
           "exit_spot": 205.37,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 3536.0,
-          "cash_flow_usd": 3536.0
+          "prem_usd": 3952.0,
+          "cash_flow_usd": 3952.0
         },
         {
           "entry_date": "2026-03-06",
           "exit_date": "2026-03-06",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 17.5 AMZN",
+          "occ": "BUY 18.6 AMZN",
           "regime": 5,
           "delta_target": 100,
           "entry_spot": 213.21,
           "exit_spot": 213.21,
           "strike": 213.21,
-          "contracts": 17.47,
+          "contracts": 18.61,
           "entry_px": 213.21,
           "bs_px": 213.21,
           "assigned": false,
-          "outcome": "BOUGHT 17.5 SH (PREM)",
+          "outcome": "BOUGHT 18.6 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -3536.0,
+          "cash_flow_usd": -3952.0,
           "source": "SPOT"
         },
         {
@@ -4948,7 +4948,7 @@
           "delta_target": 25,
           "entry_spot": 210.11,
           "strike": 222.5,
-          "contracts": 17,
+          "contracts": 18,
           "entry_px": 1.07,
           "bs_px": 2.08,
           "source": "ALPACA",
@@ -4956,27 +4956,27 @@
           "exit_spot": 213.21,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 1819.0,
-          "cash_flow_usd": 1819.0
+          "prem_usd": 1926.0,
+          "cash_flow_usd": 1926.0
         },
         {
           "entry_date": "2026-02-20",
           "exit_date": "2026-02-20",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 9.1 AMZN",
+          "occ": "BUY 9.7 AMZN",
           "regime": 5,
           "delta_target": 100,
           "entry_spot": 210.11,
           "exit_spot": 210.11,
           "strike": 210.11,
-          "contracts": 9.06,
+          "contracts": 9.65,
           "entry_px": 210.11,
           "bs_px": 210.11,
           "assigned": false,
-          "outcome": "BOUGHT 9.1 SH (PREM)",
+          "outcome": "BOUGHT 9.7 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -1819.0,
+          "cash_flow_usd": -1926.0,
           "source": "SPOT"
         },
         {
@@ -4988,7 +4988,7 @@
           "delta_target": 25,
           "entry_spot": 210.32,
           "strike": 222.5,
-          "contracts": 17,
+          "contracts": 18,
           "entry_px": 1.01,
           "bs_px": 2.04,
           "source": "ALPACA",
@@ -4996,27 +4996,27 @@
           "exit_spot": 210.11,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 1717.0,
-          "cash_flow_usd": 1717.0
+          "prem_usd": 1818.0,
+          "cash_flow_usd": 1818.0
         },
         {
           "entry_date": "2026-02-06",
           "exit_date": "2026-02-06",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 8.5 AMZN",
+          "occ": "BUY 9.0 AMZN",
           "regime": 5,
           "delta_target": 100,
           "entry_spot": 210.32,
           "exit_spot": 210.32,
           "strike": 210.32,
-          "contracts": 8.49,
+          "contracts": 9.05,
           "entry_px": 210.32,
           "bs_px": 210.32,
           "assigned": false,
-          "outcome": "BOUGHT 8.5 SH (PREM)",
+          "outcome": "BOUGHT 9.0 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -1717.0,
+          "cash_flow_usd": -1818.0,
           "source": "SPOT"
         },
         {
@@ -5028,7 +5028,7 @@
           "delta_target": 35,
           "entry_spot": 239.12,
           "strike": 245.0,
-          "contracts": 17,
+          "contracts": 18,
           "entry_px": 2.38,
           "bs_px": 2.7,
           "source": "ALPACA",
@@ -5036,107 +5036,67 @@
           "exit_spot": 239.3,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 4046.0,
-          "cash_flow_usd": 4046.0
+          "prem_usd": 4284.0,
+          "cash_flow_usd": 4284.0
         },
         {
           "entry_date": "2026-01-16",
           "exit_date": "2026-01-16",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 17.4 AMZN",
+          "occ": "BUY 18.6 AMZN",
           "regime": 2,
           "delta_target": 100,
           "entry_spot": 239.12,
           "exit_spot": 239.12,
           "strike": 239.12,
-          "contracts": 17.43,
+          "contracts": 18.56,
           "entry_px": 239.12,
           "bs_px": 239.12,
           "assigned": false,
-          "outcome": "BOUGHT 17.4 SH (PREM)",
+          "outcome": "BOUGHT 18.6 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -4046.0,
+          "cash_flow_usd": -4284.0,
           "source": "SPOT"
         },
         {
-          "entry_date": "2026-01-09",
+          "entry_date": "2026-01-05",
           "expiry": "2026-01-16",
-          "type": "PUT",
-          "occ": "AMZN260116P00247500",
+          "type": "CALL",
+          "occ": "AMZN260116C00242500",
           "regime": 1,
-          "delta_target": 50,
-          "entry_spot": 247.38,
-          "strike": 247.5,
-          "contracts": 17,
-          "entry_px": 4.02,
-          "bs_px": 3.48,
+          "delta_target": 20,
+          "entry_spot": 233.06,
+          "strike": 242.5,
+          "contracts": 18,
+          "entry_px": 1.12,
+          "bs_px": 0.83,
           "source": "ALPACA",
           "exit_date": "2026-01-16",
           "exit_spot": 239.12,
-          "assigned": true,
-          "outcome": "ASSIGNED",
-          "prem_usd": 6834.0,
-          "cash_flow_usd": 6834.0
+          "assigned": false,
+          "outcome": "EXPIRED OTM",
+          "prem_usd": 2016.0,
+          "cash_flow_usd": 2016.0
         },
         {
-          "entry_date": "2026-01-09",
-          "exit_date": "2026-01-09",
+          "entry_date": "2026-01-05",
+          "exit_date": "2026-01-05",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 28.0 AMZN",
+          "occ": "BUY 9.0 AMZN",
           "regime": 1,
           "delta_target": 100,
-          "entry_spot": 247.38,
-          "exit_spot": 247.38,
-          "strike": 247.38,
-          "contracts": 28.03,
-          "entry_px": 247.38,
-          "bs_px": 247.38,
+          "entry_spot": 233.06,
+          "exit_spot": 233.06,
+          "strike": 233.06,
+          "contracts": 8.96,
+          "entry_px": 233.06,
+          "bs_px": 233.06,
           "assigned": false,
-          "outcome": "BOUGHT 28.0 SH (PREM)",
+          "outcome": "BOUGHT 9.0 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -6834.0,
-          "source": "SPOT"
-        },
-        {
-          "entry_date": "2025-12-26",
-          "expiry": "2026-01-09",
-          "type": "CALL",
-          "occ": "AMZN260109C00240000",
-          "regime": 1,
-          "delta_target": 20,
-          "entry_spot": 232.52,
-          "strike": 240.0,
-          "contracts": 17,
-          "entry_px": 1.44,
-          "bs_px": 1.23,
-          "source": "ALPACA",
-          "exit_date": "2026-01-09",
-          "exit_spot": 247.38,
-          "assigned": true,
-          "outcome": "ASSIGNED",
-          "prem_usd": 2448.0,
-          "cash_flow_usd": 2448.0
-        },
-        {
-          "entry_date": "2025-12-26",
-          "exit_date": "2025-12-26",
-          "expiry": "SPOT",
-          "type": "BUY_SHARES",
-          "occ": "BUY 10.9 AMZN",
-          "regime": 1,
-          "delta_target": 100,
-          "entry_spot": 232.52,
-          "exit_spot": 232.52,
-          "strike": 232.52,
-          "contracts": 10.94,
-          "entry_px": 232.52,
-          "bs_px": 232.52,
-          "assigned": false,
-          "outcome": "BOUGHT 10.9 SH (PREM)",
-          "prem_usd": 0.0,
-          "cash_flow_usd": -2448.0,
+          "cash_flow_usd": -2016.0,
           "source": "SPOT"
         },
         {
@@ -5148,7 +5108,7 @@
           "delta_target": 25,
           "entry_spot": 226.19,
           "strike": 235.0,
-          "contracts": 17,
+          "contracts": 18,
           "entry_px": 1.66,
           "bs_px": 2.05,
           "source": "ALPACA",
@@ -5156,27 +5116,27 @@
           "exit_spot": 232.52,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 2822.0,
-          "cash_flow_usd": 2822.0
+          "prem_usd": 2988.0,
+          "cash_flow_usd": 2988.0
         },
         {
           "entry_date": "2025-12-12",
           "exit_date": "2025-12-12",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 12.8 AMZN",
+          "occ": "BUY 13.5 AMZN",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 226.19,
           "exit_spot": 226.19,
           "strike": 226.19,
-          "contracts": 12.84,
+          "contracts": 13.5,
           "entry_px": 226.19,
           "bs_px": 226.19,
           "assigned": false,
-          "outcome": "BOUGHT 12.8 SH (PREM)",
+          "outcome": "BOUGHT 13.5 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -2822.0,
+          "cash_flow_usd": -2988.0,
           "source": "SPOT"
         },
         {
@@ -5188,7 +5148,7 @@
           "delta_target": 20,
           "entry_spot": 233.22,
           "strike": 255.0,
-          "contracts": 17,
+          "contracts": 18,
           "entry_px": 0.43,
           "bs_px": 2.8,
           "source": "ALPACA",
@@ -5196,27 +5156,27 @@
           "exit_spot": 226.19,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 731.0,
-          "cash_flow_usd": 731.0
+          "prem_usd": 774.0,
+          "cash_flow_usd": 774.0
         },
         {
           "entry_date": "2025-11-28",
           "exit_date": "2025-11-28",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 3.2 AMZN",
+          "occ": "BUY 3.4 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 233.22,
           "exit_spot": 233.22,
           "strike": 233.22,
-          "contracts": 3.24,
+          "contracts": 3.4,
           "entry_px": 233.22,
           "bs_px": 233.22,
           "assigned": false,
-          "outcome": "BOUGHT 3.2 SH (PREM)",
+          "outcome": "BOUGHT 3.4 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -731.0,
+          "cash_flow_usd": -774.0,
           "source": "SPOT"
         },
         {
@@ -5228,7 +5188,7 @@
           "delta_target": 35,
           "entry_spot": 234.69,
           "strike": 245.0,
-          "contracts": 17,
+          "contracts": 18,
           "entry_px": 2.39,
           "bs_px": 5.33,
           "source": "ALPACA",
@@ -5236,27 +5196,27 @@
           "exit_spot": 233.22,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 4063.0,
-          "cash_flow_usd": 4063.0
+          "prem_usd": 4302.0,
+          "cash_flow_usd": 4302.0
         },
         {
           "entry_date": "2025-11-14",
           "exit_date": "2025-11-14",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 17.6 AMZN",
+          "occ": "BUY 18.5 AMZN",
           "regime": 2,
           "delta_target": 100,
           "entry_spot": 234.69,
           "exit_spot": 234.69,
           "strike": 234.69,
-          "contracts": 17.61,
+          "contracts": 18.52,
           "entry_px": 234.69,
           "bs_px": 234.69,
           "assigned": false,
-          "outcome": "BOUGHT 17.6 SH (PREM)",
+          "outcome": "BOUGHT 18.5 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -4063.0,
+          "cash_flow_usd": -4302.0,
           "source": "SPOT"
         },
         {
@@ -5268,7 +5228,7 @@
           "delta_target": 20,
           "entry_spot": 244.22,
           "strike": 265.0,
-          "contracts": 17,
+          "contracts": 18,
           "entry_px": 1.25,
           "bs_px": 2.79,
           "source": "ALPACA",
@@ -5276,27 +5236,27 @@
           "exit_spot": 234.69,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 2125.0,
-          "cash_flow_usd": 2125.0
+          "prem_usd": 2250.0,
+          "cash_flow_usd": 2250.0
         },
         {
           "entry_date": "2025-10-31",
           "exit_date": "2025-10-31",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 8.8 AMZN",
+          "occ": "BUY 9.3 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 244.22,
           "exit_spot": 244.22,
           "strike": 244.22,
-          "contracts": 8.83,
+          "contracts": 9.28,
           "entry_px": 244.22,
           "bs_px": 244.22,
           "assigned": false,
-          "outcome": "BOUGHT 8.8 SH (PREM)",
+          "outcome": "BOUGHT 9.3 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -2125.0,
+          "cash_flow_usd": -2250.0,
           "source": "SPOT"
         },
         {
@@ -5324,17 +5284,17 @@
           "exit_date": "2025-10-03",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 21.2 AMZN",
+          "occ": "BUY 22.3 AMZN",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 219.51,
           "exit_spot": 219.51,
           "strike": 219.51,
-          "contracts": 21.21,
+          "contracts": 22.3,
           "entry_px": 219.51,
           "bs_px": 219.51,
           "assigned": false,
-          "outcome": "BOUGHT 21.2 SH (PREM)",
+          "outcome": "BOUGHT 22.3 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -4641.0,
           "source": "SPOT"
@@ -5348,7 +5308,7 @@
           "delta_target": 20,
           "entry_spot": 231.48,
           "strike": 245.0,
-          "contracts": 16,
+          "contracts": 17,
           "entry_px": 0.98,
           "bs_px": 1.24,
           "source": "ALPACA",
@@ -5356,27 +5316,27 @@
           "exit_spot": 219.51,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 1568.0,
-          "cash_flow_usd": 1568.0
+          "prem_usd": 1666.0,
+          "cash_flow_usd": 1666.0
         },
         {
           "entry_date": "2025-09-19",
           "exit_date": "2025-09-19",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 7.2 AMZN",
+          "occ": "BUY 7.6 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 231.48,
           "exit_spot": 231.48,
           "strike": 231.48,
-          "contracts": 7.21,
+          "contracts": 7.58,
           "entry_px": 231.48,
           "bs_px": 231.48,
           "assigned": false,
-          "outcome": "BOUGHT 7.2 SH (PREM)",
+          "outcome": "BOUGHT 7.6 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -1568.0,
+          "cash_flow_usd": -1666.0,
           "source": "SPOT"
         },
         {
@@ -5388,7 +5348,7 @@
           "delta_target": 20,
           "entry_spot": 232.33,
           "strike": 245.0,
-          "contracts": 16,
+          "contracts": 17,
           "entry_px": 0.98,
           "bs_px": 1.31,
           "source": "ALPACA",
@@ -5396,27 +5356,27 @@
           "exit_spot": 231.48,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 1568.0,
-          "cash_flow_usd": 1568.0
+          "prem_usd": 1666.0,
+          "cash_flow_usd": 1666.0
         },
         {
           "entry_date": "2025-09-05",
           "exit_date": "2025-09-05",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 7.1 AMZN",
+          "occ": "BUY 7.5 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 232.33,
           "exit_spot": 232.33,
           "strike": 232.33,
-          "contracts": 7.11,
+          "contracts": 7.48,
           "entry_px": 232.33,
           "bs_px": 232.33,
           "assigned": false,
-          "outcome": "BOUGHT 7.1 SH (PREM)",
+          "outcome": "BOUGHT 7.5 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -1568.0,
+          "cash_flow_usd": -1666.0,
           "source": "SPOT"
         },
         {
@@ -5428,7 +5388,7 @@
           "delta_target": 20,
           "entry_spot": 228.84,
           "strike": 247.5,
-          "contracts": 16,
+          "contracts": 17,
           "entry_px": 0.22,
           "bs_px": 2.04,
           "source": "ALPACA",
@@ -5436,27 +5396,27 @@
           "exit_spot": 232.33,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 352.0,
-          "cash_flow_usd": 352.0
+          "prem_usd": 374.0,
+          "cash_flow_usd": 374.0
         },
         {
           "entry_date": "2025-08-22",
           "exit_date": "2025-08-22",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 1.6 AMZN",
+          "occ": "BUY 1.7 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 228.84,
           "exit_spot": 228.84,
           "strike": 228.84,
-          "contracts": 1.6,
+          "contracts": 1.68,
           "entry_px": 228.84,
           "bs_px": 228.84,
           "assigned": false,
-          "outcome": "BOUGHT 1.6 SH (PREM)",
+          "outcome": "BOUGHT 1.7 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -352.0,
+          "cash_flow_usd": -374.0,
           "source": "SPOT"
         },
         {
@@ -5468,7 +5428,7 @@
           "delta_target": 50,
           "entry_spot": 231.03,
           "strike": 232.5,
-          "contracts": 16,
+          "contracts": 17,
           "entry_px": 3.58,
           "bs_px": 5.98,
           "source": "ALPACA",
@@ -5476,27 +5436,27 @@
           "exit_spot": 228.84,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 5728.0,
-          "cash_flow_usd": 5728.0
+          "prem_usd": 6086.0,
+          "cash_flow_usd": 6086.0
         },
         {
           "entry_date": "2025-08-15",
           "exit_date": "2025-08-15",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 25.7 AMZN",
+          "occ": "BUY 27.0 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 231.03,
           "exit_spot": 231.03,
           "strike": 231.03,
-          "contracts": 25.73,
+          "contracts": 27.05,
           "entry_px": 231.03,
           "bs_px": 231.03,
           "assigned": false,
-          "outcome": "BOUGHT 25.7 SH (PREM)",
+          "outcome": "BOUGHT 27.0 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -5728.0,
+          "cash_flow_usd": -6086.0,
           "source": "SPOT"
         },
         {
@@ -5508,7 +5468,7 @@
           "delta_target": 25,
           "entry_spot": 214.75,
           "strike": 227.5,
-          "contracts": 16,
+          "contracts": 17,
           "entry_px": 1.49,
           "bs_px": 2.08,
           "source": "ALPACA",
@@ -5516,27 +5476,27 @@
           "exit_spot": 231.03,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 2384.0,
-          "cash_flow_usd": 2384.0
+          "prem_usd": 2533.0,
+          "cash_flow_usd": 2533.0
         },
         {
           "entry_date": "2025-08-01",
           "exit_date": "2025-08-01",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 11.7 AMZN",
+          "occ": "BUY 12.3 AMZN",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 214.75,
           "exit_spot": 214.75,
           "strike": 214.75,
-          "contracts": 11.68,
+          "contracts": 12.28,
           "entry_px": 214.75,
           "bs_px": 214.75,
           "assigned": false,
-          "outcome": "BOUGHT 11.7 SH (PREM)",
+          "outcome": "BOUGHT 12.3 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -2384.0,
+          "cash_flow_usd": -2533.0,
           "source": "SPOT"
         },
         {
@@ -5548,7 +5508,7 @@
           "delta_target": 50,
           "entry_spot": 231.44,
           "strike": 232.5,
-          "contracts": 15,
+          "contracts": 16,
           "entry_px": 6.47,
           "bs_px": 3.17,
           "source": "ALPACA",
@@ -5556,27 +5516,27 @@
           "exit_spot": 214.75,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 9705.0,
-          "cash_flow_usd": 9705.0
+          "prem_usd": 10352.0,
+          "cash_flow_usd": 10352.0
         },
         {
           "entry_date": "2025-07-25",
           "exit_date": "2025-07-25",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 43.1 AMZN",
+          "occ": "BUY 45.3 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 231.44,
           "exit_spot": 231.44,
           "strike": 231.44,
-          "contracts": 43.11,
+          "contracts": 45.32,
           "entry_px": 231.44,
           "bs_px": 231.44,
           "assigned": false,
-          "outcome": "BOUGHT 43.1 SH (PREM)",
+          "outcome": "BOUGHT 45.3 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -9705.0,
+          "cash_flow_usd": -10352.0,
           "source": "SPOT"
         },
         {
@@ -5588,7 +5548,7 @@
           "delta_target": 50,
           "entry_spot": 226.13,
           "strike": 227.5,
-          "contracts": 15,
+          "contracts": 16,
           "entry_px": 4.04,
           "bs_px": 3.58,
           "source": "ALPACA",
@@ -5596,27 +5556,27 @@
           "exit_spot": 231.44,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 6060.0,
-          "cash_flow_usd": 6060.0
+          "prem_usd": 6464.0,
+          "cash_flow_usd": 6464.0
         },
         {
           "entry_date": "2025-07-18",
           "exit_date": "2025-07-18",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 28.1 AMZN",
+          "occ": "BUY 29.6 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 226.13,
           "exit_spot": 226.13,
           "strike": 226.13,
-          "contracts": 28.13,
+          "contracts": 29.57,
           "entry_px": 226.13,
           "bs_px": 226.13,
           "assigned": false,
-          "outcome": "BOUGHT 28.1 SH (PREM)",
+          "outcome": "BOUGHT 29.6 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -6060.0,
+          "cash_flow_usd": -6464.0,
           "source": "SPOT"
         },
         {
@@ -5628,7 +5588,7 @@
           "delta_target": 50,
           "entry_spot": 225.02,
           "strike": 225.0,
-          "contracts": 15,
+          "contracts": 16,
           "entry_px": 2.89,
           "bs_px": 2.93,
           "source": "ALPACA",
@@ -5636,27 +5596,27 @@
           "exit_spot": 226.13,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 4335.0,
-          "cash_flow_usd": 4335.0
+          "prem_usd": 4624.0,
+          "cash_flow_usd": 4624.0
         },
         {
           "entry_date": "2025-07-11",
           "exit_date": "2025-07-11",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 20.4 AMZN",
+          "occ": "BUY 21.5 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 225.02,
           "exit_spot": 225.02,
           "strike": 225.02,
-          "contracts": 20.42,
+          "contracts": 21.47,
           "entry_px": 225.02,
           "bs_px": 225.02,
           "assigned": false,
-          "outcome": "BOUGHT 20.4 SH (PREM)",
+          "outcome": "BOUGHT 21.5 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -4335.0,
+          "cash_flow_usd": -4624.0,
           "source": "SPOT"
         },
         {
@@ -5668,7 +5628,7 @@
           "delta_target": 50,
           "entry_spot": 223.47,
           "strike": 225.0,
-          "contracts": 15,
+          "contracts": 16,
           "entry_px": 3.78,
           "bs_px": 3.24,
           "source": "ALPACA",
@@ -5676,27 +5636,27 @@
           "exit_spot": 225.02,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 5670.0,
-          "cash_flow_usd": 5670.0
+          "prem_usd": 6048.0,
+          "cash_flow_usd": 6048.0
         },
         {
           "entry_date": "2025-07-07",
           "exit_date": "2025-07-07",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 26.9 AMZN",
+          "occ": "BUY 28.3 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 223.47,
           "exit_spot": 223.47,
           "strike": 223.47,
-          "contracts": 26.93,
+          "contracts": 28.31,
           "entry_px": 223.47,
           "bs_px": 223.47,
           "assigned": false,
-          "outcome": "BOUGHT 26.9 SH (PREM)",
+          "outcome": "BOUGHT 28.3 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -5670.0,
+          "cash_flow_usd": -6048.0,
           "source": "SPOT"
         },
         {
@@ -5724,59 +5684,59 @@
           "exit_date": "2025-06-27",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 26.1 AMZN",
+          "occ": "BUY 27.4 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 223.3,
           "exit_spot": 223.3,
           "strike": 223.3,
-          "contracts": 26.1,
+          "contracts": 27.44,
           "entry_px": 223.3,
           "bs_px": 223.3,
           "assigned": false,
-          "outcome": "BOUGHT 26.1 SH (PREM)",
+          "outcome": "BOUGHT 27.4 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -5792.0,
           "source": "SPOT"
         },
         {
-          "entry_date": "2025-06-13",
+          "entry_date": "2025-06-16",
           "expiry": "2025-06-27",
           "type": "CALL",
-          "occ": "AMZN250627C00220000",
+          "occ": "AMZN250627C00222500",
           "regime": 1,
           "delta_target": 20,
-          "entry_spot": 212.1,
-          "strike": 220.0,
+          "entry_spot": 216.1,
+          "strike": 222.5,
           "contracts": 16,
-          "entry_px": 1.6,
-          "bs_px": 0.98,
+          "entry_px": 1.33,
+          "bs_px": 1.15,
           "source": "ALPACA",
           "exit_date": "2025-06-27",
           "exit_spot": 223.3,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 2560.0,
-          "cash_flow_usd": 2560.0
+          "prem_usd": 2128.0,
+          "cash_flow_usd": 2128.0
         },
         {
-          "entry_date": "2025-06-13",
-          "exit_date": "2025-06-13",
+          "entry_date": "2025-06-16",
+          "exit_date": "2025-06-16",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 12.2 AMZN",
+          "occ": "BUY 10.4 AMZN",
           "regime": 1,
           "delta_target": 100,
-          "entry_spot": 212.1,
-          "exit_spot": 212.1,
-          "strike": 212.1,
-          "contracts": 12.17,
-          "entry_px": 212.1,
-          "bs_px": 212.1,
+          "entry_spot": 216.1,
+          "exit_spot": 216.1,
+          "strike": 216.1,
+          "contracts": 10.38,
+          "entry_px": 216.1,
+          "bs_px": 216.1,
           "assigned": false,
-          "outcome": "BOUGHT 12.2 SH (PREM)",
+          "outcome": "BOUGHT 10.4 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -2560.0,
+          "cash_flow_usd": -2128.0,
           "source": "SPOT"
         },
         {
@@ -5804,17 +5764,17 @@
           "exit_date": "2025-05-30",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 3.6 AMZN",
+          "occ": "BUY 3.7 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 205.01,
           "exit_spot": 205.01,
           "strike": 205.01,
-          "contracts": 3.59,
+          "contracts": 3.74,
           "entry_px": 205.01,
           "bs_px": 205.01,
           "assigned": false,
-          "outcome": "BOUGHT 3.6 SH (PREM)",
+          "outcome": "BOUGHT 3.7 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -736.0,
           "source": "SPOT"
@@ -5844,17 +5804,17 @@
           "exit_date": "2025-05-16",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 3.3 AMZN",
+          "occ": "BUY 3.4 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 205.59,
           "exit_spot": 205.59,
           "strike": 205.59,
-          "contracts": 3.26,
+          "contracts": 3.4,
           "entry_px": 205.59,
           "bs_px": 205.59,
           "assigned": false,
-          "outcome": "BOUGHT 3.3 SH (PREM)",
+          "outcome": "BOUGHT 3.4 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -672.0,
           "source": "SPOT"
@@ -5884,17 +5844,17 @@
           "exit_date": "2025-05-02",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 3.0 AMZN",
+          "occ": "BUY 3.2 AMZN",
           "regime": 5,
           "delta_target": 100,
           "entry_spot": 189.98,
           "exit_spot": 189.98,
           "strike": 189.98,
-          "contracts": 3.05,
+          "contracts": 3.17,
           "entry_px": 189.98,
           "bs_px": 189.98,
           "assigned": false,
-          "outcome": "BOUGHT 3.0 SH (PREM)",
+          "outcome": "BOUGHT 3.2 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -576.0,
           "source": "SPOT"
@@ -5908,7 +5868,7 @@
           "delta_target": 25,
           "entry_spot": 171.0,
           "strike": 185.0,
-          "contracts": 15,
+          "contracts": 16,
           "entry_px": 3.11,
           "bs_px": 2.15,
           "source": "ALPACA",
@@ -5916,27 +5876,27 @@
           "exit_spot": 167.32,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 4665.0,
-          "cash_flow_usd": 4665.0
+          "prem_usd": 4976.0,
+          "cash_flow_usd": 4976.0
         },
         {
           "entry_date": "2025-04-04",
           "exit_date": "2025-04-04",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 28.7 AMZN",
+          "occ": "BUY 29.9 AMZN",
           "regime": 5,
           "delta_target": 100,
           "entry_spot": 171.0,
           "exit_spot": 171.0,
           "strike": 171.0,
-          "contracts": 28.73,
+          "contracts": 29.91,
           "entry_px": 171.0,
           "bs_px": 171.0,
           "assigned": false,
-          "outcome": "BOUGHT 28.7 SH (PREM)",
+          "outcome": "BOUGHT 29.9 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -4665.0,
+          "cash_flow_usd": -4976.0,
           "source": "SPOT"
         },
         {
@@ -5948,7 +5908,7 @@
           "delta_target": 25,
           "entry_spot": 196.21,
           "strike": 205.0,
-          "contracts": 15,
+          "contracts": 16,
           "entry_px": 1.42,
           "bs_px": 1.91,
           "source": "ALPACA",
@@ -5956,27 +5916,27 @@
           "exit_spot": 171.0,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 2130.0,
-          "cash_flow_usd": 2130.0
+          "prem_usd": 2272.0,
+          "cash_flow_usd": 2272.0
         },
         {
           "entry_date": "2025-03-21",
           "exit_date": "2025-03-21",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 11.3 AMZN",
+          "occ": "BUY 11.8 AMZN",
           "regime": 5,
           "delta_target": 100,
           "entry_spot": 196.21,
           "exit_spot": 196.21,
           "strike": 196.21,
-          "contracts": 11.31,
+          "contracts": 11.78,
           "entry_px": 196.21,
           "bs_px": 196.21,
           "assigned": false,
-          "outcome": "BOUGHT 11.3 SH (PREM)",
+          "outcome": "BOUGHT 11.8 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -2130.0,
+          "cash_flow_usd": -2272.0,
           "source": "SPOT"
         },
         {
@@ -5988,7 +5948,7 @@
           "delta_target": 25,
           "entry_spot": 199.25,
           "strike": 207.5,
-          "contracts": 15,
+          "contracts": 16,
           "entry_px": 2.26,
           "bs_px": 2.06,
           "source": "ALPACA",
@@ -5996,27 +5956,27 @@
           "exit_spot": 196.21,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 3390.0,
-          "cash_flow_usd": 3390.0
+          "prem_usd": 3616.0,
+          "cash_flow_usd": 3616.0
         },
         {
           "entry_date": "2025-03-07",
           "exit_date": "2025-03-07",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 17.6 AMZN",
+          "occ": "BUY 18.3 AMZN",
           "regime": 5,
           "delta_target": 100,
           "entry_spot": 199.25,
           "exit_spot": 199.25,
           "strike": 199.25,
-          "contracts": 17.6,
+          "contracts": 18.32,
           "entry_px": 199.25,
           "bs_px": 199.25,
           "assigned": false,
-          "outcome": "BOUGHT 17.6 SH (PREM)",
+          "outcome": "BOUGHT 18.3 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -3390.0,
+          "cash_flow_usd": -3616.0,
           "source": "SPOT"
         },
         {
@@ -6044,17 +6004,17 @@
           "exit_date": "2025-02-21",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 16.0 AMZN",
+          "occ": "BUY 16.7 AMZN",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 216.58,
           "exit_spot": 216.58,
           "strike": 216.58,
-          "contracts": 16.02,
+          "contracts": 16.68,
           "entry_px": 216.58,
           "bs_px": 216.58,
           "assigned": false,
-          "outcome": "BOUGHT 16.0 SH (PREM)",
+          "outcome": "BOUGHT 16.7 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -3390.0,
           "source": "SPOT"
@@ -6084,17 +6044,17 @@
           "exit_date": "2025-02-07",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 20.6 AMZN",
+          "occ": "BUY 21.4 AMZN",
           "regime": 2,
           "delta_target": 100,
           "entry_spot": 229.15,
           "exit_spot": 229.15,
           "strike": 229.15,
-          "contracts": 20.6,
+          "contracts": 21.45,
           "entry_px": 229.15,
           "bs_px": 229.15,
           "assigned": false,
-          "outcome": "BOUGHT 20.6 SH (PREM)",
+          "outcome": "BOUGHT 21.4 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -4680.0,
           "source": "SPOT"
@@ -6108,7 +6068,7 @@
           "delta_target": 50,
           "entry_spot": 237.68,
           "strike": 237.5,
-          "contracts": 14,
+          "contracts": 15,
           "entry_px": 7.39,
           "bs_px": 2.99,
           "source": "ALPACA",
@@ -6116,27 +6076,27 @@
           "exit_spot": 229.15,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 10346.0,
-          "cash_flow_usd": 10346.0
+          "prem_usd": 11085.0,
+          "cash_flow_usd": 11085.0
         },
         {
           "entry_date": "2025-01-31",
           "exit_date": "2025-01-31",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 45.6 AMZN",
+          "occ": "BUY 47.5 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 237.68,
           "exit_spot": 237.68,
           "strike": 237.68,
-          "contracts": 45.61,
+          "contracts": 47.47,
           "entry_px": 237.68,
           "bs_px": 237.68,
           "assigned": false,
-          "outcome": "BOUGHT 45.6 SH (PREM)",
+          "outcome": "BOUGHT 47.5 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -10346.0,
+          "cash_flow_usd": -11085.0,
           "source": "SPOT"
         },
         {
@@ -6148,7 +6108,7 @@
           "delta_target": 20,
           "entry_spot": 225.94,
           "strike": 237.5,
-          "contracts": 14,
+          "contracts": 15,
           "entry_px": 1.06,
           "bs_px": 1.66,
           "source": "ALPACA",
@@ -6156,27 +6116,27 @@
           "exit_spot": 237.68,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 1484.0,
-          "cash_flow_usd": 1484.0
+          "prem_usd": 1590.0,
+          "cash_flow_usd": 1590.0
         },
         {
           "entry_date": "2025-01-17",
           "exit_date": "2025-01-17",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 6.9 AMZN",
+          "occ": "BUY 7.1 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 225.94,
           "exit_spot": 225.94,
           "strike": 225.94,
-          "contracts": 6.86,
+          "contracts": 7.14,
           "entry_px": 225.94,
           "bs_px": 225.94,
           "assigned": false,
-          "outcome": "BOUGHT 6.9 SH (PREM)",
+          "outcome": "BOUGHT 7.1 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -1484.0,
+          "cash_flow_usd": -1590.0,
           "source": "SPOT"
         },
         {
@@ -6188,7 +6148,7 @@
           "delta_target": 20,
           "entry_spot": 224.19,
           "strike": 237.5,
-          "contracts": 14,
+          "contracts": 15,
           "entry_px": 0.64,
           "bs_px": 1.26,
           "source": "ALPACA",
@@ -6196,27 +6156,27 @@
           "exit_spot": 225.94,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 896.0,
-          "cash_flow_usd": 896.0
+          "prem_usd": 960.0,
+          "cash_flow_usd": 960.0
         },
         {
           "entry_date": "2025-01-03",
           "exit_date": "2025-01-03",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 4.2 AMZN",
+          "occ": "BUY 4.3 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 224.19,
           "exit_spot": 224.19,
           "strike": 224.19,
-          "contracts": 4.16,
+          "contracts": 4.33,
           "entry_px": 224.19,
           "bs_px": 224.19,
           "assigned": false,
-          "outcome": "BOUGHT 4.2 SH (PREM)",
+          "outcome": "BOUGHT 4.3 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -896.0,
+          "cash_flow_usd": -960.0,
           "source": "SPOT"
         },
         {
@@ -6228,7 +6188,7 @@
           "delta_target": 20,
           "entry_spot": 224.92,
           "strike": 237.5,
-          "contracts": 14,
+          "contracts": 15,
           "entry_px": 0.73,
           "bs_px": 1.6,
           "source": "ALPACA",
@@ -6236,27 +6196,27 @@
           "exit_spot": 224.19,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 1022.0,
-          "cash_flow_usd": 1022.0
+          "prem_usd": 1095.0,
+          "cash_flow_usd": 1095.0
         },
         {
           "entry_date": "2024-12-20",
           "exit_date": "2024-12-20",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 4.7 AMZN",
+          "occ": "BUY 4.9 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 224.92,
           "exit_spot": 224.92,
           "strike": 224.92,
-          "contracts": 4.72,
+          "contracts": 4.91,
           "entry_px": 224.92,
           "bs_px": 224.92,
           "assigned": false,
-          "outcome": "BOUGHT 4.7 SH (PREM)",
+          "outcome": "BOUGHT 4.9 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -1022.0,
+          "cash_flow_usd": -1095.0,
           "source": "SPOT"
         },
         {
@@ -6284,17 +6244,17 @@
           "exit_date": "2024-12-13",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 18.3 AMZN",
+          "occ": "BUY 19.1 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 227.46,
           "exit_spot": 227.46,
           "strike": 227.46,
-          "contracts": 18.31,
+          "contracts": 19.06,
           "entry_px": 227.46,
           "bs_px": 227.46,
           "assigned": false,
-          "outcome": "BOUGHT 18.3 SH (PREM)",
+          "outcome": "BOUGHT 19.1 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -4074.0,
           "source": "SPOT"
@@ -6308,7 +6268,7 @@
           "delta_target": 20,
           "entry_spot": 207.89,
           "strike": 222.5,
-          "contracts": 14,
+          "contracts": 15,
           "entry_px": 0.4,
           "bs_px": 2.01,
           "source": "ALPACA",
@@ -6316,27 +6276,27 @@
           "exit_spot": 227.46,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 560.0,
-          "cash_flow_usd": 560.0
+          "prem_usd": 600.0,
+          "cash_flow_usd": 600.0
         },
         {
           "entry_date": "2024-11-29",
           "exit_date": "2024-11-29",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 2.8 AMZN",
+          "occ": "BUY 2.9 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 207.89,
           "exit_spot": 207.89,
           "strike": 207.89,
-          "contracts": 2.82,
+          "contracts": 2.94,
           "entry_px": 207.89,
           "bs_px": 207.89,
           "assigned": false,
-          "outcome": "BOUGHT 2.8 SH (PREM)",
+          "outcome": "BOUGHT 2.9 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -560.0,
+          "cash_flow_usd": -600.0,
           "source": "SPOT"
         },
         {
@@ -6348,7 +6308,7 @@
           "delta_target": 35,
           "entry_spot": 202.61,
           "strike": 210.0,
-          "contracts": 14,
+          "contracts": 15,
           "entry_px": 1.57,
           "bs_px": 3.71,
           "source": "ALPACA",
@@ -6356,27 +6316,27 @@
           "exit_spot": 207.89,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 2198.0,
-          "cash_flow_usd": 2198.0
+          "prem_usd": 2355.0,
+          "cash_flow_usd": 2355.0
         },
         {
           "entry_date": "2024-11-15",
           "exit_date": "2024-11-15",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 11.2 AMZN",
+          "occ": "BUY 11.7 AMZN",
           "regime": 2,
           "delta_target": 100,
           "entry_spot": 202.61,
           "exit_spot": 202.61,
           "strike": 202.61,
-          "contracts": 11.22,
+          "contracts": 11.68,
           "entry_px": 202.61,
           "bs_px": 202.61,
           "assigned": false,
-          "outcome": "BOUGHT 11.2 SH (PREM)",
+          "outcome": "BOUGHT 11.7 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -2198.0,
+          "cash_flow_usd": -2355.0,
           "source": "SPOT"
         },
         {
@@ -6388,7 +6348,7 @@
           "delta_target": 20,
           "entry_spot": 197.93,
           "strike": 210.0,
-          "contracts": 14,
+          "contracts": 15,
           "entry_px": 1.34,
           "bs_px": 1.5,
           "source": "ALPACA",
@@ -6396,27 +6356,27 @@
           "exit_spot": 202.61,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 1876.0,
-          "cash_flow_usd": 1876.0
+          "prem_usd": 2010.0,
+          "cash_flow_usd": 2010.0
         },
         {
           "entry_date": "2024-11-01",
           "exit_date": "2024-11-01",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 9.8 AMZN",
+          "occ": "BUY 10.2 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 197.93,
           "exit_spot": 197.93,
           "strike": 197.93,
-          "contracts": 9.79,
+          "contracts": 10.19,
           "entry_px": 197.93,
           "bs_px": 197.93,
           "assigned": false,
-          "outcome": "BOUGHT 9.8 SH (PREM)",
+          "outcome": "BOUGHT 10.2 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -1876.0,
+          "cash_flow_usd": -2010.0,
           "source": "SPOT"
         },
         {
@@ -6444,17 +6404,17 @@
           "exit_date": "2024-10-11",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 7.4 AMZN",
+          "occ": "BUY 7.7 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 188.82,
           "exit_spot": 188.82,
           "strike": 188.82,
-          "contracts": 7.36,
+          "contracts": 7.66,
           "entry_px": 188.82,
           "bs_px": 188.82,
           "assigned": false,
-          "outcome": "BOUGHT 7.4 SH (PREM)",
+          "outcome": "BOUGHT 7.7 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -1358.0,
           "source": "SPOT"
@@ -6484,17 +6444,17 @@
           "exit_date": "2024-09-27",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 17.9 AMZN",
+          "occ": "BUY 18.6 AMZN",
           "regime": 2,
           "delta_target": 100,
           "entry_spot": 187.97,
           "exit_spot": 187.97,
           "strike": 187.97,
-          "contracts": 17.86,
+          "contracts": 18.59,
           "entry_px": 187.97,
           "bs_px": 187.97,
           "assigned": false,
-          "outcome": "BOUGHT 17.9 SH (PREM)",
+          "outcome": "BOUGHT 18.6 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -3318.0,
           "source": "SPOT"
@@ -6524,17 +6484,17 @@
           "exit_date": "2024-09-13",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 5.5 AMZN",
+          "occ": "BUY 5.7 AMZN",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 186.49,
           "exit_spot": 186.49,
           "strike": 186.49,
-          "contracts": 5.47,
+          "contracts": 5.69,
           "entry_px": 186.49,
           "bs_px": 186.49,
           "assigned": false,
-          "outcome": "BOUGHT 5.5 SH (PREM)",
+          "outcome": "BOUGHT 5.7 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -1008.0,
           "source": "SPOT"
@@ -6564,17 +6524,17 @@
           "exit_date": "2024-08-30",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 3.4 AMZN",
+          "occ": "BUY 3.5 AMZN",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 178.5,
           "exit_spot": 178.5,
           "strike": 178.5,
-          "contracts": 3.39,
+          "contracts": 3.53,
           "entry_px": 178.5,
           "bs_px": 178.5,
           "assigned": false,
-          "outcome": "BOUGHT 3.4 SH (PREM)",
+          "outcome": "BOUGHT 3.5 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -602.0,
           "source": "SPOT"
@@ -6604,17 +6564,17 @@
           "exit_date": "2024-08-16",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 4.3 AMZN",
+          "occ": "BUY 4.4 AMZN",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 177.06,
           "exit_spot": 177.06,
           "strike": 177.06,
-          "contracts": 4.26,
+          "contracts": 4.44,
           "entry_px": 177.06,
           "bs_px": 177.06,
           "assigned": false,
-          "outcome": "BOUGHT 4.3 SH (PREM)",
+          "outcome": "BOUGHT 4.4 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -756.0,
           "source": "SPOT"
@@ -6628,7 +6588,7 @@
           "delta_target": 25,
           "entry_spot": 167.9,
           "strike": 180.0,
-          "contracts": 13,
+          "contracts": 14,
           "entry_px": 1.08,
           "bs_px": 1.63,
           "source": "ALPACA",
@@ -6636,27 +6596,27 @@
           "exit_spot": 177.06,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 1404.0,
-          "cash_flow_usd": 1404.0
+          "prem_usd": 1512.0,
+          "cash_flow_usd": 1512.0
         },
         {
           "entry_date": "2024-08-02",
           "exit_date": "2024-08-02",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 9.0 AMZN",
+          "occ": "BUY 9.3 AMZN",
           "regime": 5,
           "delta_target": 100,
           "entry_spot": 167.9,
           "exit_spot": 167.9,
           "strike": 167.9,
-          "contracts": 8.98,
+          "contracts": 9.35,
           "entry_px": 167.9,
           "bs_px": 167.9,
           "assigned": false,
-          "outcome": "BOUGHT 9.0 SH (PREM)",
+          "outcome": "BOUGHT 9.3 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -1404.0,
+          "cash_flow_usd": -1512.0,
           "source": "SPOT"
         },
         {
@@ -6668,7 +6628,7 @@
           "delta_target": 35,
           "entry_spot": 194.49,
           "strike": 200.0,
-          "contracts": 13,
+          "contracts": 14,
           "entry_px": 2.34,
           "bs_px": 2.33,
           "source": "ALPACA",
@@ -6676,227 +6636,67 @@
           "exit_spot": 182.5,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 3042.0,
-          "cash_flow_usd": 3042.0
+          "prem_usd": 3276.0,
+          "cash_flow_usd": 3276.0
         },
         {
           "entry_date": "2024-07-12",
           "exit_date": "2024-07-12",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 16.6 AMZN",
+          "occ": "BUY 17.3 AMZN",
           "regime": 2,
           "delta_target": 100,
           "entry_spot": 194.49,
           "exit_spot": 194.49,
           "strike": 194.49,
-          "contracts": 16.58,
+          "contracts": 17.26,
           "entry_px": 194.49,
           "bs_px": 194.49,
           "assigned": false,
-          "outcome": "BOUGHT 16.6 SH (PREM)",
+          "outcome": "BOUGHT 17.3 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -3042.0,
+          "cash_flow_usd": -3276.0,
           "source": "SPOT"
         },
         {
-          "entry_date": "2024-07-05",
+          "entry_date": "2024-06-26",
           "expiry": "2024-07-12",
-          "type": "PUT",
-          "occ": "AMZN240712P00200000",
+          "type": "CALL",
+          "occ": "AMZN240712C00202500",
           "regime": 1,
-          "delta_target": 50,
-          "entry_spot": 200.0,
-          "strike": 200.0,
-          "contracts": 12,
-          "entry_px": 2.78,
-          "bs_px": 3.01,
+          "delta_target": 20,
+          "entry_spot": 193.61,
+          "strike": 202.5,
+          "contracts": 14,
+          "entry_px": 1.15,
+          "bs_px": 1.23,
           "source": "ALPACA",
           "exit_date": "2024-07-12",
           "exit_spot": 194.49,
-          "assigned": true,
-          "outcome": "ASSIGNED",
-          "prem_usd": 3336.0,
-          "cash_flow_usd": 3336.0
-        },
-        {
-          "entry_date": "2024-07-05",
-          "exit_date": "2024-07-05",
-          "expiry": "SPOT",
-          "type": "BUY_SHARES",
-          "occ": "BUY 18.0 AMZN",
-          "regime": 1,
-          "delta_target": 100,
-          "entry_spot": 200.0,
-          "exit_spot": 200.0,
-          "strike": 200.0,
-          "contracts": 18.01,
-          "entry_px": 200.0,
-          "bs_px": 200.0,
-          "assigned": false,
-          "outcome": "BOUGHT 18.0 SH (PREM)",
-          "prem_usd": 0.0,
-          "cash_flow_usd": -3336.0,
-          "source": "SPOT"
-        },
-        {
-          "entry_date": "2024-06-28",
-          "expiry": "2024-07-05",
-          "type": "PUT",
-          "occ": "AMZN240705P00192500",
-          "regime": 1,
-          "delta_target": 50,
-          "entry_spot": 193.25,
-          "strike": 192.5,
-          "contracts": 13,
-          "entry_px": 1.41,
-          "bs_px": 2.49,
-          "source": "ALPACA",
-          "exit_date": "2024-07-05",
-          "exit_spot": 200.0,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 1833.0,
-          "cash_flow_usd": 1833.0
+          "prem_usd": 1610.0,
+          "cash_flow_usd": 1610.0
         },
         {
-          "entry_date": "2024-06-28",
-          "exit_date": "2024-06-28",
+          "entry_date": "2024-06-26",
+          "exit_date": "2024-06-26",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 9.8 AMZN",
+          "occ": "BUY 8.5 AMZN",
           "regime": 1,
           "delta_target": 100,
-          "entry_spot": 193.25,
-          "exit_spot": 193.25,
-          "strike": 193.25,
-          "contracts": 9.84,
-          "entry_px": 193.25,
-          "bs_px": 193.25,
+          "entry_spot": 193.61,
+          "exit_spot": 193.61,
+          "strike": 193.61,
+          "contracts": 8.46,
+          "entry_px": 193.61,
+          "bs_px": 193.61,
           "assigned": false,
-          "outcome": "BOUGHT 9.8 SH (PREM)",
+          "outcome": "BOUGHT 8.5 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -1833.0,
-          "source": "SPOT"
-        },
-        {
-          "entry_date": "2024-06-21",
-          "expiry": "2024-06-28",
-          "type": "PUT",
-          "occ": "AMZN240628P00190000",
-          "regime": 1,
-          "delta_target": 50,
-          "entry_spot": 189.08,
-          "strike": 190.0,
-          "contracts": 13,
-          "entry_px": 3.76,
-          "bs_px": 2.48,
-          "source": "ALPACA",
-          "exit_date": "2024-06-28",
-          "exit_spot": 193.25,
-          "assigned": false,
-          "outcome": "EXPIRED OTM",
-          "prem_usd": 4888.0,
-          "cash_flow_usd": 4888.0
-        },
-        {
-          "entry_date": "2024-06-21",
-          "exit_date": "2024-06-21",
-          "expiry": "SPOT",
-          "type": "BUY_SHARES",
-          "occ": "BUY 27.1 AMZN",
-          "regime": 1,
-          "delta_target": 100,
-          "entry_spot": 189.08,
-          "exit_spot": 189.08,
-          "strike": 189.08,
-          "contracts": 27.14,
-          "entry_px": 189.08,
-          "bs_px": 189.08,
-          "assigned": false,
-          "outcome": "BOUGHT 27.1 SH (PREM)",
-          "prem_usd": 0.0,
-          "cash_flow_usd": -4888.0,
-          "source": "SPOT"
-        },
-        {
-          "entry_date": "2024-06-14",
-          "expiry": "2024-06-21",
-          "type": "PUT",
-          "occ": "AMZN240621P00185000",
-          "regime": 2,
-          "delta_target": 50,
-          "entry_spot": 183.66,
-          "strike": 185.0,
-          "contracts": 14,
-          "entry_px": 3.35,
-          "bs_px": 2.46,
-          "source": "ALPACA",
-          "exit_date": "2024-06-21",
-          "exit_spot": 189.08,
-          "assigned": false,
-          "outcome": "EXPIRED OTM",
-          "prem_usd": 4690.0,
-          "cash_flow_usd": 4690.0
-        },
-        {
-          "entry_date": "2024-06-14",
-          "exit_date": "2024-06-14",
-          "expiry": "SPOT",
-          "type": "BUY_SHARES",
-          "occ": "BUY 25.5 AMZN",
-          "regime": 2,
-          "delta_target": 100,
-          "entry_spot": 183.66,
-          "exit_spot": 183.66,
-          "strike": 183.66,
-          "contracts": 25.54,
-          "entry_px": 183.66,
-          "bs_px": 183.66,
-          "assigned": false,
-          "outcome": "BOUGHT 25.5 SH (PREM)",
-          "prem_usd": 0.0,
-          "cash_flow_usd": -4690.0,
-          "source": "SPOT"
-        },
-        {
-          "entry_date": "2024-05-31",
-          "expiry": "2024-06-14",
-          "type": "CALL",
-          "occ": "AMZN240614C00180000",
-          "regime": 3,
-          "delta_target": 25,
-          "entry_spot": 176.44,
-          "strike": 180.0,
-          "contracts": 14,
-          "entry_px": 1.94,
-          "bs_px": 0.96,
-          "source": "ALPACA",
-          "exit_date": "2024-06-14",
-          "exit_spot": 183.66,
-          "assigned": true,
-          "outcome": "ASSIGNED",
-          "prem_usd": 2716.0,
-          "cash_flow_usd": 2716.0
-        },
-        {
-          "entry_date": "2024-05-31",
-          "exit_date": "2024-05-31",
-          "expiry": "SPOT",
-          "type": "BUY_SHARES",
-          "occ": "BUY 15.6 AMZN",
-          "regime": 3,
-          "delta_target": 100,
-          "entry_spot": 176.44,
-          "exit_spot": 176.44,
-          "strike": 176.44,
-          "contracts": 15.64,
-          "entry_px": 176.44,
-          "bs_px": 176.44,
-          "assigned": false,
-          "outcome": "BOUGHT 15.6 SH (PREM)",
-          "prem_usd": 0.0,
-          "cash_flow_usd": -2716.0,
+          "cash_flow_usd": -1610.0,
           "source": "SPOT"
         },
         {
@@ -7203,14 +7003,14 @@
       "equity_metrics": {
         "window": "Real Alpaca (2024\u20132026)",
         "init_cash": 250000.0,
-        "wheel_final": 450098.0,
+        "wheel_final": 479534.0,
         "bh_final": 355291.0,
-        "wheel_cagr_pct": 23.58,
+        "wheel_cagr_pct": 26.43,
         "bh_cagr_pct": 13.49,
         "wheel_dd_pct": -25.03,
         "bh_dd_pct": -30.88,
-        "wheel_sharpe": 0.9,
-        "share_mult": 1.267
+        "wheel_sharpe": 0.98,
+        "share_mult": 1.35
       },
       "equity_curve": [
         {
@@ -7320,1067 +7120,1067 @@
         },
         {
           "date": "2024-05-31",
-          "wheel": 252852.0,
+          "wheel": 251482.0,
           "bh": 247503.0
         },
         {
           "date": "2024-06-05",
-          "wheel": 257414.0,
+          "wheel": 258381.0,
           "bh": 254292.0
         },
         {
           "date": "2024-06-10",
-          "wheel": 259221.0,
+          "wheel": 266619.0,
           "bh": 262400.0
         },
         {
           "date": "2024-06-13",
-          "wheel": 259328.0,
+          "wheel": 262015.0,
           "bh": 257869.0
         },
         {
           "date": "2024-06-18",
-          "wheel": 260498.0,
+          "wheel": 260561.0,
           "bh": 256439.0
         },
         {
           "date": "2024-06-24",
-          "wheel": 262811.0,
+          "wheel": 264495.0,
           "bh": 260310.0
         },
         {
           "date": "2024-06-27",
-          "wheel": 269792.0,
+          "wheel": 280170.0,
           "bh": 277536.0
         },
         {
           "date": "2024-07-02",
-          "wheel": 271716.0,
+          "wheel": 283071.0,
           "bh": 280552.0
         },
         {
           "date": "2024-07-08",
-          "wheel": 272042.0,
+          "wheel": 284205.0,
           "bh": 279556.0
         },
         {
           "date": "2024-07-11",
-          "wheel": 268610.0,
+          "wheel": 279648.0,
           "bh": 273608.0
         },
         {
           "date": "2024-07-16",
-          "wheel": 267336.0,
+          "wheel": 278279.0,
           "bh": 270761.0
         },
         {
           "date": "2024-07-19",
-          "wheel": 255191.0,
+          "wheel": 265637.0,
           "bh": 256888.0
         },
         {
           "date": "2024-07-24",
-          "wheel": 252071.0,
+          "wheel": 262390.0,
           "bh": 253661.0
         },
         {
           "date": "2024-07-29",
-          "wheel": 255375.0,
+          "wheel": 265829.0,
           "bh": 256986.0
         },
         {
           "date": "2024-08-01",
-          "wheel": 256588.0,
+          "wheel": 267091.0,
           "bh": 258206.0
         },
         {
           "date": "2024-08-06",
-          "wheel": 226592.0,
+          "wheel": 235868.0,
           "bh": 227149.0
         },
         {
           "date": "2024-08-09",
-          "wheel": 233325.0,
+          "wheel": 242876.0,
           "bh": 234177.0
         },
         {
           "date": "2024-08-14",
-          "wheel": 238473.0,
+          "wheel": 248235.0,
           "bh": 238610.0
         },
         {
           "date": "2024-08-19",
-          "wheel": 247834.0,
+          "wheel": 257979.0,
           "bh": 250000.0
         },
         {
           "date": "2024-08-22",
-          "wheel": 246504.0,
+          "wheel": 256594.0,
           "bh": 247068.0
         },
         {
           "date": "2024-08-27",
-          "wheel": 243555.0,
+          "wheel": 253524.0,
           "bh": 242846.0
         },
         {
           "date": "2024-08-30",
-          "wheel": 249553.0,
+          "wheel": 259768.0,
           "bh": 250393.0
         },
         {
           "date": "2024-09-05",
-          "wheel": 250167.0,
+          "wheel": 260408.0,
           "bh": 249537.0
         },
         {
           "date": "2024-09-10",
-          "wheel": 252897.0,
+          "wheel": 263250.0,
           "bh": 251866.0
         },
         {
           "date": "2024-09-13",
-          "wheel": 262160.0,
+          "wheel": 272891.0,
           "bh": 261601.0
         },
         {
           "date": "2024-09-18",
-          "wheel": 262958.0,
+          "wheel": 273722.0,
           "bh": 261517.0
         },
         {
           "date": "2024-09-23",
-          "wheel": 272737.0,
+          "wheel": 283902.0,
           "bh": 271967.0
         },
         {
           "date": "2024-09-26",
-          "wheel": 270655.0,
+          "wheel": 281734.0,
           "bh": 268152.0
         },
         {
           "date": "2024-10-01",
-          "wheel": 263782.0,
+          "wheel": 274580.0,
           "bh": 259693.0
         },
         {
           "date": "2024-10-04",
-          "wheel": 266508.0,
+          "wheel": 277418.0,
           "bh": 261629.0
         },
         {
           "date": "2024-10-09",
-          "wheel": 265497.0,
+          "wheel": 276365.0,
           "bh": 259749.0
         },
         {
           "date": "2024-10-14",
-          "wheel": 269691.0,
+          "wheel": 280731.0,
           "bh": 263074.0
         },
         {
           "date": "2024-10-17",
-          "wheel": 270043.0,
+          "wheel": 281097.0,
           "bh": 263060.0
         },
         {
           "date": "2024-10-22",
-          "wheel": 273370.0,
+          "wheel": 284561.0,
           "bh": 266104.0
         },
         {
           "date": "2024-10-25",
-          "wheel": 270717.0,
+          "wheel": 281799.0,
           "bh": 263481.0
         },
         {
           "date": "2024-10-30",
-          "wheel": 277779.0,
+          "wheel": 289150.0,
           "bh": 270354.0
         },
         {
           "date": "2024-11-04",
-          "wheel": 283235.0,
+          "wheel": 294830.0,
           "bh": 274632.0
         },
         {
           "date": "2024-11-07",
-          "wheel": 298302.0,
+          "wheel": 310513.0,
           "bh": 294650.0
         },
         {
           "date": "2024-11-12",
-          "wheel": 299937.0,
+          "wheel": 312215.0,
           "bh": 293051.0
         },
         {
           "date": "2024-11-15",
-          "wheel": 290852.0,
+          "wheel": 302758.0,
           "bh": 284213.0
         },
         {
           "date": "2024-11-20",
-          "wheel": 293097.0,
+          "wheel": 305095.0,
           "bh": 284592.0
         },
         {
           "date": "2024-11-25",
-          "wheel": 293318.0,
+          "wheel": 305325.0,
           "bh": 282586.0
         },
         {
           "date": "2024-11-29",
-          "wheel": 301641.0,
+          "wheel": 313989.0,
           "bh": 291620.0
         },
         {
           "date": "2024-12-04",
-          "wheel": 315289.0,
+          "wheel": 328196.0,
           "bh": 306026.0
         },
         {
           "date": "2024-12-09",
-          "wheel": 323541.0,
+          "wheel": 336786.0,
           "bh": 317150.0
         },
         {
           "date": "2024-12-12",
-          "wheel": 325843.0,
+          "wheel": 339182.0,
           "bh": 321190.0
         },
         {
           "date": "2024-12-17",
-          "wheel": 328966.0,
+          "wheel": 342432.0,
           "bh": 324248.0
         },
         {
           "date": "2024-12-20",
-          "wheel": 325135.0,
+          "wheel": 338444.0,
           "bh": 315509.0
         },
         {
           "date": "2024-12-26",
-          "wheel": 329297.0,
+          "wheel": 342777.0,
           "bh": 318497.0
         },
         {
           "date": "2024-12-31",
-          "wheel": 319412.0,
+          "wheel": 332487.0,
           "bh": 307752.0
         },
         {
           "date": "2025-01-06",
-          "wheel": 330099.0,
+          "wheel": 343612.0,
           "bh": 319282.0
         },
         {
           "date": "2025-01-10",
-          "wheel": 319530.0,
+          "wheel": 332610.0,
           "bh": 307120.0
         },
         {
           "date": "2025-01-15",
-          "wheel": 326106.0,
+          "wheel": 339455.0,
           "bh": 313307.0
         },
         {
           "date": "2025-01-21",
-          "wheel": 336202.0,
+          "wheel": 349965.0,
           "bh": 323631.0
         },
         {
           "date": "2025-01-24",
-          "wheel": 341114.0,
+          "wheel": 355077.0,
           "bh": 329438.0
         },
         {
           "date": "2025-01-29",
-          "wheel": 345521.0,
+          "wheel": 359665.0,
           "bh": 332552.0
         },
         {
           "date": "2025-02-03",
-          "wheel": 355719.0,
+          "wheel": 370280.0,
           "bh": 333043.0
         },
         {
           "date": "2025-02-06",
-          "wheel": 358347.0,
+          "wheel": 373016.0,
           "bh": 335021.0
         },
         {
           "date": "2025-02-11",
-          "wheel": 351265.0,
+          "wheel": 365644.0,
           "bh": 326507.0
         },
         {
           "date": "2025-02-14",
-          "wheel": 348460.0,
+          "wheel": 362724.0,
           "bh": 320783.0
         },
         {
           "date": "2025-02-20",
-          "wheel": 341713.0,
+          "wheel": 355701.0,
           "bh": 312647.0
         },
         {
           "date": "2025-02-25",
-          "wheel": 328764.0,
+          "wheel": 342222.0,
           "bh": 298507.0
         },
         {
           "date": "2025-02-28",
-          "wheel": 328325.0,
+          "wheel": 341765.0,
           "bh": 297778.0
         },
         {
           "date": "2025-03-05",
-          "wheel": 322788.0,
+          "wheel": 336002.0,
           "bh": 292279.0
         },
         {
           "date": "2025-03-10",
-          "wheel": 303926.0,
+          "wheel": 316367.0,
           "bh": 272893.0
         },
         {
           "date": "2025-03-13",
-          "wheel": 303348.0,
+          "wheel": 315766.0,
           "bh": 271981.0
         },
         {
           "date": "2025-03-18",
-          "wheel": 302090.0,
+          "wheel": 314456.0,
           "bh": 270480.0
         },
         {
           "date": "2025-03-21",
-          "wheel": 306631.0,
+          "wheel": 319183.0,
           "bh": 275236.0
         },
         {
           "date": "2025-03-26",
-          "wheel": 312602.0,
+          "wheel": 325399.0,
           "bh": 282137.0
         },
         {
           "date": "2025-03-31",
-          "wheel": 300140.0,
+          "wheel": 312426.0,
           "bh": 266889.0
         },
         {
           "date": "2025-04-03",
-          "wheel": 281549.0,
+          "wheel": 293074.0,
           "bh": 250267.0
         },
         {
           "date": "2025-04-08",
-          "wheel": 271937.0,
+          "wheel": 283069.0,
           "bh": 239395.0
         },
         {
           "date": "2025-04-11",
-          "wheel": 285025.0,
+          "wheel": 296693.0,
           "bh": 259328.0
         },
         {
           "date": "2025-04-16",
-          "wheel": 279009.0,
+          "wheel": 290430.0,
           "bh": 244543.0
         },
         {
           "date": "2025-04-22",
-          "wheel": 278272.0,
+          "wheel": 289663.0,
           "bh": 242930.0
         },
         {
           "date": "2025-04-25",
-          "wheel": 303676.0,
+          "wheel": 316107.0,
           "bh": 265108.0
         },
         {
           "date": "2025-04-30",
-          "wheel": 296332.0,
+          "wheel": 308463.0,
           "bh": 258697.0
         },
         {
           "date": "2025-05-05",
-          "wheel": 297243.0,
+          "wheel": 309411.0,
           "bh": 261404.0
         },
         {
           "date": "2025-05-08",
-          "wheel": 308367.0,
+          "wheel": 320990.0,
           "bh": 269442.0
         },
         {
           "date": "2025-05-13",
-          "wheel": 333169.0,
+          "wheel": 346807.0,
           "bh": 296502.0
         },
         {
           "date": "2025-05-16",
-          "wheel": 328239.0,
+          "wheel": 341675.0,
           "bh": 288394.0
         },
         {
           "date": "2025-05-21",
-          "wheel": 323840.0,
+          "wheel": 337097.0,
           "bh": 282123.0
         },
         {
           "date": "2025-05-27",
-          "wheel": 332251.0,
+          "wheel": 345852.0,
           "bh": 288997.0
         },
         {
           "date": "2025-05-30",
-          "wheel": 328869.0,
+          "wheel": 342331.0,
           "bh": 287580.0
         },
         {
           "date": "2025-06-04",
-          "wheel": 333351.0,
+          "wheel": 346997.0,
           "bh": 290694.0
         },
         {
           "date": "2025-06-09",
-          "wheel": 347260.0,
+          "wheel": 361475.0,
           "bh": 304371.0
         },
         {
           "date": "2025-06-12",
-          "wheel": 344746.0,
+          "wheel": 358858.0,
           "bh": 299125.0
         },
         {
           "date": "2025-06-17",
-          "wheel": 347760.0,
+          "wheel": 362426.0,
           "bh": 301341.0
         },
         {
           "date": "2025-06-23",
-          "wheel": 339547.0,
+          "wheel": 352995.0,
           "bh": 292434.0
         },
         {
           "date": "2025-06-26",
-          "wheel": 353381.0,
+          "wheel": 367617.0,
           "bh": 304567.0
         },
         {
           "date": "2025-07-01",
-          "wheel": 358955.0,
+          "wheel": 377385.0,
           "bh": 309253.0
         },
         {
           "date": "2025-07-07",
-          "wheel": 365051.0,
+          "wheel": 383795.0,
           "bh": 313475.0
         },
         {
           "date": "2025-07-10",
-          "wheel": 365347.0,
+          "wheel": 384106.0,
           "bh": 311778.0
         },
         {
           "date": "2025-07-15",
-          "wheel": 372853.0,
+          "wheel": 391997.0,
           "bh": 317515.0
         },
         {
           "date": "2025-07-18",
-          "wheel": 375691.0,
+          "wheel": 394981.0,
           "bh": 317206.0
         },
         {
           "date": "2025-07-23",
-          "wheel": 379814.0,
+          "wheel": 399315.0,
           "bh": 320236.0
         },
         {
           "date": "2025-07-28",
-          "wheel": 389563.0,
+          "wheel": 409566.0,
           "bh": 326549.0
         },
         {
           "date": "2025-07-31",
-          "wheel": 391776.0,
+          "wheel": 411892.0,
           "bh": 328400.0
         },
         {
           "date": "2025-08-05",
-          "wheel": 360887.0,
+          "wheel": 379417.0,
           "bh": 299840.0
         },
         {
           "date": "2025-08-08",
-          "wheel": 372934.0,
+          "wheel": 392082.0,
           "bh": 312381.0
         },
         {
           "date": "2025-08-13",
-          "wheel": 378716.0,
+          "wheel": 398161.0,
           "bh": 315004.0
         },
         {
           "date": "2025-08-18",
-          "wheel": 384773.0,
+          "wheel": 404529.0,
           "bh": 324725.0
         },
         {
           "date": "2025-08-21",
-          "wheel": 374407.0,
+          "wheel": 393631.0,
           "bh": 311343.0
         },
         {
           "date": "2025-08-26",
-          "wheel": 384131.0,
+          "wheel": 403855.0,
           "bh": 320825.0
         },
         {
           "date": "2025-08-29",
-          "wheel": 386553.0,
+          "wheel": 406401.0,
           "bh": 321232.0
         },
         {
           "date": "2025-09-04",
-          "wheel": 397949.0,
+          "wheel": 418382.0,
           "bh": 330603.0
         },
         {
           "date": "2025-09-09",
-          "wheel": 400430.0,
+          "wheel": 420990.0,
           "bh": 334194.0
         },
         {
           "date": "2025-09-12",
-          "wheel": 386541.0,
+          "wheel": 406388.0,
           "bh": 320040.0
         },
         {
           "date": "2025-09-17",
-          "wheel": 392721.0,
+          "wheel": 412885.0,
           "bh": 324907.0
         },
         {
           "date": "2025-09-22",
-          "wheel": 387050.0,
+          "wheel": 406924.0,
           "bh": 319310.0
         },
         {
           "date": "2025-09-25",
-          "wheel": 371447.0,
+          "wheel": 390519.0,
           "bh": 306012.0
         },
         {
           "date": "2025-09-30",
-          "wheel": 373893.0,
+          "wheel": 393090.0,
           "bh": 308004.0
         },
         {
           "date": "2025-10-03",
-          "wheel": 375921.0,
+          "wheel": 395223.0,
           "bh": 307920.0
         },
         {
           "date": "2025-10-08",
-          "wheel": 384820.0,
+          "wheel": 404579.0,
           "bh": 315930.0
         },
         {
           "date": "2025-10-13",
-          "wheel": 378585.0,
+          "wheel": 398024.0,
           "bh": 308706.0
         },
         {
           "date": "2025-10-16",
-          "wheel": 369758.0,
+          "wheel": 388743.0,
           "bh": 300850.0
         },
         {
           "date": "2025-10-21",
-          "wheel": 382792.0,
+          "wheel": 402446.0,
           "bh": 311455.0
         },
         {
           "date": "2025-10-24",
-          "wheel": 386550.0,
+          "wheel": 406398.0,
           "bh": 314513.0
         },
         {
           "date": "2025-10-29",
-          "wheel": 397050.0,
+          "wheel": 417436.0,
           "bh": 323056.0
         },
         {
           "date": "2025-11-03",
-          "wheel": 431843.0,
+          "wheel": 454016.0,
           "bh": 356301.0
         },
         {
           "date": "2025-11-06",
-          "wheel": 418682.0,
+          "wheel": 440179.0,
           "bh": 340927.0
         },
         {
           "date": "2025-11-11",
-          "wheel": 430984.0,
+          "wheel": 453113.0,
           "bh": 349428.0
         },
         {
           "date": "2025-11-14",
-          "wheel": 401492.0,
+          "wheel": 422107.0,
           "bh": 329214.0
         },
         {
           "date": "2025-11-19",
-          "wheel": 387694.0,
+          "wheel": 407600.0,
           "bh": 312381.0
         },
         {
           "date": "2025-11-24",
-          "wheel": 395236.0,
+          "wheel": 415529.0,
           "bh": 317417.0
         },
         {
           "date": "2025-11-28",
-          "wheel": 404087.0,
+          "wheel": 424835.0,
           "bh": 327152.0
         },
         {
           "date": "2025-12-03",
-          "wheel": 407248.0,
+          "wheel": 428159.0,
           "bh": 325974.0
         },
         {
           "date": "2025-12-08",
-          "wheel": 397904.0,
+          "wheel": 418334.0,
           "bh": 318272.0
         },
         {
           "date": "2025-12-11",
-          "wheel": 403849.0,
+          "wheel": 424585.0,
           "bh": 323028.0
         },
         {
           "date": "2025-12-16",
-          "wheel": 391840.0,
+          "wheel": 411959.0,
           "bh": 312198.0
         },
         {
           "date": "2025-12-19",
-          "wheel": 400553.0,
+          "wheel": 421120.0,
           "bh": 318918.0
         },
         {
           "date": "2025-12-24",
-          "wheel": 409663.0,
+          "wheel": 430697.0,
           "bh": 325974.0
         },
         {
           "date": "2025-12-30",
-          "wheel": 412129.0,
+          "wheel": 431873.0,
           "bh": 326184.0
         },
         {
           "date": "2026-01-05",
-          "wheel": 413717.0,
+          "wheel": 433402.0,
           "bh": 326927.0
         },
         {
           "date": "2026-01-08",
-          "wheel": 426486.0,
+          "wheel": 448185.0,
           "bh": 345486.0
         },
         {
           "date": "2026-01-13",
-          "wheel": 424049.0,
+          "wheel": 448425.0,
           "bh": 340310.0
         },
         {
           "date": "2026-01-16",
-          "wheel": 418247.0,
+          "wheel": 445600.0,
           "bh": 335428.0
         },
         {
           "date": "2026-01-22",
-          "wheel": 413085.0,
+          "wheel": 440101.0,
           "bh": 328723.0
         },
         {
           "date": "2026-01-27",
-          "wheel": 428200.0,
+          "wheel": 456204.0,
           "bh": 343227.0
         },
         {
           "date": "2026-01-30",
-          "wheel": 423347.0,
+          "wheel": 451034.0,
           "bh": 335681.0
         },
         {
           "date": "2026-02-04",
-          "wheel": 412184.0,
+          "wheel": 439141.0,
           "bh": 326829.0
         },
         {
           "date": "2026-02-09",
-          "wheel": 368925.0,
+          "wheel": 393052.0,
           "bh": 292784.0
         },
         {
           "date": "2026-02-12",
-          "wheel": 354635.0,
+          "wheel": 377828.0,
           "bh": 279991.0
         },
         {
           "date": "2026-02-18",
-          "wheel": 364031.0,
+          "wheel": 387838.0,
           "bh": 287271.0
         },
         {
           "date": "2026-02-23",
-          "wheel": 365501.0,
+          "wheel": 389405.0,
           "bh": 287945.0
         },
         {
           "date": "2026-02-26",
-          "wheel": 370442.0,
+          "wheel": 394668.0,
           "bh": 291662.0
         },
         {
           "date": "2026-03-03",
-          "wheel": 372810.0,
+          "wheel": 397191.0,
           "bh": 292798.0
         },
         {
           "date": "2026-03-06",
-          "wheel": 380750.0,
+          "wheel": 405651.0,
           "bh": 299083.0
         },
         {
           "date": "2026-03-11",
-          "wheel": 382639.0,
+          "wheel": 407663.0,
           "bh": 298297.0
         },
         {
           "date": "2026-03-16",
-          "wheel": 381905.0,
+          "wheel": 406882.0,
           "bh": 297021.0
         },
         {
           "date": "2026-03-19",
-          "wheel": 376630.0,
+          "wheel": 401261.0,
           "bh": 292840.0
         },
         {
           "date": "2026-03-24",
-          "wheel": 374402.0,
+          "wheel": 398888.0,
           "bh": 290708.0
         },
         {
           "date": "2026-03-27",
-          "wheel": 362117.0,
+          "wheel": 385799.0,
           "bh": 279626.0
         },
         {
           "date": "2026-04-01",
-          "wheel": 381818.0,
+          "wheel": 406789.0,
           "bh": 295379.0
         },
         {
           "date": "2026-04-07",
-          "wheel": 387742.0,
+          "wheel": 413100.0,
           "bh": 299868.0
         },
         {
           "date": "2026-04-10",
-          "wheel": 405191.0,
+          "wheel": 431691.0,
           "bh": 334390.0
         },
         {
           "date": "2026-04-15",
-          "wheel": 406677.0,
+          "wheel": 433273.0,
           "bh": 348586.0
         },
         {
           "date": "2026-04-20",
-          "wheel": 403386.0,
+          "wheel": 429767.0,
           "bh": 348277.0
         },
         {
           "date": "2026-04-23",
-          "wheel": 410829.0,
+          "wheel": 437697.0,
           "bh": 357816.0
         },
         {
           "date": "2026-04-28",
-          "wheel": 419853.0,
+          "wheel": 447311.0,
           "bh": 364297.0
         },
         {
           "date": "2026-05-01",
-          "wheel": 428941.0,
+          "wheel": 456994.0,
           "bh": 376305.0
         },
         {
           "date": "2026-05-06",
-          "wheel": 435356.0,
+          "wheel": 463828.0,
           "bh": 385745.0
         },
         {
           "date": "2026-05-11",
-          "wheel": 433861.0,
+          "wheel": 462236.0,
           "bh": 377329.0
         },
         {
           "date": "2026-05-14",
-          "wheel": 432869.0,
+          "wheel": 461178.0,
           "bh": 374846.0
         },
         {
           "date": "2026-05-19",
-          "wheel": 423372.0,
+          "wheel": 451061.0,
           "bh": 363792.0
         },
         {
           "date": "2026-05-22",
-          "wheel": 433521.0,
+          "wheel": 461873.0,
           "bh": 373583.0
         },
         {
           "date": "2026-05-28",
-          "wheel": 442170.0,
+          "wheel": 471088.0,
           "bh": 384356.0
         },
         {
           "date": "2026-06-02",
-          "wheel": 426092.0,
+          "wheel": 453958.0,
           "bh": 359836.0
         },
         {
           "date": "2026-06-05",
-          "wheel": 411973.0,
+          "wheel": 438916.0,
           "bh": 345121.0
         },
         {
           "date": "2026-06-10",
-          "wheel": 401328.0,
+          "wheel": 427574.0,
           "bh": 333857.0
         },
         {
           "date": "2026-06-15",
-          "wheel": 414613.0,
+          "wheel": 441729.0,
           "bh": 345107.0
         },
         {
           "date": "2026-06-18",
-          "wheel": 412575.0,
+          "wheel": 439557.0,
           "bh": 342821.0
         },
         {
           "date": "2026-06-24",
-          "wheel": 395536.0,
+          "wheel": 421404.0,
           "bh": 328625.0
         },
         {
           "date": "2026-06-29",
-          "wheel": 405046.0,
+          "wheel": 431536.0,
           "bh": 336859.0
         },
         {
           "date": "2026-07-02",
-          "wheel": 411543.0,
+          "wheel": 438458.0,
           "bh": 340408.0
         },
         {
           "date": "2026-07-08",
-          "wheel": 415529.0,
+          "wheel": 442705.0,
           "bh": 341741.0
         },
         {
           "date": "2026-07-13",
-          "wheel": 423158.0,
+          "wheel": 450832.0,
           "bh": 346917.0
         },
         {
           "date": "2026-07-16",
-          "wheel": 428714.0,
+          "wheel": 456751.0,
           "bh": 350536.0
         },
         {
           "date": "2026-07-21",
-          "wheel": 424948.0,
+          "wheel": 452740.0,
           "bh": 347253.0
         },
         {
           "date": "2026-07-24",
-          "wheel": 398444.0,
+          "wheel": 424502.0,
           "bh": 325595.0
         },
         {
           "date": "2026-07-29",
-          "wheel": 389071.0,
+          "wheel": 414516.0,
           "bh": 317936.0
         },
         {
           "date": "2026-08-03",
-          "wheel": 470552.0,
+          "wheel": 501326.0,
           "bh": 398412.0
         },
         {
           "date": "2026-08-06",
-          "wheel": 460897.0,
+          "wheel": 491039.0,
           "bh": 381916.0
         },
         {
           "date": "2026-08-11",
-          "wheel": 466853.0,
+          "wheel": 497385.0,
           "bh": 381930.0
         },
         {
           "date": "2026-08-14",
-          "wheel": 440848.0,
+          "wheel": 469679.0,
           "bh": 368435.0
         },
         {
           "date": "2026-08-19",
-          "wheel": 449167.0,
+          "wheel": 478542.0,
           "bh": 372910.0
         },
         {
           "date": "2026-08-24",
-          "wheel": 450523.0,
+          "wheel": 479987.0,
           "bh": 367621.0
         },
         {
           "date": "2026-08-27",
-          "wheel": 443792.0,
+          "wheel": 472816.0,
           "bh": 359471.0
         },
         {
           "date": "2026-09-01",
-          "wheel": 443331.0,
+          "wheel": 472325.0,
           "bh": 357592.0
         },
         {
           "date": "2026-09-04",
-          "wheel": 449619.0,
+          "wheel": 479023.0,
           "bh": 362628.0
         },
         {
           "date": "2026-09-10",
-          "wheel": 438204.0,
+          "wheel": 466862.0,
           "bh": 353341.0
         },
         {
           "date": "2026-09-15",
-          "wheel": 434275.0,
+          "wheel": 462676.0,
           "bh": 348474.0
         },
         {
           "date": "2026-09-18",
-          "wheel": 443492.0,
+          "wheel": 472496.0,
           "bh": 355894.0
         },
         {
           "date": "2026-09-23",
-          "wheel": 436213.0,
+          "wheel": 464741.0,
           "bh": 349666.0
         },
         {
           "date": "2026-09-28",
-          "wheel": 433136.0,
+          "wheel": 461463.0,
           "bh": 345290.0
         },
         {
           "date": "2026-10-01",
-          "wheel": 437189.0,
+          "wheel": 465781.0,
           "bh": 348207.0
         },
         {
           "date": "2026-10-06",
-          "wheel": 450481.0,
+          "wheel": 479942.0,
           "bh": 359514.0
         },
         {
           "date": "2026-10-09",
-          "wheel": 459337.0,
+          "wheel": 489377.0,
           "bh": 368126.0
         },
         {
           "date": "2026-10-14",
-          "wheel": 451247.0,
+          "wheel": 480758.0,
           "bh": 356413.0
         },
         {
           "date": "2026-10-19",
-          "wheel": 466218.0,
+          "wheel": 496708.0,
           "bh": 368155.0
         },
         {
           "date": "2026-10-22",
-          "wheel": 444777.0,
+          "wheel": 473865.0,
           "bh": 351223.0
         },
         {
           "date": "2026-10-27",
-          "wheel": 449609.0,
+          "wheel": 479013.0,
           "bh": 355039.0
         },
         {
           "date": "2026-10-30",
-          "wheel": 425023.0,
+          "wheel": 452819.0,
           "bh": 337154.0
         },
         {
           "date": "2026-11-04",
-          "wheel": 449349.0,
+          "wheel": 478736.0,
           "bh": 373176.0
         },
         {
           "date": "2026-11-09",
-          "wheel": 453496.0,
+          "wheel": 483155.0,
           "bh": 374439.0
         },
         {
           "date": "2026-11-12",
-          "wheel": 455651.0,
+          "wheel": 485450.0,
           "bh": 375154.0
         },
         {
           "date": "2026-11-17",
-          "wheel": 447944.0,
+          "wheel": 477239.0,
           "bh": 361758.0
         },
         {
           "date": "2026-11-20",
-          "wheel": 430259.0,
+          "wheel": 458398.0,
           "bh": 346229.0
         },
         {
           "date": "2026-11-25",
-          "wheel": 428709.0,
+          "wheel": 456746.0,
           "bh": 342877.0
         },
         {
           "date": "2026-12-01",
-          "wheel": 457159.0,
+          "wheel": 487057.0,
           "bh": 368197.0
         },
         {
           "date": "2026-12-04",
-          "wheel": 447027.0,
+          "wheel": 476262.0,
           "bh": 357031.0
         },
         {
           "date": "2026-12-09",
-          "wheel": 453980.0,
+          "wheel": 483670.0,
           "bh": 361281.0
         },
         {
           "date": "2026-12-14",
-          "wheel": 450098.0,
+          "wheel": 479534.0,
           "bh": 355291.0
         }
       ],
@@ -8397,41 +8197,41 @@
         "prob_up_pct": 74.7
       },
       "rules": {
-        "thesis": "AMZN's 5-regime corridor protects against dead-cat bounce whipsaws in R4A/R4B (18\u0394/25\u0394 calls) while harvesting peak theta in R2 (35\u0394). Selling 5-DTE 50\u0394 ATM puts beats instant share buying across Real Alpaca, 5Y, and 10Y windows.",
+        "thesis": "AMZN's 5-regime corridor protects against dead-cat bounce whipsaws in R4A/R4B (18\u0394/25\u0394 calls) while harvesting peak theta in R2 (35\u0394), and 5-DTE 50\u0394 ATM puts beat instant buying by +$57K (+6.2% Real CAGR). Adding the ironclad Low-Vol Compression Guard (skip calls when HV20 < 20%, validated across 18%\u201321% plateau) lifts Real 2.8Y to 26.3% (0.98 Sh) and Cal 10Y to 33.0% (1.14 Sh).",
         "regime_table": [
           {
             "regime": "R1 \u00b7 Super Bull",
             "condition": "Spot > EMA10 AND EMA10 > EMA50",
-            "call_delta": "20\u0394 (10 DTE)",
+            "call_delta": "20\u0394 (Skip if HV20 < 20%)",
             "cash_action": "5-DTE 50\u0394 ATM Put"
           },
           {
             "regime": "R2 \u00b7 Pullback Bull",
             "condition": "Spot > EMA50 (not R1)",
-            "call_delta": "35\u0394 (10 DTE)",
+            "call_delta": "35\u0394 (Skip if HV20 < 20%)",
             "cash_action": "5-DTE 50\u0394 ATM Put"
           },
           {
             "regime": "R3 \u00b7 Correction",
             "condition": "Spot > EMA150 (not R1/R2)",
-            "call_delta": "25\u0394 (10 DTE)",
+            "call_delta": "25\u0394 (Skip if HV20 < 20%)",
             "cash_action": "5-DTE 50\u0394 ATM Put"
           },
           {
             "regime": "R4A \u00b7 Corridor Bear",
             "condition": "SMA180 \u2264 Spot \u2264 EMA150",
-            "call_delta": "18\u0394 (10 DTE)",
+            "call_delta": "18\u0394 (Skip if HV20 < 20%)",
             "cash_action": "5-DTE 50\u0394 ATM Put"
           },
           {
             "regime": "R4B \u00b7 Macro Bear",
             "condition": "Spot < SMA180",
-            "call_delta": "25\u0394 (10 DTE)",
+            "call_delta": "25\u0394 (Skip if HV20 < 20%)",
             "cash_action": "5-DTE 50\u0394 ATM Put"
           }
         ],
-        "blackout": "0\u201314 calendar days before earnings (includes Earnings Day T0; resume Day +1).",
-        "execution": "Limit orders at Alpaca Bid\u2013Ask midpoint. 100% of collected premium reinvested into AMZN shares."
+        "blackout": "0\u201314 calendar days before earnings (incl. T0; resume Day +1) + Low-Vol Compression Guard: pause calls across all regimes when HV20 < 20%.",
+        "execution": "Limit orders at Alpaca Bid\u2013Ask midpoint. 100% of collected premium reinvested into AMZN shares same-day."
       },
       "manual_path": "strategies/amzn/STRATEGY_MANUAL.md"
     },
@@ -8474,8 +8274,8 @@
             "bid": 4.95,
             "ask": 5.0,
             "mid": 4.97,
-            "delta": 0.61,
-            "iv_pct": 81.8,
+            "delta": 0.6,
+            "iv_pct": 86.9,
             "ann_yield_pct": 496.1,
             "source": "ALPACA"
           }
@@ -8492,7 +8292,7 @@
             "ask": 5.4,
             "mid": 5.38,
             "delta": 0.42,
-            "iv_pct": 61.8,
+            "iv_pct": 60.5,
             "ann_yield_pct": 68.6,
             "source": "ALPACA"
           }
@@ -12962,7 +12762,7 @@
             "ask": 7.0,
             "mid": 6.85,
             "delta": 0.49,
-            "iv_pct": 48.4,
+            "iv_pct": 48.8,
             "ann_yield_pct": 197.3,
             "source": "ALPACA"
           }
@@ -17638,25 +17438,25 @@
             "ask": 4.0,
             "mid": 3.67,
             "delta": 0.47,
-            "iv_pct": 37.8,
+            "iv_pct": 40.2,
             "ann_yield_pct": 154.2,
             "source": "ALPACA"
           }
         },
         "if_in_shares": {
           "action": "SELL_CALL",
-          "headline": "Sell JPM $305.00 Call \u00b7 Exp 2027-01-08 (24d) @ $2.95 Mid",
+          "headline": "Sell JPM $300.00 Call \u00b7 Exp 2027-01-08 (24d) @ $4.38 Mid",
           "detail": "Target 30\u0394 10-DTE Call \u00b7 Full 100% Block",
           "option": {
-            "strike": 305.0,
+            "strike": 300.0,
             "expiry": "2027-01-08",
             "dte": 24,
-            "bid": 2.4,
-            "ask": 3.5,
-            "mid": 2.95,
-            "delta": 0.26,
-            "iv_pct": 26.3,
-            "ann_yield_pct": 15.4,
+            "bid": 3.75,
+            "ask": 5.0,
+            "mid": 4.38,
+            "delta": 0.34,
+            "iv_pct": 25.8,
+            "ann_yield_pct": 22.9,
             "source": "ALPACA"
           }
         }

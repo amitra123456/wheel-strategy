@@ -72,3 +72,12 @@ Evaluate daily using `Spot`, `EMA10`, `EMA50`, `EMA150`, and `SMA180`:
    * **Shares:** If not in blackout, sell 10-DTE call at the active regime target (`20Δ / 35Δ / 25Δ / 18Δ / 25Δ`).
    * **Cash:** Sell 5-DTE `50Δ` ATM Put at the Alpaca midpoint.
 5. Reinvest collected premium into AMZN shares and log the trade.
+
+---
+
+## Low-Volatility Compression Guard Upgrade (2026-12-15)
+- **Change:** Added **All-Regime Low-Vol Compression Guard (`Skip Calls if HV20 < 20%`)**, keeping `EMA(10/50/150)+SMA(180)`, `20/35/25/18(R4A)/25(R4B)Δ`, `5-DTE 50Δ ATM Put`, 1-Tranche, and `0–14d` blackout unchanged.
+- **Ironclad Validation (4 Consecutive Thresholds `18%–21%` Pass 3/3 Gate; Peak at `20%`):**
+  - **Real 2.8Y (`2024–2026`):** `23.42%` → **`26.27%` CAGR** (`+2.85%`, `0.98` Sharpe, `+$29.3K` lift)
+  - **Cal 5Y (`2021–2026`):** `19.89%` → **`19.90%` CAGR** (`0.75` Sharpe)
+  - **Cal 10Y (`2017–2026`):** `31.87%` → **`32.97%` CAGR** (`+1.10%`, `1.14` Sharpe)
