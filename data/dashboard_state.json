@@ -2,7 +2,7 @@
   "schema_version": "2.0",
   "strategy_id": "wheel-strategy",
   "repo": "https://github.com/amitra123456/wheel-strategy",
-  "generated_at_utc": "2026-12-16T03:22:21Z",
+  "generated_at_utc": "2026-12-16T03:45:29Z",
   "ticker_count": 6,
   "tickers": [
     {
@@ -45,7 +45,7 @@
             "ask": 5.25,
             "mid": 5.1,
             "delta": 0.52,
-            "iv_pct": 53.6,
+            "iv_pct": 56.8,
             "ann_yield_pct": 238.7,
             "source": "ALPACA"
           }
@@ -3812,18 +3812,18 @@
       "directives": {
         "if_in_cash": {
           "action": "SELL_PUT",
-          "headline": "Sell AMZN $250.00 Put \u00b7 Exp 2026-12-18 (3d) @ $3.62 Mid",
+          "headline": "Sell AMZN $252.50 Put \u00b7 Exp 2026-12-18 (3d) @ $4.97 Mid",
           "detail": "Target 50\u0394 5-DTE Put (All Regimes: 5-DTE 50\u0394 ATM Put)",
           "option": {
-            "strike": 250.0,
+            "strike": 252.5,
             "expiry": "2026-12-18",
             "dte": 3,
-            "bid": 3.6,
-            "ask": 3.65,
-            "mid": 3.62,
-            "delta": 0.46,
-            "iv_pct": 49.3,
-            "ann_yield_pct": 176.4,
+            "bid": 4.85,
+            "ask": 5.1,
+            "mid": 4.97,
+            "delta": 0.54,
+            "iv_pct": 52.6,
+            "ann_yield_pct": 239.7,
             "source": "ALPACA"
           }
         },
@@ -3839,7 +3839,7 @@
             "ask": 2.87,
             "mid": 2.87,
             "delta": 0.22,
-            "iv_pct": 34.0,
+            "iv_pct": 33.6,
             "ann_yield_pct": 17.4,
             "source": "ALPACA"
           }
@@ -8274,8 +8274,8 @@
             "bid": 4.95,
             "ask": 5.0,
             "mid": 4.97,
-            "delta": 0.6,
-            "iv_pct": 86.9,
+            "delta": 0.59,
+            "iv_pct": 90.5,
             "ann_yield_pct": 496.1,
             "source": "ALPACA"
           }
@@ -8291,8 +8291,8 @@
             "bid": 5.35,
             "ask": 5.4,
             "mid": 5.38,
-            "delta": 0.42,
-            "iv_pct": 60.5,
+            "delta": 0.41,
+            "iv_pct": 59.5,
             "ann_yield_pct": 68.6,
             "source": "ALPACA"
           }
@@ -12762,7 +12762,7 @@
             "ask": 7.0,
             "mid": 6.85,
             "delta": 0.49,
-            "iv_pct": 48.8,
+            "iv_pct": 52.1,
             "ann_yield_pct": 197.3,
             "source": "ALPACA"
           }
@@ -17438,7 +17438,7 @@
             "ask": 4.0,
             "mid": 3.67,
             "delta": 0.47,
-            "iv_pct": 40.2,
+            "iv_pct": 41.7,
             "ann_yield_pct": 154.2,
             "source": "ALPACA"
           }
@@ -17455,7 +17455,7 @@
             "ask": 5.0,
             "mid": 4.38,
             "delta": 0.34,
-            "iv_pct": 25.8,
+            "iv_pct": 25.3,
             "ann_yield_pct": 22.9,
             "source": "ALPACA"
           }
@@ -17465,11 +17465,11 @@
         "state": "SHARES",
         "cash_usd": 0.0,
         "stock": {
-          "shares": 1608.06,
+          "shares": 1627.91,
           "avg_cost": 345.0,
           "spot": 294.09,
-          "market_value": 472913.64,
-          "pnl_usd": -81866.21,
+          "market_value": 478750.82,
+          "pnl_usd": -82876.69,
           "pnl_pct": -14.76
         },
         "option": {
@@ -17477,20 +17477,20 @@
           "occ": "JPM261218C00325000",
           "strike": 325.0,
           "expiry": "2026-12-18",
-          "contracts": 15,
+          "contracts": 16,
           "entry_date": "2026-12-04",
           "entry_px": 4.1,
           "mark_px": 0.0,
-          "pnl_usd": 6149.55,
+          "pnl_usd": 6559.52,
           "pnl_pct": 100.0,
           "source": "ALPACA"
         },
-        "total_equity": 472913.16,
-        "total_pnl_usd": 222913.16,
-        "total_pnl_pct": 89.17,
-        "total_premium_collected": 163454.0,
-        "alpaca_matched": 74,
-        "total_closed_trades": 74
+        "total_equity": 478750.33,
+        "total_pnl_usd": 228750.33,
+        "total_pnl_pct": 91.5,
+        "total_premium_collected": 163541.0,
+        "alpaca_matched": 69,
+        "total_closed_trades": 69
       },
       "recent_transactions": [
         {
@@ -17498,19 +17498,19 @@
           "exit_date": "2026-12-04",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 20.5 JPM",
+          "occ": "BUY 20.7 JPM",
           "regime": 4,
           "delta_target": 100,
           "entry_spot": 317.85,
           "exit_spot": 317.85,
           "strike": 317.85,
-          "contracts": 20.46,
+          "contracts": 20.71,
           "entry_px": 317.85,
           "bs_px": 317.85,
           "assigned": false,
-          "outcome": "BOUGHT 20.5 SH (PREM)",
+          "outcome": "BOUGHT 20.7 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -6150.0,
+          "cash_flow_usd": -6560.0,
           "source": "SPOT"
         },
         {
@@ -17538,17 +17538,17 @@
           "exit_date": "2026-11-20",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 13.1 JPM",
+          "occ": "BUY 13.3 JPM",
           "regime": 4,
           "delta_target": 100,
           "entry_spot": 310.53,
           "exit_spot": 310.53,
           "strike": 310.53,
-          "contracts": 13.13,
+          "contracts": 13.29,
           "entry_px": 310.53,
           "bs_px": 310.53,
           "assigned": false,
-          "outcome": "BOUGHT 13.1 SH (PREM)",
+          "outcome": "BOUGHT 13.3 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -3885.0,
           "source": "SPOT"
@@ -17578,17 +17578,17 @@
           "exit_date": "2026-11-13",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 19.8 JPM",
+          "occ": "BUY 20.1 JPM",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 346.19,
           "exit_spot": 346.19,
           "strike": 346.19,
-          "contracts": 19.82,
+          "contracts": 20.07,
           "entry_px": 346.19,
           "bs_px": 346.19,
           "assigned": false,
-          "outcome": "BOUGHT 19.8 SH (PREM)",
+          "outcome": "BOUGHT 20.1 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -6615.0,
           "source": "SPOT"
@@ -17618,17 +17618,17 @@
           "exit_date": "2026-10-30",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 13.8 JPM",
+          "occ": "BUY 14.0 JPM",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 337.04,
           "exit_spot": 337.04,
           "strike": 337.04,
-          "contracts": 13.81,
+          "contracts": 13.98,
           "entry_px": 337.04,
           "bs_px": 337.04,
           "assigned": false,
-          "outcome": "BOUGHT 13.8 SH (PREM)",
+          "outcome": "BOUGHT 14.0 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -4530.0,
           "source": "SPOT"
@@ -17658,17 +17658,17 @@
           "exit_date": "2026-10-14",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 8.7 JPM",
+          "occ": "BUY 8.8 JPM",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 335.28,
           "exit_spot": 335.28,
           "strike": 335.28,
-          "contracts": 8.65,
+          "contracts": 8.76,
           "entry_px": 335.28,
           "bs_px": 335.28,
           "assigned": false,
-          "outcome": "BOUGHT 8.7 SH (PREM)",
+          "outcome": "BOUGHT 8.8 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -2835.0,
           "source": "SPOT"
@@ -17700,19 +17700,19 @@
           "exit_date": "2026-12-04",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 20.5 JPM",
+          "occ": "BUY 20.7 JPM",
           "regime": 4,
           "delta_target": 100,
           "entry_spot": 317.85,
           "exit_spot": 317.85,
           "strike": 317.85,
-          "contracts": 20.46,
+          "contracts": 20.71,
           "entry_px": 317.85,
           "bs_px": 317.85,
           "assigned": false,
-          "outcome": "BOUGHT 20.5 SH (PREM)",
+          "outcome": "BOUGHT 20.7 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -6150.0,
+          "cash_flow_usd": -6560.0,
           "source": "SPOT"
         },
         {
@@ -17740,17 +17740,17 @@
           "exit_date": "2026-11-20",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 13.1 JPM",
+          "occ": "BUY 13.3 JPM",
           "regime": 4,
           "delta_target": 100,
           "entry_spot": 310.53,
           "exit_spot": 310.53,
           "strike": 310.53,
-          "contracts": 13.13,
+          "contracts": 13.29,
           "entry_px": 310.53,
           "bs_px": 310.53,
           "assigned": false,
-          "outcome": "BOUGHT 13.1 SH (PREM)",
+          "outcome": "BOUGHT 13.3 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -3885.0,
           "source": "SPOT"
@@ -17780,17 +17780,17 @@
           "exit_date": "2026-11-13",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 19.8 JPM",
+          "occ": "BUY 20.1 JPM",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 346.19,
           "exit_spot": 346.19,
           "strike": 346.19,
-          "contracts": 19.82,
+          "contracts": 20.07,
           "entry_px": 346.19,
           "bs_px": 346.19,
           "assigned": false,
-          "outcome": "BOUGHT 19.8 SH (PREM)",
+          "outcome": "BOUGHT 20.1 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -6615.0,
           "source": "SPOT"
@@ -17820,17 +17820,17 @@
           "exit_date": "2026-10-30",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 13.8 JPM",
+          "occ": "BUY 14.0 JPM",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 337.04,
           "exit_spot": 337.04,
           "strike": 337.04,
-          "contracts": 13.81,
+          "contracts": 13.98,
           "entry_px": 337.04,
           "bs_px": 337.04,
           "assigned": false,
-          "outcome": "BOUGHT 13.8 SH (PREM)",
+          "outcome": "BOUGHT 14.0 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -4530.0,
           "source": "SPOT"
@@ -17860,17 +17860,17 @@
           "exit_date": "2026-10-14",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 8.7 JPM",
+          "occ": "BUY 8.8 JPM",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 335.28,
           "exit_spot": 335.28,
           "strike": 335.28,
-          "contracts": 8.65,
+          "contracts": 8.76,
           "entry_px": 335.28,
           "bs_px": 335.28,
           "assigned": false,
-          "outcome": "BOUGHT 8.7 SH (PREM)",
+          "outcome": "BOUGHT 8.8 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -2835.0,
           "source": "SPOT"
@@ -17900,99 +17900,59 @@
           "exit_date": "2026-09-25",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 5.1 JPM",
+          "occ": "BUY 5.2 JPM",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 343.06,
           "exit_spot": 343.06,
           "strike": 343.06,
-          "contracts": 5.12,
+          "contracts": 5.18,
           "entry_px": 343.06,
           "bs_px": 343.06,
           "assigned": false,
-          "outcome": "BOUGHT 5.1 SH (PREM)",
+          "outcome": "BOUGHT 5.2 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -1725.0,
           "source": "SPOT"
         },
         {
-          "entry_date": "2026-09-11",
+          "entry_date": "2026-09-14",
           "expiry": "2026-09-25",
           "type": "CALL",
-          "occ": "JPM260925C00370000",
-          "regime": 1,
-          "delta_target": 15,
-          "entry_spot": 356.23,
-          "strike": 370.0,
+          "occ": "JPM260925C00360000",
+          "regime": 2,
+          "delta_target": 25,
+          "entry_spot": 350.13,
+          "strike": 360.0,
           "contracts": 15,
-          "entry_px": 1.44,
-          "bs_px": 0.69,
+          "entry_px": 2.17,
+          "bs_px": 1.08,
           "source": "ALPACA",
           "exit_date": "2026-09-25",
           "exit_spot": 343.06,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 2160.0,
-          "cash_flow_usd": 2160.0
+          "prem_usd": 3255.0,
+          "cash_flow_usd": 3255.0
         },
         {
-          "entry_date": "2026-09-11",
-          "exit_date": "2026-09-11",
+          "entry_date": "2026-09-14",
+          "exit_date": "2026-09-14",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 6.1 JPM",
-          "regime": 1,
+          "occ": "BUY 9.5 JPM",
+          "regime": 2,
           "delta_target": 100,
-          "entry_spot": 356.23,
-          "exit_spot": 356.23,
-          "strike": 356.23,
-          "contracts": 6.13,
-          "entry_px": 356.23,
-          "bs_px": 356.23,
+          "entry_spot": 350.13,
+          "exit_spot": 350.13,
+          "strike": 350.13,
+          "contracts": 9.54,
+          "entry_px": 350.13,
+          "bs_px": 350.13,
           "assigned": false,
-          "outcome": "BOUGHT 6.1 SH (PREM)",
+          "outcome": "BOUGHT 9.5 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -2160.0,
-          "source": "SPOT"
-        },
-        {
-          "entry_date": "2026-08-28",
-          "expiry": "2026-09-11",
-          "type": "CALL",
-          "occ": "JPM260911C00370000",
-          "regime": 1,
-          "delta_target": 15,
-          "entry_spot": 357.62,
-          "strike": 370.0,
-          "contracts": 15,
-          "entry_px": 0.94,
-          "bs_px": 0.89,
-          "source": "ALPACA",
-          "exit_date": "2026-09-11",
-          "exit_spot": 356.23,
-          "assigned": false,
-          "outcome": "EXPIRED OTM",
-          "prem_usd": 1410.0,
-          "cash_flow_usd": 1410.0
-        },
-        {
-          "entry_date": "2026-08-28",
-          "exit_date": "2026-08-28",
-          "expiry": "SPOT",
-          "type": "BUY_SHARES",
-          "occ": "BUY 4.0 JPM",
-          "regime": 1,
-          "delta_target": 100,
-          "entry_spot": 357.62,
-          "exit_spot": 357.62,
-          "strike": 357.62,
-          "contracts": 4.0,
-          "entry_px": 357.62,
-          "bs_px": 357.62,
-          "assigned": false,
-          "outcome": "BOUGHT 4.0 SH (PREM)",
-          "prem_usd": 0.0,
-          "cash_flow_usd": -1410.0,
+          "cash_flow_usd": -3255.0,
           "source": "SPOT"
         },
         {
@@ -18026,7 +17986,7 @@
           "entry_spot": 362.84,
           "exit_spot": 362.84,
           "strike": 362.84,
-          "contracts": 3.26,
+          "contracts": 3.3,
           "entry_px": 362.84,
           "bs_px": 362.84,
           "assigned": false,
@@ -18066,7 +18026,7 @@
           "entry_spot": 351.79,
           "exit_spot": 351.79,
           "strike": 351.79,
-          "contracts": 3.8,
+          "contracts": 3.85,
           "entry_px": 351.79,
           "bs_px": 351.79,
           "assigned": false,
@@ -18100,17 +18060,17 @@
           "exit_date": "2026-07-15",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 2.9 JPM",
+          "occ": "BUY 3.0 JPM",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 346.91,
           "exit_spot": 346.91,
           "strike": 346.91,
-          "contracts": 2.92,
+          "contracts": 2.95,
           "entry_px": 346.91,
           "bs_px": 346.91,
           "assigned": false,
-          "outcome": "BOUGHT 2.9 SH (PREM)",
+          "outcome": "BOUGHT 3.0 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -1005.0,
           "source": "SPOT"
@@ -18146,7 +18106,7 @@
           "entry_spot": 329.05,
           "exit_spot": 329.05,
           "strike": 329.05,
-          "contracts": 2.35,
+          "contracts": 2.38,
           "entry_px": 329.05,
           "bs_px": 329.05,
           "assigned": false,
@@ -18164,7 +18124,7 @@
           "delta_target": 50,
           "entry_spot": 331.48,
           "strike": 330.0,
-          "contracts": 14,
+          "contracts": 15,
           "entry_px": 3.35,
           "bs_px": 3.22,
           "source": "ALPACA",
@@ -18172,27 +18132,27 @@
           "exit_spot": 329.05,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 4690.0,
-          "cash_flow_usd": 4690.0
+          "prem_usd": 5025.0,
+          "cash_flow_usd": 5025.0
         },
         {
           "entry_date": "2026-06-22",
           "exit_date": "2026-06-22",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 15.1 JPM",
+          "occ": "BUY 15.3 JPM",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 331.48,
           "exit_spot": 331.48,
           "strike": 331.48,
-          "contracts": 15.07,
+          "contracts": 15.26,
           "entry_px": 331.48,
           "bs_px": 331.48,
           "assigned": false,
-          "outcome": "BOUGHT 15.1 SH (PREM)",
+          "outcome": "BOUGHT 15.3 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -4690.0,
+          "cash_flow_usd": -5025.0,
           "source": "SPOT"
         },
         {
@@ -18204,7 +18164,7 @@
           "delta_target": 15,
           "entry_spot": 312.37,
           "strike": 330.0,
-          "contracts": 14,
+          "contracts": 15,
           "entry_px": 0.96,
           "bs_px": 1.1,
           "source": "ALPACA",
@@ -18212,8 +18172,8 @@
           "exit_spot": 331.48,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 1344.0,
-          "cash_flow_usd": 1344.0
+          "prem_usd": 1440.0,
+          "cash_flow_usd": 1440.0
         },
         {
           "entry_date": "2026-06-05",
@@ -18226,13 +18186,13 @@
           "entry_spot": 312.37,
           "exit_spot": 312.37,
           "strike": 312.37,
-          "contracts": 4.56,
+          "contracts": 4.61,
           "entry_px": 312.37,
           "bs_px": 312.37,
           "assigned": false,
           "outcome": "BOUGHT 4.6 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -1344.0,
+          "cash_flow_usd": -1440.0,
           "source": "SPOT"
         },
         {
@@ -18260,17 +18220,17 @@
           "exit_date": "2026-05-22",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 10.5 JPM",
+          "occ": "BUY 10.6 JPM",
           "regime": 2,
           "delta_target": 100,
           "entry_spot": 306.38,
           "exit_spot": 306.38,
           "strike": 306.38,
-          "contracts": 10.45,
+          "contracts": 10.58,
           "entry_px": 306.38,
           "bs_px": 306.38,
           "assigned": false,
-          "outcome": "BOUGHT 10.5 SH (PREM)",
+          "outcome": "BOUGHT 10.6 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -3038.0,
           "source": "SPOT"
@@ -18300,17 +18260,17 @@
           "exit_date": "2026-05-08",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 16.6 JPM",
+          "occ": "BUY 16.8 JPM",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 302.1,
           "exit_spot": 302.1,
           "strike": 302.1,
-          "contracts": 16.61,
+          "contracts": 16.82,
           "entry_px": 302.1,
           "bs_px": 302.1,
           "assigned": false,
-          "outcome": "BOUGHT 16.6 SH (PREM)",
+          "outcome": "BOUGHT 16.8 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -4816.0,
           "source": "SPOT"
@@ -18340,17 +18300,17 @@
           "exit_date": "2026-04-24",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 8.0 JPM",
+          "occ": "BUY 8.1 JPM",
           "regime": 2,
           "delta_target": 100,
           "entry_spot": 308.28,
           "exit_spot": 308.28,
           "strike": 308.28,
-          "contracts": 8.01,
+          "contracts": 8.11,
           "entry_px": 308.28,
           "bs_px": 308.28,
           "assigned": false,
-          "outcome": "BOUGHT 8.0 SH (PREM)",
+          "outcome": "BOUGHT 8.1 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -2380.0,
           "source": "SPOT"
@@ -18380,17 +18340,17 @@
           "exit_date": "2026-04-17",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 13.2 JPM",
+          "occ": "BUY 13.4 JPM",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 310.29,
           "exit_spot": 310.29,
           "strike": 310.29,
-          "contracts": 13.19,
+          "contracts": 13.36,
           "entry_px": 310.29,
           "bs_px": 310.29,
           "assigned": false,
-          "outcome": "BOUGHT 13.2 SH (PREM)",
+          "outcome": "BOUGHT 13.4 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -4074.0,
           "source": "SPOT"
@@ -18420,17 +18380,17 @@
           "exit_date": "2026-04-10",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 28.1 JPM",
+          "occ": "BUY 28.4 JPM",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 309.87,
           "exit_spot": 309.87,
           "strike": 309.87,
-          "contracts": 28.08,
+          "contracts": 28.44,
           "entry_px": 309.87,
           "bs_px": 309.87,
           "assigned": false,
-          "outcome": "BOUGHT 28.1 SH (PREM)",
+          "outcome": "BOUGHT 28.4 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -8652.0,
           "source": "SPOT"
@@ -18444,7 +18404,7 @@
           "delta_target": 30,
           "entry_spot": 282.84,
           "strike": 290.0,
-          "contracts": 14,
+          "contracts": 15,
           "entry_px": 3.92,
           "bs_px": 1.83,
           "source": "ALPACA",
@@ -18452,27 +18412,27 @@
           "exit_spot": 309.87,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 5488.0,
-          "cash_flow_usd": 5488.0
+          "prem_usd": 5880.0,
+          "cash_flow_usd": 5880.0
         },
         {
           "entry_date": "2026-03-27",
           "exit_date": "2026-03-27",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 20.6 JPM",
+          "occ": "BUY 20.8 JPM",
           "regime": 4,
           "delta_target": 100,
           "entry_spot": 282.84,
           "exit_spot": 282.84,
           "strike": 282.84,
-          "contracts": 20.56,
+          "contracts": 20.82,
           "entry_px": 282.84,
           "bs_px": 282.84,
           "assigned": false,
-          "outcome": "BOUGHT 20.6 SH (PREM)",
+          "outcome": "BOUGHT 20.8 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -5488.0,
+          "cash_flow_usd": -5880.0,
           "source": "SPOT"
         },
         {
@@ -18500,17 +18460,17 @@
           "exit_date": "2026-03-13",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 21.3 JPM",
+          "occ": "BUY 21.6 JPM",
           "regime": 4,
           "delta_target": 100,
           "entry_spot": 283.44,
           "exit_spot": 283.44,
           "strike": 283.44,
-          "contracts": 21.34,
+          "contracts": 21.61,
           "entry_px": 283.44,
           "bs_px": 283.44,
           "assigned": false,
-          "outcome": "BOUGHT 21.3 SH (PREM)",
+          "outcome": "BOUGHT 21.6 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -5782.0,
           "source": "SPOT"
@@ -18540,17 +18500,17 @@
           "exit_date": "2026-02-27",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 5.2 JPM",
+          "occ": "BUY 5.3 JPM",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 300.3,
           "exit_spot": 300.3,
           "strike": 300.3,
-          "contracts": 5.23,
+          "contracts": 5.3,
           "entry_px": 300.3,
           "bs_px": 300.3,
           "assigned": false,
-          "outcome": "BOUGHT 5.2 SH (PREM)",
+          "outcome": "BOUGHT 5.3 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -1512.0,
           "source": "SPOT"
@@ -18580,17 +18540,17 @@
           "exit_date": "2026-02-13",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 11.9 JPM",
+          "occ": "BUY 12.1 JPM",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 302.55,
           "exit_spot": 302.55,
           "strike": 302.55,
-          "contracts": 11.9,
+          "contracts": 12.06,
           "entry_px": 302.55,
           "bs_px": 302.55,
           "assigned": false,
-          "outcome": "BOUGHT 11.9 SH (PREM)",
+          "outcome": "BOUGHT 12.1 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -3486.0,
           "source": "SPOT"
@@ -18620,17 +18580,17 @@
           "exit_date": "2026-01-30",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 4.5 JPM",
+          "occ": "BUY 4.6 JPM",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 305.89,
           "exit_spot": 305.89,
           "strike": 305.89,
-          "contracts": 4.5,
+          "contracts": 4.56,
           "entry_px": 305.89,
           "bs_px": 305.89,
           "assigned": false,
-          "outcome": "BOUGHT 4.5 SH (PREM)",
+          "outcome": "BOUGHT 4.6 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -1330.0,
           "source": "SPOT"
@@ -18660,17 +18620,17 @@
           "exit_date": "2026-01-14",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 9.5 JPM",
+          "occ": "BUY 9.6 JPM",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 307.87,
           "exit_spot": 307.87,
           "strike": 307.87,
-          "contracts": 9.46,
+          "contracts": 9.58,
           "entry_px": 307.87,
           "bs_px": 307.87,
           "assigned": false,
-          "outcome": "BOUGHT 9.5 SH (PREM)",
+          "outcome": "BOUGHT 9.6 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -2842.0,
           "source": "SPOT"
@@ -18746,7 +18706,7 @@
           "entry_spot": 318.52,
           "exit_spot": 318.52,
           "strike": 318.52,
-          "contracts": 1.1,
+          "contracts": 1.11,
           "entry_px": 318.52,
           "bs_px": 318.52,
           "assigned": false,
@@ -18786,7 +18746,7 @@
           "entry_spot": 313.08,
           "exit_spot": 313.08,
           "strike": 313.08,
-          "contracts": 2.38,
+          "contracts": 2.41,
           "entry_px": 313.08,
           "bs_px": 313.08,
           "assigned": false,
@@ -18820,17 +18780,17 @@
           "exit_date": "2025-11-14",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 8.9 JPM",
+          "occ": "BUY 9.0 JPM",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 303.61,
           "exit_spot": 303.61,
           "strike": 303.61,
-          "contracts": 8.87,
+          "contracts": 8.98,
           "entry_px": 303.61,
           "bs_px": 303.61,
           "assigned": false,
-          "outcome": "BOUGHT 8.9 SH (PREM)",
+          "outcome": "BOUGHT 9.0 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -2660.0,
           "source": "SPOT"
@@ -18860,17 +18820,17 @@
           "exit_date": "2025-10-31",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 5.6 JPM",
+          "occ": "BUY 5.7 JPM",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 311.12,
           "exit_spot": 311.12,
           "strike": 311.12,
-          "contracts": 5.61,
+          "contracts": 5.68,
           "entry_px": 311.12,
           "bs_px": 311.12,
           "assigned": false,
-          "outcome": "BOUGHT 5.6 SH (PREM)",
+          "outcome": "BOUGHT 5.7 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -1722.0,
           "source": "SPOT"
@@ -18884,7 +18844,7 @@
           "delta_target": 25,
           "entry_spot": 305.69,
           "strike": 315.0,
-          "contracts": 13,
+          "contracts": 14,
           "entry_px": 4.52,
           "bs_px": 1.56,
           "source": "ALPACA",
@@ -18892,27 +18852,27 @@
           "exit_spot": 311.12,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 5876.0,
-          "cash_flow_usd": 5876.0
+          "prem_usd": 6328.0,
+          "cash_flow_usd": 6328.0
         },
         {
           "entry_date": "2025-10-15",
           "exit_date": "2025-10-15",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 20.6 JPM",
+          "occ": "BUY 20.9 JPM",
           "regime": 2,
           "delta_target": 100,
           "entry_spot": 305.69,
           "exit_spot": 305.69,
           "strike": 305.69,
-          "contracts": 20.59,
+          "contracts": 20.86,
           "entry_px": 305.69,
           "bs_px": 305.69,
           "assigned": false,
-          "outcome": "BOUGHT 20.6 SH (PREM)",
+          "outcome": "BOUGHT 20.9 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -5876.0,
+          "cash_flow_usd": -6328.0,
           "source": "SPOT"
         },
         {
@@ -18940,17 +18900,17 @@
           "exit_date": "2025-09-26",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 11.9 JPM",
+          "occ": "BUY 12.0 JPM",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 316.06,
           "exit_spot": 316.06,
           "strike": 316.06,
-          "contracts": 11.89,
+          "contracts": 12.04,
           "entry_px": 316.06,
           "bs_px": 316.06,
           "assigned": false,
-          "outcome": "BOUGHT 11.9 SH (PREM)",
+          "outcome": "BOUGHT 12.0 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -3575.0,
           "source": "SPOT"
@@ -18980,17 +18940,17 @@
           "exit_date": "2025-09-19",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 15.4 JPM",
+          "occ": "BUY 15.6 JPM",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 314.78,
           "exit_spot": 314.78,
           "strike": 314.78,
-          "contracts": 15.42,
+          "contracts": 15.62,
           "entry_px": 314.78,
           "bs_px": 314.78,
           "assigned": false,
-          "outcome": "BOUGHT 15.4 SH (PREM)",
+          "outcome": "BOUGHT 15.6 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -4615.0,
           "source": "SPOT"
@@ -19004,7 +18964,7 @@
           "delta_target": 25,
           "entry_spot": 294.38,
           "strike": 305.0,
-          "contracts": 13,
+          "contracts": 14,
           "entry_px": 2.47,
           "bs_px": 1.11,
           "source": "ALPACA",
@@ -19012,27 +18972,27 @@
           "exit_spot": 314.78,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 3211.0,
-          "cash_flow_usd": 3211.0
+          "prem_usd": 3458.0,
+          "cash_flow_usd": 3458.0
         },
         {
           "entry_date": "2025-09-05",
           "exit_date": "2025-09-05",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 11.7 JPM",
+          "occ": "BUY 11.9 JPM",
           "regime": 2,
           "delta_target": 100,
           "entry_spot": 294.38,
           "exit_spot": 294.38,
           "strike": 294.38,
-          "contracts": 11.72,
+          "contracts": 11.87,
           "entry_px": 294.38,
           "bs_px": 294.38,
           "assigned": false,
-          "outcome": "BOUGHT 11.7 SH (PREM)",
+          "outcome": "BOUGHT 11.9 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -3211.0,
+          "cash_flow_usd": -3458.0,
           "source": "SPOT"
         },
         {
@@ -19044,7 +19004,7 @@
           "delta_target": 50,
           "entry_spot": 301.42,
           "strike": 300.0,
-          "contracts": 13,
+          "contracts": 14,
           "entry_px": 2.26,
           "bs_px": 1.93,
           "source": "ALPACA",
@@ -19052,27 +19012,27 @@
           "exit_spot": 294.38,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 2938.0,
-          "cash_flow_usd": 2938.0
+          "prem_usd": 3164.0,
+          "cash_flow_usd": 3164.0
         },
         {
           "entry_date": "2025-08-29",
           "exit_date": "2025-08-29",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 10.4 JPM",
+          "occ": "BUY 10.6 JPM",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 301.42,
           "exit_spot": 301.42,
           "strike": 301.42,
-          "contracts": 10.43,
+          "contracts": 10.57,
           "entry_px": 301.42,
           "bs_px": 301.42,
           "assigned": false,
-          "outcome": "BOUGHT 10.4 SH (PREM)",
+          "outcome": "BOUGHT 10.6 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -2938.0,
+          "cash_flow_usd": -3164.0,
           "source": "SPOT"
         },
         {
@@ -19084,7 +19044,7 @@
           "delta_target": 25,
           "entry_spot": 290.49,
           "strike": 297.5,
-          "contracts": 13,
+          "contracts": 14,
           "entry_px": 2.27,
           "bs_px": 1.9,
           "source": "ALPACA",
@@ -19092,27 +19052,27 @@
           "exit_spot": 301.42,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 2951.0,
-          "cash_flow_usd": 2951.0
+          "prem_usd": 3178.0,
+          "cash_flow_usd": 3178.0
         },
         {
           "entry_date": "2025-08-15",
           "exit_date": "2025-08-15",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 10.9 JPM",
+          "occ": "BUY 11.0 JPM",
           "regime": 2,
           "delta_target": 100,
           "entry_spot": 290.49,
           "exit_spot": 290.49,
           "strike": 290.49,
-          "contracts": 10.88,
+          "contracts": 11.02,
           "entry_px": 290.49,
           "bs_px": 290.49,
           "assigned": false,
-          "outcome": "BOUGHT 10.9 SH (PREM)",
+          "outcome": "BOUGHT 11.0 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -2951.0,
+          "cash_flow_usd": -3178.0,
           "source": "SPOT"
         },
         {
@@ -19140,17 +19100,17 @@
           "exit_date": "2025-08-01",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 9.5 JPM",
+          "occ": "BUY 9.6 JPM",
           "regime": 2,
           "delta_target": 100,
           "entry_spot": 289.37,
           "exit_spot": 289.37,
           "strike": 289.37,
-          "contracts": 9.51,
+          "contracts": 9.63,
           "entry_px": 289.37,
           "bs_px": 289.37,
           "assigned": false,
-          "outcome": "BOUGHT 9.5 SH (PREM)",
+          "outcome": "BOUGHT 9.6 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -2587.0,
           "source": "SPOT"
@@ -19180,99 +19140,19 @@
           "exit_date": "2025-07-16",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 9.2 JPM",
+          "occ": "BUY 9.3 JPM",
           "regime": 2,
           "delta_target": 100,
           "entry_spot": 285.82,
           "exit_spot": 285.82,
           "strike": 285.82,
-          "contracts": 9.19,
+          "contracts": 9.3,
           "entry_px": 285.82,
           "bs_px": 285.82,
           "assigned": false,
-          "outcome": "BOUGHT 9.2 SH (PREM)",
+          "outcome": "BOUGHT 9.3 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -2483.0,
-          "source": "SPOT"
-        },
-        {
-          "entry_date": "2025-07-07",
-          "expiry": "2025-07-11",
-          "type": "PUT",
-          "occ": "JPM250711P00292500",
-          "regime": 1,
-          "delta_target": 50,
-          "entry_spot": 291.97,
-          "strike": 292.5,
-          "contracts": 13,
-          "entry_px": 2.31,
-          "bs_px": 2.22,
-          "source": "ALPACA",
-          "exit_date": "2025-07-11",
-          "exit_spot": 286.86,
-          "assigned": true,
-          "outcome": "ASSIGNED",
-          "prem_usd": 3003.0,
-          "cash_flow_usd": 3003.0
-        },
-        {
-          "entry_date": "2025-07-07",
-          "exit_date": "2025-07-07",
-          "expiry": "SPOT",
-          "type": "BUY_SHARES",
-          "occ": "BUY 10.8 JPM",
-          "regime": 1,
-          "delta_target": 100,
-          "entry_spot": 291.97,
-          "exit_spot": 291.97,
-          "strike": 291.97,
-          "contracts": 10.79,
-          "entry_px": 291.97,
-          "bs_px": 291.97,
-          "assigned": false,
-          "outcome": "BOUGHT 10.8 SH (PREM)",
-          "prem_usd": 0.0,
-          "cash_flow_usd": -3003.0,
-          "source": "SPOT"
-        },
-        {
-          "entry_date": "2025-06-20",
-          "expiry": "2025-07-04",
-          "type": "CALL",
-          "occ": "JPM250703C00285000",
-          "regime": 1,
-          "delta_target": 15,
-          "entry_spot": 275.0,
-          "strike": 285.0,
-          "contracts": 13,
-          "entry_px": 0.97,
-          "bs_px": 0.62,
-          "source": "ALPACA",
-          "exit_date": "2025-07-07",
-          "exit_spot": 291.97,
-          "assigned": true,
-          "outcome": "ASSIGNED",
-          "prem_usd": 1261.0,
-          "cash_flow_usd": 1261.0
-        },
-        {
-          "entry_date": "2025-06-20",
-          "exit_date": "2025-06-20",
-          "expiry": "SPOT",
-          "type": "BUY_SHARES",
-          "occ": "BUY 4.9 JPM",
-          "regime": 1,
-          "delta_target": 100,
-          "entry_spot": 275.0,
-          "exit_spot": 275.0,
-          "strike": 275.0,
-          "contracts": 4.89,
-          "entry_px": 275.0,
-          "bs_px": 275.0,
-          "assigned": false,
-          "outcome": "BOUGHT 4.9 SH (PREM)",
-          "prem_usd": 0.0,
-          "cash_flow_usd": -1261.0,
           "source": "SPOT"
         },
         {
@@ -19306,7 +19186,7 @@
           "entry_spot": 265.73,
           "exit_spot": 265.73,
           "strike": 265.73,
-          "contracts": 2.25,
+          "contracts": 2.24,
           "entry_px": 265.73,
           "bs_px": 265.73,
           "assigned": false,
@@ -19346,7 +19226,7 @@
           "entry_spot": 260.71,
           "exit_spot": 260.71,
           "strike": 260.71,
-          "contracts": 10.48,
+          "contracts": 10.46,
           "entry_px": 260.71,
           "bs_px": 260.71,
           "assigned": false,
@@ -19386,7 +19266,7 @@
           "entry_spot": 253.08,
           "exit_spot": 253.08,
           "strike": 253.08,
-          "contracts": 4.46,
+          "contracts": 4.45,
           "entry_px": 253.08,
           "bs_px": 253.08,
           "assigned": false,
@@ -19506,7 +19386,7 @@
           "entry_spot": 232.44,
           "exit_spot": 232.44,
           "strike": 232.44,
-          "contracts": 6.21,
+          "contracts": 6.2,
           "entry_px": 232.44,
           "bs_px": 232.44,
           "assigned": false,
@@ -19546,7 +19426,7 @@
           "entry_spot": 264.65,
           "exit_spot": 264.65,
           "strike": 264.65,
-          "contracts": 4.39,
+          "contracts": 4.38,
           "entry_px": 264.65,
           "bs_px": 264.65,
           "assigned": false,
@@ -19586,7 +19466,7 @@
           "entry_spot": 276.59,
           "exit_spot": 276.59,
           "strike": 276.59,
-          "contracts": 3.79,
+          "contracts": 3.78,
           "entry_px": 276.59,
           "bs_px": 276.59,
           "assigned": false,
@@ -19626,7 +19506,7 @@
           "entry_spot": 267.3,
           "exit_spot": 267.3,
           "strike": 267.3,
-          "contracts": 5.11,
+          "contracts": 5.1,
           "entry_px": 267.3,
           "bs_px": 267.3,
           "assigned": false,
@@ -19676,83 +19556,83 @@
           "source": "SPOT"
         },
         {
-          "entry_date": "2024-12-27",
+          "entry_date": "2025-01-03",
           "expiry": "2025-01-10",
-          "type": "CALL",
-          "occ": "JPM250110C00252500",
+          "type": "PUT",
+          "occ": "JPM250110P00242500",
           "regime": 1,
-          "delta_target": 15,
-          "entry_spot": 241.17,
-          "strike": 252.5,
+          "delta_target": 50,
+          "entry_spot": 243.28,
+          "strike": 242.5,
           "contracts": 13,
-          "entry_px": 0.36,
-          "bs_px": 0.71,
+          "entry_px": 3.24,
+          "bs_px": 2.36,
           "source": "ALPACA",
           "exit_date": "2025-01-10",
           "exit_spot": 239.87,
-          "assigned": false,
-          "outcome": "EXPIRED OTM",
-          "prem_usd": 468.0,
-          "cash_flow_usd": 468.0
+          "assigned": true,
+          "outcome": "ASSIGNED",
+          "prem_usd": 4212.0,
+          "cash_flow_usd": 4212.0
         },
         {
-          "entry_date": "2024-12-27",
-          "exit_date": "2024-12-27",
+          "entry_date": "2025-01-03",
+          "exit_date": "2025-01-03",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 2.0 JPM",
+          "occ": "BUY 17.7 JPM",
           "regime": 1,
           "delta_target": 100,
-          "entry_spot": 241.17,
-          "exit_spot": 241.17,
-          "strike": 241.17,
-          "contracts": 2.01,
-          "entry_px": 241.17,
-          "bs_px": 241.17,
+          "entry_spot": 243.28,
+          "exit_spot": 243.28,
+          "strike": 243.28,
+          "contracts": 17.67,
+          "entry_px": 243.28,
+          "bs_px": 243.28,
           "assigned": false,
-          "outcome": "BOUGHT 2.0 SH (PREM)",
+          "outcome": "BOUGHT 17.7 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -468.0,
+          "cash_flow_usd": -4212.0,
           "source": "SPOT"
         },
         {
-          "entry_date": "2024-12-13",
-          "expiry": "2024-12-27",
+          "entry_date": "2024-12-18",
+          "expiry": "2025-01-03",
           "type": "CALL",
-          "occ": "JPM241227C00245000",
-          "regime": 2,
+          "occ": "JPM250103C00237500",
+          "regime": 3,
           "delta_target": 25,
-          "entry_spot": 239.94,
-          "strike": 245.0,
+          "entry_spot": 230.37,
+          "strike": 237.5,
           "contracts": 13,
-          "entry_px": 1.53,
-          "bs_px": 1.29,
+          "entry_px": 3.34,
+          "bs_px": 1.38,
           "source": "ALPACA",
-          "exit_date": "2024-12-27",
-          "exit_spot": 241.17,
-          "assigned": false,
-          "outcome": "EXPIRED OTM",
-          "prem_usd": 1989.0,
-          "cash_flow_usd": 1989.0
+          "exit_date": "2025-01-03",
+          "exit_spot": 243.28,
+          "assigned": true,
+          "outcome": "ASSIGNED",
+          "prem_usd": 4342.0,
+          "cash_flow_usd": 4342.0
         },
         {
-          "entry_date": "2024-12-13",
-          "exit_date": "2024-12-13",
+          "entry_date": "2024-12-18",
+          "exit_date": "2024-12-18",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 8.5 JPM",
-          "regime": 2,
+          "occ": "BUY 19.4 JPM",
+          "regime": 3,
           "delta_target": 100,
-          "entry_spot": 239.94,
-          "exit_spot": 239.94,
-          "strike": 239.94,
-          "contracts": 8.51,
-          "entry_px": 239.94,
-          "bs_px": 239.94,
+          "entry_spot": 230.37,
+          "exit_spot": 230.37,
+          "strike": 230.37,
+          "contracts": 19.4,
+          "entry_px": 230.37,
+          "bs_px": 230.37,
           "assigned": false,
-          "outcome": "BOUGHT 8.5 SH (PREM)",
+          "outcome": "BOUGHT 19.4 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -1989.0,
+          "cash_flow_usd": -4342.0,
           "source": "SPOT"
         },
         {
@@ -19786,7 +19666,7 @@
           "entry_spot": 249.72,
           "exit_spot": 249.72,
           "strike": 249.72,
-          "contracts": 0.38,
+          "contracts": 0.37,
           "entry_px": 249.72,
           "bs_px": 249.72,
           "assigned": false,
@@ -19820,17 +19700,17 @@
           "exit_date": "2024-11-22",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 17.2 JPM",
+          "occ": "BUY 17.1 JPM",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 248.55,
           "exit_spot": 248.55,
           "strike": 248.55,
-          "contracts": 17.15,
+          "contracts": 17.14,
           "entry_px": 248.55,
           "bs_px": 248.55,
           "assigned": false,
-          "outcome": "BOUGHT 17.2 SH (PREM)",
+          "outcome": "BOUGHT 17.1 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -3960.0,
           "source": "SPOT"
@@ -19866,7 +19746,7 @@
           "entry_spot": 245.31,
           "exit_spot": 245.31,
           "strike": 245.31,
-          "contracts": 15.12,
+          "contracts": 15.11,
           "entry_px": 245.31,
           "bs_px": 245.31,
           "assigned": false,
@@ -19906,7 +19786,7 @@
           "entry_spot": 236.98,
           "exit_spot": 236.98,
           "strike": 236.98,
-          "contracts": 15.63,
+          "contracts": 15.62,
           "entry_px": 236.98,
           "bs_px": 236.98,
           "assigned": false,
@@ -20066,7 +19946,7 @@
           "entry_spot": 212.46,
           "exit_spot": 212.46,
           "strike": 212.46,
-          "contracts": 17.71,
+          "contracts": 17.7,
           "entry_px": 212.46,
           "bs_px": 212.46,
           "assigned": false,
@@ -20226,7 +20106,7 @@
           "entry_spot": 210.05,
           "exit_spot": 210.05,
           "strike": 210.05,
-          "contracts": 4.19,
+          "contracts": 4.18,
           "entry_px": 210.05,
           "bs_px": 210.05,
           "assigned": false,
@@ -20260,17 +20140,17 @@
           "exit_date": "2024-07-05",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 20.6 JPM",
+          "occ": "BUY 20.5 JPM",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 204.79,
           "exit_spot": 204.79,
           "strike": 204.79,
-          "contracts": 20.55,
+          "contracts": 20.54,
           "entry_px": 204.79,
           "bs_px": 204.79,
           "assigned": false,
-          "outcome": "BOUGHT 20.6 SH (PREM)",
+          "outcome": "BOUGHT 20.5 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -4147.0,
           "source": "SPOT"
@@ -20420,17 +20300,17 @@
           "exit_date": "2024-05-17",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 16.1 JPM",
+          "occ": "BUY 16.0 JPM",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 204.79,
           "exit_spot": 204.79,
           "strike": 204.79,
-          "contracts": 16.05,
+          "contracts": 16.04,
           "entry_px": 204.79,
           "bs_px": 204.79,
           "assigned": false,
-          "outcome": "BOUGHT 16.1 SH (PREM)",
+          "outcome": "BOUGHT 16.0 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -3250.0,
           "source": "SPOT"
@@ -20466,7 +20346,7 @@
           "entry_spot": 190.51,
           "exit_spot": 190.51,
           "strike": 190.51,
-          "contracts": 1.56,
+          "contracts": 1.55,
           "entry_px": 190.51,
           "bs_px": 190.51,
           "assigned": false,
@@ -20506,7 +20386,7 @@
           "entry_spot": 193.49,
           "exit_spot": 193.49,
           "strike": 193.49,
-          "contracts": 17.01,
+          "contracts": 16.99,
           "entry_px": 193.49,
           "bs_px": 193.49,
           "assigned": false,
@@ -20546,7 +20426,7 @@
           "entry_spot": 182.89,
           "exit_spot": 182.89,
           "strike": 182.89,
-          "contracts": 8.17,
+          "contracts": 8.16,
           "entry_px": 182.89,
           "bs_px": 182.89,
           "assigned": false,
@@ -20556,104 +20436,44 @@
           "source": "SPOT"
         },
         {
-          "entry_date": "2024-04-01",
-          "expiry": "2024-04-05",
-          "type": "PUT",
-          "occ": "JPM240405P00200000",
-          "regime": 1,
-          "delta_target": 50,
-          "entry_spot": 198.94,
-          "strike": 200.0,
-          "contracts": 13,
-          "entry_px": 2.37,
-          "bs_px": 1.97,
-          "source": "ALPACA",
-          "exit_date": "2024-04-05",
-          "exit_spot": 197.45,
-          "assigned": true,
-          "outcome": "ASSIGNED",
-          "prem_usd": 3081.0,
-          "cash_flow_usd": 3081.0
-        },
-        {
-          "entry_date": "2024-04-01",
-          "exit_date": "2024-04-01",
-          "expiry": "SPOT",
-          "type": "BUY_SHARES",
-          "occ": "BUY 16.0 JPM",
-          "regime": 1,
-          "delta_target": 100,
-          "entry_spot": 198.94,
-          "exit_spot": 198.94,
-          "strike": 198.94,
-          "contracts": 15.96,
-          "entry_px": 198.94,
-          "bs_px": 198.94,
-          "assigned": false,
-          "outcome": "BOUGHT 16.0 SH (PREM)",
-          "prem_usd": 0.0,
-          "cash_flow_usd": -3081.0,
-          "source": "SPOT"
-        },
-        {
-          "entry_date": "2024-03-15",
-          "expiry": "2024-03-29",
+          "entry_date": "2024-03-27",
+          "expiry": "2024-04-12",
           "type": "CALL",
-          "occ": "JPM240328C00197500",
+          "occ": "JPM240412C00207500",
           "regime": 1,
           "delta_target": 15,
-          "entry_spot": 190.3,
-          "strike": 197.5,
+          "entry_spot": 199.52,
+          "strike": 207.5,
           "contracts": 13,
-          "entry_px": 0.52,
-          "bs_px": 0.49,
+          "entry_px": 0.71,
+          "bs_px": 0.57,
           "source": "ALPACA",
-          "exit_date": "2024-04-01",
-          "exit_spot": 198.94,
-          "assigned": true,
-          "outcome": "ASSIGNED",
-          "prem_usd": 676.0,
-          "cash_flow_usd": 676.0
-        },
-        {
-          "entry_date": "2024-03-15",
-          "exit_date": "2024-03-15",
-          "expiry": "SPOT",
-          "type": "BUY_SHARES",
-          "occ": "BUY 3.7 JPM",
-          "regime": 1,
-          "delta_target": 100,
-          "entry_spot": 190.3,
-          "exit_spot": 190.3,
-          "strike": 190.3,
-          "contracts": 3.68,
-          "entry_px": 190.3,
-          "bs_px": 190.3,
-          "assigned": false,
-          "outcome": "BOUGHT 3.7 SH (PREM)",
-          "prem_usd": 0.0,
-          "cash_flow_usd": -676.0,
-          "source": "SPOT"
-        },
-        {
-          "entry_date": "2024-03-01",
-          "expiry": "2024-03-15",
-          "type": "CALL",
-          "occ": "JPM240315C00192500",
-          "regime": 1,
-          "delta_target": 15,
-          "entry_spot": 185.29,
-          "strike": 192.5,
-          "contracts": 13,
-          "entry_px": 0.44,
-          "bs_px": 0.45,
-          "source": "ALPACA",
-          "exit_date": "2024-03-15",
-          "exit_spot": 190.3,
+          "exit_date": "2024-04-12",
+          "exit_spot": 182.79,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 572.0,
-          "cash_flow_usd": 572.0
+          "prem_usd": 923.0,
+          "cash_flow_usd": 923.0
+        },
+        {
+          "entry_date": "2024-03-27",
+          "exit_date": "2024-03-27",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 4.8 JPM",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 199.52,
+          "exit_spot": 199.52,
+          "strike": 199.52,
+          "contracts": 4.83,
+          "entry_px": 199.52,
+          "bs_px": 199.52,
+          "assigned": false,
+          "outcome": "BOUGHT 4.8 SH (PREM)",
+          "prem_usd": 0.0,
+          "cash_flow_usd": -923.0,
+          "source": "SPOT"
         },
         {
           "entry_date": "2024-03-01",
@@ -20674,1209 +20494,1189 @@
           "prem_usd": 0.0,
           "cash_flow_usd": -250000.0,
           "source": "SPOT"
-        },
-        {
-          "entry_date": "2024-03-01",
-          "exit_date": "2024-03-01",
-          "expiry": "SPOT",
-          "type": "BUY_SHARES",
-          "occ": "BUY 3.2 JPM",
-          "regime": 1,
-          "delta_target": 100,
-          "entry_spot": 185.29,
-          "exit_spot": 185.29,
-          "strike": 185.29,
-          "contracts": 3.22,
-          "entry_px": 185.29,
-          "bs_px": 185.29,
-          "assigned": false,
-          "outcome": "BOUGHT 3.2 SH (PREM)",
-          "prem_usd": 0.0,
-          "cash_flow_usd": -572.0,
-          "source": "SPOT"
         }
       ],
       "equity_metrics": {
         "window": "Real Alpaca (2024\u20132026)",
         "init_cash": 250000.0,
-        "wheel_final": 472913.0,
+        "wheel_final": 478750.0,
         "bh_final": 396797.0,
-        "wheel_cagr_pct": 25.79,
+        "wheel_cagr_pct": 26.35,
         "bh_cagr_pct": 18.09,
         "wheel_dd_pct": -24.12,
         "bh_dd_pct": -24.89,
-        "wheel_sharpe": 1.21,
-        "share_mult": 1.192
+        "wheel_sharpe": 1.22,
+        "share_mult": 1.207
       },
       "equity_curve": [
         {
           "date": "2024-03-01",
-          "wheel": 249983.0,
+          "wheel": 250000.0,
           "bh": 250000.0
         },
         {
           "date": "2024-03-06",
-          "wheel": 255022.0,
+          "wheel": 255721.0,
           "bh": 255721.0
         },
         {
           "date": "2024-03-11",
-          "wheel": 254392.0,
+          "wheel": 254048.0,
           "bh": 254048.0
         },
         {
           "date": "2024-03-14",
-          "wheel": 254217.0,
+          "wheel": 253616.0,
           "bh": 253616.0
         },
         {
           "date": "2024-03-19",
-          "wheel": 261575.0,
+          "wheel": 261469.0,
           "bh": 261469.0
         },
         {
           "date": "2024-03-22",
-          "wheel": 264555.0,
+          "wheel": 265287.0,
           "bh": 265287.0
         },
         {
           "date": "2024-03-27",
-          "wheel": 267371.0,
+          "wheel": 269387.0,
           "bh": 269200.0
         },
         {
           "date": "2024-04-02",
-          "wheel": 268530.0,
+          "wheel": 269011.0,
           "bh": 268309.0
         },
         {
           "date": "2024-04-05",
-          "wheel": 267571.0,
+          "wheel": 267297.0,
           "bh": 266407.0
         },
         {
           "date": "2024-04-10",
-          "wheel": 264888.0,
+          "wheel": 264679.0,
           "bh": 263735.0
         },
         {
           "date": "2024-04-15",
-          "wheel": 247408.0,
+          "wheel": 247212.0,
           "bh": 246762.0
         },
         {
           "date": "2024-04-18",
-          "wheel": 246287.0,
+          "wheel": 246092.0,
           "bh": 244549.0
         },
         {
           "date": "2024-04-23",
-          "wheel": 257175.0,
+          "wheel": 256972.0,
           "bh": 259242.0
         },
         {
           "date": "2024-04-26",
-          "wheel": 256932.0,
+          "wheel": 256729.0,
           "bh": 261064.0
         },
         {
           "date": "2024-05-01",
-          "wheel": 257325.0,
+          "wheel": 257122.0,
           "bh": 258864.0
         },
         {
           "date": "2024-05-06",
-          "wheel": 256745.0,
+          "wheel": 256543.0,
           "bh": 259053.0
         },
         {
           "date": "2024-05-09",
-          "wheel": 262406.0,
+          "wheel": 262198.0,
           "bh": 266474.0
         },
         {
           "date": "2024-05-14",
-          "wheel": 268558.0,
+          "wheel": 268346.0,
           "bh": 271885.0
         },
         {
           "date": "2024-05-17",
-          "wheel": 270261.0,
+          "wheel": 270048.0,
           "bh": 276310.0
         },
         {
           "date": "2024-05-22",
-          "wheel": 263783.0,
+          "wheel": 263574.0,
           "bh": 267567.0
         },
         {
           "date": "2024-05-28",
-          "wheel": 264921.0,
+          "wheel": 264711.0,
           "bh": 269173.0
         },
         {
           "date": "2024-05-31",
-          "wheel": 268871.0,
+          "wheel": 268658.0,
           "bh": 273396.0
         },
         {
           "date": "2024-06-05",
-          "wheel": 262560.0,
+          "wheel": 262353.0,
           "bh": 266150.0
         },
         {
           "date": "2024-06-10",
-          "wheel": 265368.0,
+          "wheel": 265158.0,
           "bh": 269321.0
         },
         {
           "date": "2024-06-13",
-          "wheel": 257872.0,
+          "wheel": 257669.0,
           "bh": 261293.0
         },
         {
           "date": "2024-06-18",
-          "wheel": 262373.0,
+          "wheel": 262165.0,
           "bh": 265800.0
         },
         {
           "date": "2024-06-24",
-          "wheel": 263491.0,
+          "wheel": 263283.0,
           "bh": 268336.0
         },
         {
           "date": "2024-06-27",
-          "wheel": 264491.0,
+          "wheel": 264282.0,
           "bh": 268727.0
         },
         {
           "date": "2024-07-02",
-          "wheel": 270225.0,
+          "wheel": 270011.0,
           "bh": 281761.0
         },
         {
           "date": "2024-07-08",
-          "wheel": 272382.0,
+          "wheel": 272167.0,
           "bh": 276823.0
         },
         {
           "date": "2024-07-11",
-          "wheel": 274584.0,
+          "wheel": 274367.0,
           "bh": 279899.0
         },
         {
           "date": "2024-07-16",
-          "wheel": 285248.0,
+          "wheel": 285023.0,
           "bh": 288224.0
         },
         {
           "date": "2024-07-19",
-          "wheel": 281166.0,
+          "wheel": 280944.0,
           "bh": 283043.0
         },
         {
           "date": "2024-07-24",
-          "wheel": 280324.0,
+          "wheel": 280102.0,
           "bh": 281437.0
         },
         {
           "date": "2024-07-29",
-          "wheel": 283309.0,
+          "wheel": 283085.0,
           "bh": 284486.0
         },
         {
           "date": "2024-08-01",
-          "wheel": 279836.0,
+          "wheel": 279615.0,
           "bh": 280587.0
         },
         {
           "date": "2024-08-06",
-          "wheel": 269771.0,
+          "wheel": 269558.0,
           "bh": 270306.0
         },
         {
           "date": "2024-08-09",
-          "wheel": 275746.0,
+          "wheel": 275528.0,
           "bh": 277673.0
         },
         {
           "date": "2024-08-14",
-          "wheel": 281924.0,
+          "wheel": 281702.0,
           "bh": 283663.0
         },
         {
           "date": "2024-08-19",
-          "wheel": 289020.0,
+          "wheel": 288791.0,
           "bh": 290693.0
         },
         {
           "date": "2024-08-22",
-          "wheel": 291584.0,
+          "wheel": 291353.0,
           "bh": 292285.0
         },
         {
           "date": "2024-08-27",
-          "wheel": 296009.0,
+          "wheel": 295775.0,
           "bh": 297075.0
         },
         {
           "date": "2024-08-30",
-          "wheel": 302815.0,
+          "wheel": 302576.0,
           "bh": 303308.0
         },
         {
           "date": "2024-09-05",
-          "wheel": 293384.0,
+          "wheel": 293152.0,
           "bh": 293634.0
         },
         {
           "date": "2024-09-10",
-          "wheel": 279975.0,
+          "wheel": 279753.0,
           "bh": 277349.0
         },
         {
           "date": "2024-09-13",
-          "wheel": 278798.0,
+          "wheel": 278577.0,
           "bh": 275676.0
         },
         {
           "date": "2024-09-18",
-          "wheel": 283415.0,
+          "wheel": 283191.0,
           "bh": 280007.0
         },
         {
           "date": "2024-09-23",
-          "wheel": 288192.0,
+          "wheel": 287964.0,
           "bh": 285283.0
         },
         {
           "date": "2024-09-26",
-          "wheel": 286459.0,
+          "wheel": 286233.0,
           "bh": 283043.0
         },
         {
           "date": "2024-10-01",
-          "wheel": 282978.0,
+          "wheel": 282754.0,
           "bh": 279346.0
         },
         {
           "date": "2024-10-04",
-          "wheel": 288692.0,
+          "wheel": 288464.0,
           "bh": 284986.0
         },
         {
           "date": "2024-10-09",
-          "wheel": 291699.0,
+          "wheel": 291468.0,
           "bh": 287954.0
         },
         {
           "date": "2024-10-14",
-          "wheel": 302138.0,
+          "wheel": 301899.0,
           "bh": 298829.0
         },
         {
           "date": "2024-10-17",
-          "wheel": 306106.0,
+          "wheel": 305864.0,
           "bh": 302796.0
         },
         {
           "date": "2024-10-22",
-          "wheel": 306456.0,
+          "wheel": 306214.0,
           "bh": 302391.0
         },
         {
           "date": "2024-10-25",
-          "wheel": 304111.0,
+          "wheel": 303870.0,
           "bh": 299949.0
         },
         {
           "date": "2024-10-30",
-          "wheel": 307291.0,
+          "wheel": 307048.0,
           "bh": 302782.0
         },
         {
           "date": "2024-11-04",
-          "wheel": 301599.0,
+          "wheel": 301361.0,
           "bh": 296535.0
         },
         {
           "date": "2024-11-07",
-          "wheel": 319734.0,
+          "wheel": 319481.0,
           "bh": 318933.0
         },
         {
           "date": "2024-11-12",
-          "wheel": 321616.0,
+          "wheel": 321362.0,
           "bh": 323223.0
         },
         {
           "date": "2024-11-15",
-          "wheel": 321267.0,
+          "wheel": 321013.0,
           "bh": 330981.0
         },
         {
           "date": "2024-11-20",
-          "wheel": 321835.0,
+          "wheel": 321580.0,
           "bh": 324869.0
         },
         {
           "date": "2024-11-25",
-          "wheel": 327865.0,
+          "wheel": 327606.0,
           "bh": 337700.0
         },
         {
           "date": "2024-11-29",
-          "wheel": 331100.0,
+          "wheel": 330838.0,
           "bh": 336931.0
         },
         {
           "date": "2024-12-04",
-          "wheel": 324958.0,
+          "wheel": 324701.0,
           "bh": 328404.0
         },
         {
           "date": "2024-12-09",
-          "wheel": 326277.0,
+          "wheel": 326019.0,
           "bh": 328957.0
         },
         {
           "date": "2024-12-12",
-          "wheel": 323225.0,
+          "wheel": 322970.0,
           "bh": 325881.0
         },
         {
           "date": "2024-12-17",
-          "wheel": 320286.0,
+          "wheel": 318731.0,
           "bh": 321604.0
         },
         {
           "date": "2024-12-20",
-          "wheel": 319277.0,
+          "wheel": 316793.0,
           "bh": 320579.0
         },
         {
           "date": "2024-12-26",
-          "wheel": 326935.0,
+          "wheel": 320683.0,
           "bh": 328053.0
         },
         {
           "date": "2024-12-31",
-          "wheel": 322986.0,
+          "wheel": 320925.0,
           "bh": 323425.0
         },
         {
           "date": "2025-01-06",
-          "wheel": 324806.0,
+          "wheel": 322483.0,
           "bh": 324964.0
         },
         {
           "date": "2025-01-10",
-          "wheel": 323529.0,
+          "wheel": 322934.0,
           "bh": 323641.0
         },
         {
           "date": "2025-01-15",
-          "wheel": 340362.0,
+          "wheel": 339736.0,
           "bh": 340480.0
         },
         {
           "date": "2025-01-21",
-          "wheel": 353098.0,
+          "wheel": 352449.0,
           "bh": 354890.0
         },
         {
           "date": "2025-01-24",
-          "wheel": 355451.0,
+          "wheel": 354797.0,
           "bh": 357332.0
         },
         {
           "date": "2025-01-29",
-          "wheel": 358720.0,
+          "wheel": 358060.0,
           "bh": 359679.0
         },
         {
           "date": "2025-02-03",
-          "wheel": 361209.0,
+          "wheel": 360545.0,
           "bh": 359990.0
         },
         {
           "date": "2025-02-06",
-          "wheel": 371850.0,
+          "wheel": 371166.0,
           "bh": 373604.0
         },
         {
           "date": "2025-02-11",
-          "wheel": 371689.0,
+          "wheel": 371006.0,
           "bh": 371026.0
         },
         {
           "date": "2025-02-14",
-          "wheel": 375238.0,
+          "wheel": 374548.0,
           "bh": 373185.0
         },
         {
           "date": "2025-02-20",
-          "wheel": 362613.0,
+          "wheel": 361946.0,
           "bh": 359976.0
         },
         {
           "date": "2025-02-25",
-          "wheel": 349927.0,
+          "wheel": 349283.0,
           "bh": 347293.0
         },
         {
           "date": "2025-02-28",
-          "wheel": 358303.0,
+          "wheel": 357644.0,
           "bh": 357075.0
         },
         {
           "date": "2025-03-05",
-          "wheel": 342814.0,
+          "wheel": 342184.0,
           "bh": 339373.0
         },
         {
           "date": "2025-03-10",
-          "wheel": 316714.0,
+          "wheel": 316132.0,
           "bh": 313320.0
         },
         {
           "date": "2025-03-13",
-          "wheel": 307126.0,
+          "wheel": 306562.0,
           "bh": 303835.0
         },
         {
           "date": "2025-03-18",
-          "wheel": 319391.0,
+          "wheel": 318804.0,
           "bh": 317030.0
         },
         {
           "date": "2025-03-21",
-          "wheel": 326976.0,
+          "wheel": 326375.0,
           "bh": 326016.0
         },
         {
           "date": "2025-03-26",
-          "wheel": 334808.0,
+          "wheel": 334192.0,
           "bh": 338699.0
         },
         {
           "date": "2025-03-31",
-          "wheel": 336076.0,
+          "wheel": 335458.0,
           "bh": 330968.0
         },
         {
           "date": "2025-04-03",
-          "wheel": 313319.0,
+          "wheel": 312743.0,
           "bh": 308557.0
         },
         {
           "date": "2025-04-08",
-          "wheel": 297125.0,
+          "wheel": 296579.0,
           "bh": 292609.0
         },
         {
           "date": "2025-04-11",
-          "wheel": 323609.0,
+          "wheel": 323014.0,
           "bh": 318690.0
         },
         {
           "date": "2025-04-16",
-          "wheel": 312961.0,
+          "wheel": 312385.0,
           "bh": 309798.0
         },
         {
           "date": "2025-04-22",
-          "wheel": 322740.0,
+          "wheel": 322147.0,
           "bh": 317867.0
         },
         {
           "date": "2025-04-25",
-          "wheel": 328503.0,
+          "wheel": 327899.0,
           "bh": 328607.0
         },
         {
           "date": "2025-04-30",
-          "wheel": 332301.0,
+          "wheel": 331690.0,
           "bh": 330050.0
         },
         {
           "date": "2025-05-05",
-          "wheel": 346018.0,
+          "wheel": 345382.0,
           "bh": 340763.0
         },
         {
           "date": "2025-05-08",
-          "wheel": 348311.0,
+          "wheel": 347671.0,
           "bh": 341991.0
         },
         {
           "date": "2025-05-13",
-          "wheel": 359348.0,
+          "wheel": 358687.0,
           "bh": 354863.0
         },
         {
           "date": "2025-05-16",
-          "wheel": 364332.0,
+          "wheel": 363662.0,
           "bh": 361002.0
         },
         {
           "date": "2025-05-21",
-          "wheel": 359769.0,
+          "wheel": 359108.0,
           "bh": 352205.0
         },
         {
           "date": "2025-05-27",
-          "wheel": 364880.0,
+          "wheel": 364210.0,
           "bh": 357939.0
         },
         {
           "date": "2025-05-30",
-          "wheel": 364490.0,
+          "wheel": 363820.0,
           "bh": 356198.0
         },
         {
           "date": "2025-06-04",
-          "wheel": 366547.0,
+          "wheel": 365873.0,
           "bh": 356495.0
         },
         {
           "date": "2025-06-09",
-          "wheel": 370471.0,
+          "wheel": 369790.0,
           "bh": 359895.0
         },
         {
           "date": "2025-06-12",
-          "wheel": 372886.0,
+          "wheel": 372200.0,
           "bh": 361919.0
         },
         {
           "date": "2025-06-17",
-          "wheel": 374943.0,
+          "wheel": 374253.0,
           "bh": 363646.0
         },
         {
           "date": "2025-06-23",
-          "wheel": 387248.0,
+          "wheel": 386464.0,
           "bh": 375452.0
         },
         {
           "date": "2025-06-26",
-          "wheel": 395939.0,
+          "wheel": 401019.0,
           "bh": 389592.0
         },
         {
           "date": "2025-07-01",
-          "wheel": 397530.0,
+          "wheel": 403324.0,
           "bh": 391832.0
         },
         {
           "date": "2025-07-07",
-          "wheel": 398065.0,
+          "wheel": 405491.0,
           "bh": 393937.0
         },
         {
           "date": "2025-07-10",
-          "wheel": 394999.0,
+          "wheel": 400241.0,
           "bh": 388836.0
         },
         {
           "date": "2025-07-15",
-          "wheel": 392928.0,
+          "wheel": 397963.0,
           "bh": 386624.0
         },
         {
           "date": "2025-07-18",
-          "wheel": 397574.0,
+          "wheel": 402669.0,
           "bh": 392992.0
         },
         {
           "date": "2025-07-23",
-          "wheel": 402734.0,
+          "wheel": 407895.0,
           "bh": 400399.0
         },
         {
           "date": "2025-07-28",
-          "wheel": 405482.0,
+          "wheel": 410678.0,
           "bh": 402450.0
         },
         {
           "date": "2025-07-31",
-          "wheel": 406168.0,
+          "wheel": 411372.0,
           "bh": 399698.0
         },
         {
           "date": "2025-08-05",
-          "wheel": 402996.0,
+          "wheel": 408160.0,
           "bh": 393127.0
         },
         {
           "date": "2025-08-08",
-          "wheel": 400688.0,
+          "wheel": 405822.0,
           "bh": 389606.0
         },
         {
           "date": "2025-08-13",
-          "wheel": 403708.0,
+          "wheel": 408881.0,
           "bh": 391994.0
         },
         {
           "date": "2025-08-18",
-          "wheel": 405920.0,
+          "wheel": 411121.0,
           "bh": 393343.0
         },
         {
           "date": "2025-08-21",
-          "wheel": 406814.0,
+          "wheel": 412027.0,
           "bh": 393262.0
         },
         {
           "date": "2025-08-26",
-          "wheel": 414381.0,
+          "wheel": 419690.0,
           "bh": 402842.0
         },
         {
           "date": "2025-08-29",
-          "wheel": 417209.0,
+          "wheel": 422555.0,
           "bh": 406687.0
         },
         {
           "date": "2025-09-04",
-          "wheel": 419814.0,
+          "wheel": 425193.0,
           "bh": 409925.0
         },
         {
           "date": "2025-09-09",
-          "wheel": 418255.0,
+          "wheel": 423615.0,
           "bh": 401870.0
         },
         {
           "date": "2025-09-12",
-          "wheel": 426688.0,
+          "wheel": 432155.0,
           "bh": 414094.0
         },
         {
           "date": "2025-09-17",
-          "wheel": 430188.0,
+          "wheel": 435701.0,
           "bh": 420624.0
         },
         {
           "date": "2025-09-22",
-          "wheel": 430010.0,
+          "wheel": 435520.0,
           "bh": 421555.0
         },
         {
           "date": "2025-09-25",
-          "wheel": 432416.0,
+          "wheel": 437957.0,
           "bh": 422918.0
         },
         {
           "date": "2025-09-30",
-          "wheel": 436610.0,
+          "wheel": 442204.0,
           "bh": 425590.0
         },
         {
           "date": "2025-10-03",
-          "wheel": 432120.0,
+          "wheel": 437657.0,
           "bh": 418304.0
         },
         {
           "date": "2025-10-08",
-          "wheel": 423757.0,
+          "wheel": 429187.0,
           "bh": 410208.0
         },
         {
           "date": "2025-10-13",
-          "wheel": 429248.0,
+          "wheel": 434749.0,
           "bh": 415524.0
         },
         {
           "date": "2025-10-16",
-          "wheel": 421429.0,
+          "wheel": 426829.0,
           "bh": 402801.0
         },
         {
           "date": "2025-10-21",
-          "wheel": 419832.0,
+          "wheel": 425212.0,
           "bh": 400845.0
         },
         {
           "date": "2025-10-24",
-          "wheel": 424468.0,
+          "wheel": 429907.0,
           "bh": 405365.0
         },
         {
           "date": "2025-10-29",
-          "wheel": 431986.0,
+          "wheel": 437521.0,
           "bh": 412205.0
         },
         {
           "date": "2025-11-03",
-          "wheel": 438167.0,
+          "wheel": 443781.0,
           "bh": 417386.0
         },
         {
           "date": "2025-11-06",
-          "wheel": 443821.0,
+          "wheel": 449508.0,
           "bh": 422878.0
         },
         {
           "date": "2025-11-11",
-          "wheel": 448029.0,
+          "wheel": 453770.0,
           "bh": 425846.0
         },
         {
           "date": "2025-11-14",
-          "wheel": 431272.0,
+          "wheel": 436798.0,
           "bh": 409642.0
         },
         {
           "date": "2025-11-19",
-          "wheel": 432238.0,
+          "wheel": 437777.0,
           "bh": 409183.0
         },
         {
           "date": "2025-11-24",
-          "wheel": 425783.0,
+          "wheel": 431239.0,
           "bh": 402072.0
         },
         {
           "date": "2025-11-28",
-          "wheel": 446709.0,
+          "wheel": 452433.0,
           "bh": 422419.0
         },
         {
           "date": "2025-12-03",
-          "wheel": 446129.0,
+          "wheel": 451846.0,
           "bh": 421137.0
         },
         {
           "date": "2025-12-08",
-          "wheel": 450955.0,
+          "wheel": 456733.0,
           "bh": 425293.0
         },
         {
           "date": "2025-12-11",
-          "wheel": 454205.0,
+          "wheel": 460025.0,
           "bh": 428221.0
         },
         {
           "date": "2025-12-16",
-          "wheel": 451246.0,
+          "wheel": 457028.0,
           "bh": 425752.0
         },
         {
           "date": "2025-12-19",
-          "wheel": 453990.0,
+          "wheel": 459807.0,
           "bh": 427991.0
         },
         {
           "date": "2025-12-24",
-          "wheel": 471152.0,
+          "wheel": 477190.0,
           "bh": 444128.0
         },
         {
           "date": "2025-12-30",
-          "wheel": 462910.0,
+          "wheel": 468842.0,
           "bh": 436370.0
         },
         {
           "date": "2026-01-05",
-          "wheel": 478148.0,
+          "wheel": 484275.0,
           "bh": 450699.0
         },
         {
           "date": "2026-01-08",
-          "wheel": 472528.0,
+          "wheel": 478583.0,
           "bh": 444965.0
         },
         {
           "date": "2026-01-13",
-          "wheel": 445462.0,
+          "wheel": 451170.0,
           "bh": 419478.0
         },
         {
           "date": "2026-01-16",
-          "wheel": 445316.0,
+          "wheel": 451022.0,
           "bh": 421596.0
         },
         {
           "date": "2026-01-22",
-          "wheel": 437007.0,
+          "wheel": 442607.0,
           "bh": 409669.0
         },
         {
           "date": "2026-01-27",
-          "wheel": 433106.0,
+          "wheel": 438656.0,
           "bh": 405189.0
         },
         {
           "date": "2026-01-30",
-          "wheel": 439214.0,
+          "wheel": 444842.0,
           "bh": 412718.0
         },
         {
           "date": "2026-02-04",
-          "wheel": 452374.0,
+          "wheel": 458170.0,
           "bh": 428072.0
         },
         {
           "date": "2026-02-09",
-          "wheel": 457897.0,
+          "wheel": 463764.0,
           "bh": 434589.0
         },
         {
           "date": "2026-02-12",
-          "wheel": 437851.0,
+          "wheel": 443462.0,
           "bh": 408333.0
         },
         {
           "date": "2026-02-18",
-          "wheel": 445801.0,
+          "wheel": 451514.0,
           "bh": 416617.0
         },
         {
           "date": "2026-02-23",
-          "wheel": 433884.0,
+          "wheel": 439444.0,
           "bh": 401627.0
         },
         {
           "date": "2026-02-26",
-          "wheel": 446371.0,
+          "wheel": 452091.0,
           "bh": 413042.0
         },
         {
           "date": "2026-03-03",
-          "wheel": 436724.0,
+          "wheel": 442320.0,
           "bh": 405122.0
         },
         {
           "date": "2026-03-06",
-          "wheel": 423542.0,
+          "wheel": 428969.0,
           "bh": 390577.0
         },
         {
           "date": "2026-03-11",
-          "wheel": 420904.0,
+          "wheel": 426297.0,
           "bh": 387932.0
         },
         {
           "date": "2026-03-16",
-          "wheel": 421118.0,
+          "wheel": 426514.0,
           "bh": 386097.0
         },
         {
           "date": "2026-03-19",
-          "wheel": 424192.0,
+          "wheel": 429628.0,
           "bh": 388540.0
         },
         {
           "date": "2026-03-24",
-          "wheel": 431311.0,
+          "wheel": 436837.0,
           "bh": 394517.0
         },
         {
           "date": "2026-03-27",
-          "wheel": 423145.0,
+          "wheel": 428567.0,
           "bh": 381618.0
         },
         {
           "date": "2026-04-01",
-          "wheel": 432886.0,
+          "wheel": 438432.0,
           "bh": 398537.0
         },
         {
           "date": "2026-04-07",
-          "wheel": 436062.0,
+          "wheel": 441650.0,
           "bh": 401263.0
         },
         {
           "date": "2026-04-10",
-          "wheel": 439479.0,
+          "wheel": 445111.0,
           "bh": 418088.0
         },
         {
           "date": "2026-04-15",
-          "wheel": 438321.0,
+          "wheel": 443938.0,
           "bh": 412772.0
         },
         {
           "date": "2026-04-20",
-          "wheel": 448199.0,
+          "wheel": 453942.0,
           "bh": 427694.0
         },
         {
           "date": "2026-04-23",
-          "wheel": 447996.0,
+          "wheel": 453737.0,
           "bh": 420543.0
         },
         {
           "date": "2026-04-28",
-          "wheel": 451043.0,
+          "wheel": 456822.0,
           "bh": 420220.0
         },
         {
           "date": "2026-05-01",
-          "wheel": 453769.0,
+          "wheel": 459584.0,
           "bh": 421596.0
         },
         {
           "date": "2026-05-06",
-          "wheel": 458635.0,
+          "wheel": 464512.0,
           "bh": 424875.0
         },
         {
           "date": "2026-05-11",
-          "wheel": 440322.0,
+          "wheel": 445964.0,
           "bh": 404771.0
         },
         {
           "date": "2026-05-14",
-          "wheel": 440918.0,
+          "wheel": 446568.0,
           "bh": 404649.0
         },
         {
           "date": "2026-05-19",
-          "wheel": 436001.0,
+          "wheel": 441588.0,
           "bh": 398969.0
         },
         {
           "date": "2026-05-22",
-          "wheel": 451225.0,
+          "wheel": 457007.0,
           "bh": 413379.0
         },
         {
           "date": "2026-05-28",
-          "wheel": 440255.0,
+          "wheel": 445896.0,
           "bh": 400359.0
         },
         {
           "date": "2026-06-02",
-          "wheel": 446837.0,
+          "wheel": 452562.0,
           "bh": 406066.0
         },
         {
           "date": "2026-06-05",
-          "wheel": 463645.0,
+          "wheel": 469586.0,
           "bh": 421461.0
         },
         {
           "date": "2026-06-10",
-          "wheel": 460157.0,
+          "wheel": 466053.0,
           "bh": 417103.0
         },
         {
           "date": "2026-06-15",
-          "wheel": 475122.0,
+          "wheel": 481211.0,
           "bh": 430946.0
         },
         {
           "date": "2026-06-18",
-          "wheel": 483809.0,
+          "wheel": 490009.0,
           "bh": 438799.0
         },
         {
           "date": "2026-06-24",
-          "wheel": 494486.0,
+          "wheel": 500823.0,
           "bh": 449903.0
         },
         {
           "date": "2026-06-29",
-          "wheel": 495149.0,
+          "wheel": 501493.0,
           "bh": 444425.0
         },
         {
           "date": "2026-07-02",
-          "wheel": 502563.0,
+          "wheel": 509003.0,
           "bh": 451279.0
         },
         {
           "date": "2026-07-08",
-          "wheel": 498226.0,
+          "wheel": 504610.0,
           "bh": 446085.0
         },
         {
           "date": "2026-07-13",
-          "wheel": 504127.0,
+          "wheel": 510587.0,
           "bh": 451360.0
         },
         {
           "date": "2026-07-16",
-          "wheel": 517302.0,
+          "wheel": 523930.0,
           "bh": 462990.0
         },
         {
           "date": "2026-07-21",
-          "wheel": 521000.0,
+          "wheel": 527676.0,
           "bh": 465797.0
         },
         {
           "date": "2026-07-24",
-          "wheel": 532765.0,
+          "wheel": 539592.0,
           "bh": 476564.0
         },
         {
           "date": "2026-07-29",
-          "wheel": 520473.0,
+          "wheel": 527142.0,
           "bh": 465095.0
         },
         {
           "date": "2026-08-03",
-          "wheel": 532035.0,
+          "wheel": 538853.0,
           "bh": 475795.0
         },
         {
           "date": "2026-08-06",
-          "wheel": 538001.0,
+          "wheel": 544895.0,
           "bh": 480733.0
         },
         {
           "date": "2026-08-11",
-          "wheel": 547326.0,
+          "wheel": 554339.0,
           "bh": 488478.0
         },
         {
           "date": "2026-08-14",
-          "wheel": 548981.0,
+          "wheel": 556015.0,
           "bh": 489557.0
         },
         {
           "date": "2026-08-19",
-          "wheel": 541751.0,
+          "wheel": 548693.0,
           "bh": 482028.0
         },
         {
           "date": "2026-08-24",
-          "wheel": 540615.0,
+          "wheel": 547542.0,
           "bh": 480854.0
         },
         {
           "date": "2026-08-27",
-          "wheel": 537331.0,
+          "wheel": 544217.0,
           "bh": 477927.0
         },
         {
           "date": "2026-09-01",
-          "wheel": 539452.0,
+          "wheel": 545338.0,
           "bh": 478911.0
         },
         {
           "date": "2026-09-04",
-          "wheel": 544989.0,
+          "wheel": 551007.0,
           "bh": 483890.0
         },
         {
           "date": "2026-09-10",
-          "wheel": 537743.0,
+          "wheel": 543203.0,
           "bh": 477036.0
         },
         {
           "date": "2026-09-15",
-          "wheel": 537944.0,
+          "wheel": 542625.0,
           "bh": 475592.0
         },
         {
           "date": "2026-09-18",
-          "wheel": 533947.0,
+          "wheel": 539980.0,
           "bh": 471788.0
         },
         {
           "date": "2026-09-23",
-          "wheel": 515431.0,
+          "wheel": 521793.0,
           "bh": 455408.0
         },
         {
           "date": "2026-09-28",
-          "wheel": 515042.0,
+          "wheel": 521399.0,
           "bh": 454139.0
         },
         {
           "date": "2026-10-01",
-          "wheel": 510332.0,
+          "wheel": 516631.0,
           "bh": 449539.0
         },
         {
           "date": "2026-10-06",
-          "wheel": 507582.0,
+          "wheel": 513847.0,
           "bh": 446975.0
         },
         {
           "date": "2026-10-09",
-          "wheel": 510202.0,
+          "wheel": 516500.0,
           "bh": 449282.0
         },
         {
           "date": "2026-10-14",
-          "wheel": 513439.0,
+          "wheel": 519776.0,
           "bh": 452372.0
         },
         {
           "date": "2026-10-19",
-          "wheel": 512057.0,
+          "wheel": 518377.0,
           "bh": 450011.0
         },
         {
           "date": "2026-10-22",
-          "wheel": 517522.0,
+          "wheel": 523909.0,
           "bh": 454072.0
         },
         {
           "date": "2026-10-27",
-          "wheel": 517301.0,
+          "wheel": 523686.0,
           "bh": 453060.0
         },
         {
           "date": "2026-10-30",
-          "wheel": 521303.0,
+          "wheel": 527737.0,
           "bh": 454747.0
         },
         {
           "date": "2026-11-04",
-          "wheel": 532332.0,
+          "wheel": 538903.0,
           "bh": 475080.0
         },
         {
           "date": "2026-11-09",
-          "wheel": 526885.0,
+          "wheel": 533388.0,
           "bh": 461547.0
         },
         {
           "date": "2026-11-12",
-          "wheel": 530990.0,
+          "wheel": 537544.0,
           "bh": 462545.0
         },
         {
           "date": "2026-11-17",
-          "wheel": 519269.0,
+          "wheel": 525678.0,
           "bh": 445194.0
         },
         {
           "date": "2026-11-20",
-          "wheel": 487720.0,
+          "wheel": 493740.0,
           "bh": 418978.0
         },
         {
           "date": "2026-11-25",
-          "wheel": 496907.0,
+          "wheel": 503041.0,
           "bh": 427357.0
         },
         {
           "date": "2026-12-01",
-          "wheel": 508701.0,
+          "wheel": 514980.0,
           "bh": 437301.0
         },
         {
           "date": "2026-12-04",
-          "wheel": 505216.0,
+          "wheel": 511452.0,
           "bh": 428855.0
         },
         {
           "date": "2026-12-09",
-          "wheel": 501248.0,
+          "wheel": 507435.0,
           "bh": 421893.0
         },
         {
           "date": "2026-12-14",
-          "wheel": 472913.0,
+          "wheel": 478750.0,
           "bh": 396797.0
         }
       ],
@@ -21893,35 +21693,35 @@
         "prob_up_pct": 57.7
       },
       "rules": {
-        "thesis": "Forensic-upgraded #1 non-tech diversifier: widening R2 35\u0394\u219225\u0394 (fixing 46.7% pullback assignment drag) and switching cash re-entry 55\u0394\u219250\u0394 ATM Put additively lift CAGR across all 3 horizons \u2014 Real 2.8Y (25.29% vs 17.53% B&H, 1.18 Sharpe, 18.3% asgn), Cal 5Y (22.31% vs 15.13%), and Cal 10Y (18.28% vs 12.88%, 1.59x shares) with zero extra parameters.",
+        "thesis": "Forensic-upgraded #1 non-tech diversifier: widening R2 35\u0394\u219225\u0394, switching cash re-entry 55\u0394\u219250\u0394 ATM Put (86.7% win rate vs Buy), and adding the bank-calibrated Low-Vol Compression Guard (skip calls when HV20 < 15%, validated at 14%\u201315%) lift all 3 horizons \u2014 Real 2.8Y (26.4% vs 18.1% B&H, 1.22 Sharpe), Cal 5Y (25.2% vs 15.1%, 1.19 Sharpe), and Cal 10Y (19.2% vs 12.9%).",
         "regime_table": [
           {
             "regime": "R1 \u00b7 Super Bull",
             "condition": "Spot > EMA10 AND EMA10 > EMA50",
-            "call_delta": "15\u0394 (10 DTE)",
+            "call_delta": "15\u0394 (Skip if HV20 < 15%)",
             "cash_action": "5-DTE 50\u0394 ATM Put"
           },
           {
             "regime": "R2 \u00b7 Pullback Bull",
             "condition": "Spot > EMA50 (not R1)",
-            "call_delta": "25\u0394 (10 DTE)",
+            "call_delta": "25\u0394 (Skip if HV20 < 15%)",
             "cash_action": "5-DTE 50\u0394 ATM Put"
           },
           {
             "regime": "R3 \u00b7 Correction",
             "condition": "Spot > EMA200 (not R1/R2)",
-            "call_delta": "25\u0394 (10 DTE)",
+            "call_delta": "25\u0394 (Skip if HV20 < 15%)",
             "cash_action": "5-DTE 50\u0394 ATM Put"
           },
           {
             "regime": "R4 \u00b7 Macro Bear",
             "condition": "Spot \u2264 EMA200",
-            "call_delta": "30\u0394 (10 DTE)",
+            "call_delta": "30\u0394 (Skip if HV20 < 15%)",
             "cash_action": "5-DTE 50\u0394 ATM Put"
           }
         ],
-        "blackout": "0\u201314 calendar days before earnings (incl. T0; resume Day +1). Desk safeguard: widen call by -10\u0394 or roll ITM calls when spanning quarterly ex-dividend date (extrinsic < dividend).",
-        "execution": "Limit orders at Alpaca Bid\u2013Ask midpoint. 100% of collected premium reinvested into JPM shares."
+        "blackout": "0\u201314 calendar days before earnings (incl. T0; resume Day +1) + Low-Vol Compression Guard (HV20 < 15%). Desk safeguard: widen call by -10\u0394 or roll ITM calls when spanning quarterly ex-dividend date (extrinsic < dividend).",
+        "execution": "Limit orders at Alpaca Bid\u2013Ask midpoint. 100% of collected premium reinvested into JPM shares same-day."
       },
       "manual_path": "strategies/jpm/STRATEGY_MANUAL.md"
     },

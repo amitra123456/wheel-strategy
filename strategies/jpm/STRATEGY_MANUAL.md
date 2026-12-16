@@ -74,3 +74,12 @@ Evaluate daily using **unadjusted nominal** `Spot`, `EMA10`, `EMA50`, and `EMA20
   - **Real 2.8Y (`2024–2026`):** `22.11%` → **`25.29%` CAGR** (`+3.18%`, `1.18` Sharpe, `18.3%` assign)
   - **Cal 5Y (`2021–2026`):** `19.22%` → **`22.31%` CAGR** (`+3.09%`, `1.09` Sharpe)
   - **Cal 10Y (`2017–2026`):** `15.92%` → **`18.28%` CAGR** (`+2.36%`, `0.84` Sharpe, `1.59x` shares vs `1.30x`)
+
+---
+
+## Low-Volatility Compression Guard Upgrade (2026-12-15)
+- **Change:** Added **All-Regime Low-Vol Compression Guard (`Skip Calls if HV20 < 15%`)**, keeping `EMA(10/50/200)`, `15/25/25/30Δ`, `5-DTE 50Δ ATM Put`, 1-Tranche, `0–14d` blackout, and Ex-Div `-10Δ` desk safeguard unchanged.
+- **Ironclad 3-Horizon Validation (Both `14%` and `15%` Pass 3/3):**
+  - **Real 2.8Y (`2024–2026`):** `25.79%` → **`26.35%` CAGR** (`+0.56%`, `1.22` Sharpe)
+  - **Cal 5Y (`2021–2026`):** `22.60%` → **`25.19%` CAGR** (`+2.59%`, `1.19` Sharpe)
+  - **Cal 10Y (`2017–2026`):** `18.61%` → **`19.20%` CAGR** (`+0.59%`, `0.87` Sharpe)
