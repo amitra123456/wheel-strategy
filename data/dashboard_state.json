@@ -2,7 +2,7 @@
   "schema_version": "2.0",
   "strategy_id": "wheel-strategy",
   "repo": "https://github.com/amitra123456/wheel-strategy",
-  "generated_at_utc": "2026-12-16T06:58:16Z",
+  "generated_at_utc": "2026-12-16T09:33:38Z",
   "ticker_count": 6,
   "tickers": [
     {
@@ -10,7 +10,7 @@
       "name": "Alphabet Inc.",
       "sector": "Communication Services (XLC)",
       "spot": 258.92,
-      "day_chg_pct": -2.14,
+      "day_chg_pct": 0.57,
       "hv20_pct": 44.7,
       "ma_engine": "EMA(10/30/200)",
       "ma_levels": {
@@ -4060,7 +4060,7 @@
       "name": "Amazon.com, Inc.",
       "sector": "Consumer Discretionary (XLY)",
       "spot": 250.87,
-      "day_chg_pct": -1.41,
+      "day_chg_pct": 0.35,
       "hv20_pct": 39.7,
       "ma_engine": "EMA(10/50/150) + SMA(180)",
       "ma_levels": {
@@ -8674,7 +8674,7 @@
       "name": "NVIDIA Corporation",
       "sector": "Semiconductors (SMH/XLK)",
       "spot": 119.22,
-      "day_chg_pct": -3.69,
+      "day_chg_pct": 1.28,
       "hv20_pct": 136.9,
       "ma_engine": "SMA(10/30/100)",
       "ma_levels": {
@@ -13365,7 +13365,7 @@
       "name": "Microsoft Corporation",
       "sector": "Technology (XLK)",
       "spot": 422.28,
-      "day_chg_pct": -1.75,
+      "day_chg_pct": 0.24,
       "hv20_pct": 33.3,
       "ma_engine": "EMA(10/50/200)",
       "ma_levels": {
@@ -18213,7 +18213,7 @@
       "name": "JPMorgan Chase & Co.",
       "sector": "Financials (XLF)",
       "spot": 290.41,
-      "day_chg_pct": -1.49,
+      "day_chg_pct": 0.14,
       "hv20_pct": 23.8,
       "ma_engine": "EMA(10/50/200)",
       "ma_levels": {
