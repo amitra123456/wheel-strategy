@@ -2,7 +2,7 @@
   "schema_version": "2.0",
   "strategy_id": "wheel-strategy",
   "repo": "https://github.com/amitra123456/wheel-strategy",
-  "generated_at_utc": "2026-12-16T03:45:29Z",
+  "generated_at_utc": "2026-12-16T03:52:31Z",
   "ticker_count": 6,
   "tickers": [
     {
@@ -23,7 +23,7 @@
       "regime_reason": "Spot ($258.92) \u2264 EMA200 ($315.47)",
       "active_call_delta": 0.0,
       "active_call_label": "FLUSH GUARD (0\u0394)",
-      "cash_reentry_rule": "All Regimes: Instant Buy Shares Immediately (Skip Puts)",
+      "cash_reentry_rule": "All Regimes: 5-DTE 45\u0394 Put",
       "cadence": "Full 100% Block (10-DTE Friday Rolls, R2 NoCall)",
       "active_tranche": "Full Block",
       "earnings": {
@@ -34,19 +34,19 @@
       },
       "directives": {
         "if_in_cash": {
-          "action": "INSTANT_BUY",
-          "headline": "Buy GOOG Shares Immediately @ ~$258.92",
-          "detail": "Immediate Re-Buy rule (All Regimes) \u2014 re-enter GOOG shares as soon as cash is available after call assignment.",
+          "action": "SELL_PUT",
+          "headline": "Sell GOOG $257.50 Put \u00b7 Exp 2026-12-18 (3d) @ $3.75 Mid",
+          "detail": "Target 45\u0394 5-DTE Put (All Regimes: 5-DTE 45\u0394 Put)",
           "option": {
-            "strike": 260.0,
+            "strike": 257.5,
             "expiry": "2026-12-18",
             "dte": 3,
-            "bid": 4.95,
-            "ask": 5.25,
-            "mid": 5.1,
-            "delta": 0.52,
-            "iv_pct": 56.8,
-            "ann_yield_pct": 238.7,
+            "bid": 3.6,
+            "ask": 3.9,
+            "mid": 3.75,
+            "delta": 0.44,
+            "iv_pct": 55.2,
+            "ann_yield_pct": 177.2,
             "source": "ALPACA"
           }
         },
@@ -61,32 +61,32 @@
         "state": "SHARES",
         "cash_usd": 0.0,
         "stock": {
-          "shares": 2212.21,
-          "avg_cost": 320.12,
+          "shares": 2362.92,
+          "avg_cost": 320.0,
           "spot": 263.04,
-          "market_value": 581901.02,
-          "pnl_usd": -126273.2,
-          "pnl_pct": -17.83
+          "market_value": 621543.37,
+          "pnl_usd": -134592.09,
+          "pnl_pct": -17.8
         },
         "option": {
           "type": "CALL",
           "occ": "GOOG261218C00290000",
           "strike": 290.0,
           "expiry": "2026-12-18",
-          "contracts": 21,
+          "contracts": 23,
           "entry_date": "2026-12-04",
           "entry_px": 5.74,
           "mark_px": 0.16,
-          "pnl_usd": 11710.7,
+          "pnl_usd": 12826.0,
           "pnl_pct": 97.2,
           "source": "ALPACA"
         },
-        "total_equity": 581539.38,
-        "total_pnl_usd": 331539.38,
-        "total_pnl_pct": 132.62,
-        "total_premium_collected": 140683.0,
-        "alpaca_matched": 54,
-        "total_closed_trades": 54
+        "total_equity": 621157.09,
+        "total_pnl_usd": 371157.09,
+        "total_pnl_pct": 148.46,
+        "total_premium_collected": 203467.0,
+        "alpaca_matched": 59,
+        "total_closed_trades": 59
       },
       "recent_transactions": [
         {
@@ -94,19 +94,19 @@
           "exit_date": "2026-12-04",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 44.2 GOOG",
+          "occ": "BUY 47.2 GOOG",
           "regime": 4,
           "delta_target": 100,
           "entry_spot": 281.75,
           "exit_spot": 281.75,
           "strike": 281.75,
-          "contracts": 44.17,
+          "contracts": 47.18,
           "entry_px": 281.75,
           "bs_px": 281.75,
           "assigned": false,
-          "outcome": "BOUGHT 44.2 SH (PREM)",
+          "outcome": "BOUGHT 47.2 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -12054.0,
+          "cash_flow_usd": -13202.0,
           "source": "SPOT"
         },
         {
@@ -118,7 +118,7 @@
           "delta_target": 40,
           "entry_spot": 279.53,
           "strike": 290.0,
-          "contracts": 21,
+          "contracts": 22,
           "entry_px": 4.08,
           "bs_px": 7.86,
           "source": "ALPACA",
@@ -126,27 +126,27 @@
           "exit_spot": 281.75,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 8568.0,
-          "cash_flow_usd": 8568.0
+          "prem_usd": 8976.0,
+          "cash_flow_usd": 8976.0
         },
         {
           "entry_date": "2026-11-23",
           "exit_date": "2026-11-23",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 31.2 GOOG",
+          "occ": "BUY 33.3 GOOG",
           "regime": 4,
           "delta_target": 100,
           "entry_spot": 279.53,
           "exit_spot": 279.53,
           "strike": 279.53,
-          "contracts": 31.17,
+          "contracts": 33.29,
           "entry_px": 279.53,
           "bs_px": 279.53,
           "assigned": false,
-          "outcome": "BOUGHT 31.2 SH (PREM)",
+          "outcome": "BOUGHT 33.3 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -8568.0,
+          "cash_flow_usd": -8976.0,
           "source": "SPOT"
         },
         {
@@ -158,7 +158,7 @@
           "delta_target": 40,
           "entry_spot": 281.74,
           "strike": 292.5,
-          "contracts": 20,
+          "contracts": 22,
           "entry_px": 5.57,
           "bs_px": 7.94,
           "source": "ALPACA",
@@ -166,27 +166,27 @@
           "exit_spot": 264.0,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 11140.0,
-          "cash_flow_usd": 11140.0
+          "prem_usd": 12254.0,
+          "cash_flow_usd": 12254.0
         },
         {
           "entry_date": "2026-11-05",
           "exit_date": "2026-11-05",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 41.4 GOOG",
+          "occ": "BUY 44.3 GOOG",
           "regime": 4,
           "delta_target": 100,
           "entry_spot": 281.74,
           "exit_spot": 281.74,
           "strike": 281.74,
-          "contracts": 41.44,
+          "contracts": 44.26,
           "entry_px": 281.74,
           "bs_px": 281.74,
           "assigned": false,
-          "outcome": "BOUGHT 41.4 SH (PREM)",
+          "outcome": "BOUGHT 44.3 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -11140.0,
+          "cash_flow_usd": -12254.0,
           "source": "SPOT"
         },
         {
@@ -198,7 +198,7 @@
           "delta_target": 10,
           "entry_spot": 347.86,
           "strike": 370.0,
-          "contracts": 20,
+          "contracts": 22,
           "entry_px": 1.72,
           "bs_px": 1.04,
           "source": "ALPACA",
@@ -206,27 +206,27 @@
           "exit_spot": 317.28,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 3440.0,
-          "cash_flow_usd": 3440.0
+          "prem_usd": 3784.0,
+          "cash_flow_usd": 3784.0
         },
         {
           "entry_date": "2026-10-09",
           "exit_date": "2026-10-09",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 10.3 GOOG",
+          "occ": "BUY 11.0 GOOG",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 347.86,
           "exit_spot": 347.86,
           "strike": 347.86,
-          "contracts": 10.34,
+          "contracts": 11.04,
           "entry_px": 347.86,
           "bs_px": 347.86,
           "assigned": false,
-          "outcome": "BOUGHT 10.3 SH (PREM)",
+          "outcome": "BOUGHT 11.0 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -3440.0,
+          "cash_flow_usd": -3784.0,
           "source": "SPOT"
         },
         {
@@ -238,7 +238,7 @@
           "delta_target": 25,
           "entry_spot": 341.08,
           "strike": 355.0,
-          "contracts": 20,
+          "contracts": 22,
           "entry_px": 2.99,
           "bs_px": 2.87,
           "source": "ALPACA",
@@ -246,27 +246,27 @@
           "exit_spot": 347.86,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 5980.0,
-          "cash_flow_usd": 5980.0
+          "prem_usd": 6578.0,
+          "cash_flow_usd": 6578.0
         },
         {
           "entry_date": "2026-09-25",
           "exit_date": "2026-09-25",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 18.1 GOOG",
+          "occ": "BUY 19.3 GOOG",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 341.08,
           "exit_spot": 341.08,
           "strike": 341.08,
-          "contracts": 18.1,
+          "contracts": 19.33,
           "entry_px": 341.08,
           "bs_px": 341.08,
           "assigned": false,
-          "outcome": "BOUGHT 18.1 SH (PREM)",
+          "outcome": "BOUGHT 19.3 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -5980.0,
+          "cash_flow_usd": -6578.0,
           "source": "SPOT"
         },
         {
@@ -278,7 +278,7 @@
           "delta_target": 25,
           "entry_spot": 335.45,
           "strike": 345.0,
-          "contracts": 20,
+          "contracts": 21,
           "entry_px": 4.35,
           "bs_px": 1.91,
           "source": "ALPACA",
@@ -286,8 +286,8 @@
           "exit_spot": 341.08,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 8700.0,
-          "cash_flow_usd": 8700.0
+          "prem_usd": 9135.0,
+          "cash_flow_usd": 9135.0
         }
       ],
       "historical_trades": [
@@ -296,19 +296,19 @@
           "exit_date": "2026-12-04",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 44.2 GOOG",
+          "occ": "BUY 47.2 GOOG",
           "regime": 4,
           "delta_target": 100,
           "entry_spot": 281.75,
           "exit_spot": 281.75,
           "strike": 281.75,
-          "contracts": 44.17,
+          "contracts": 47.18,
           "entry_px": 281.75,
           "bs_px": 281.75,
           "assigned": false,
-          "outcome": "BOUGHT 44.2 SH (PREM)",
+          "outcome": "BOUGHT 47.2 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -12054.0,
+          "cash_flow_usd": -13202.0,
           "source": "SPOT"
         },
         {
@@ -320,7 +320,7 @@
           "delta_target": 40,
           "entry_spot": 279.53,
           "strike": 290.0,
-          "contracts": 21,
+          "contracts": 22,
           "entry_px": 4.08,
           "bs_px": 7.86,
           "source": "ALPACA",
@@ -328,27 +328,27 @@
           "exit_spot": 281.75,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 8568.0,
-          "cash_flow_usd": 8568.0
+          "prem_usd": 8976.0,
+          "cash_flow_usd": 8976.0
         },
         {
           "entry_date": "2026-11-23",
           "exit_date": "2026-11-23",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 31.2 GOOG",
+          "occ": "BUY 33.3 GOOG",
           "regime": 4,
           "delta_target": 100,
           "entry_spot": 279.53,
           "exit_spot": 279.53,
           "strike": 279.53,
-          "contracts": 31.17,
+          "contracts": 33.29,
           "entry_px": 279.53,
           "bs_px": 279.53,
           "assigned": false,
-          "outcome": "BOUGHT 31.2 SH (PREM)",
+          "outcome": "BOUGHT 33.3 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -8568.0,
+          "cash_flow_usd": -8976.0,
           "source": "SPOT"
         },
         {
@@ -360,7 +360,7 @@
           "delta_target": 40,
           "entry_spot": 281.74,
           "strike": 292.5,
-          "contracts": 20,
+          "contracts": 22,
           "entry_px": 5.57,
           "bs_px": 7.94,
           "source": "ALPACA",
@@ -368,27 +368,27 @@
           "exit_spot": 264.0,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 11140.0,
-          "cash_flow_usd": 11140.0
+          "prem_usd": 12254.0,
+          "cash_flow_usd": 12254.0
         },
         {
           "entry_date": "2026-11-05",
           "exit_date": "2026-11-05",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 41.4 GOOG",
+          "occ": "BUY 44.3 GOOG",
           "regime": 4,
           "delta_target": 100,
           "entry_spot": 281.74,
           "exit_spot": 281.74,
           "strike": 281.74,
-          "contracts": 41.44,
+          "contracts": 44.26,
           "entry_px": 281.74,
           "bs_px": 281.74,
           "assigned": false,
-          "outcome": "BOUGHT 41.4 SH (PREM)",
+          "outcome": "BOUGHT 44.3 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -11140.0,
+          "cash_flow_usd": -12254.0,
           "source": "SPOT"
         },
         {
@@ -400,7 +400,7 @@
           "delta_target": 10,
           "entry_spot": 347.86,
           "strike": 370.0,
-          "contracts": 20,
+          "contracts": 22,
           "entry_px": 1.72,
           "bs_px": 1.04,
           "source": "ALPACA",
@@ -408,27 +408,27 @@
           "exit_spot": 317.28,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 3440.0,
-          "cash_flow_usd": 3440.0
+          "prem_usd": 3784.0,
+          "cash_flow_usd": 3784.0
         },
         {
           "entry_date": "2026-10-09",
           "exit_date": "2026-10-09",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 10.3 GOOG",
+          "occ": "BUY 11.0 GOOG",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 347.86,
           "exit_spot": 347.86,
           "strike": 347.86,
-          "contracts": 10.34,
+          "contracts": 11.04,
           "entry_px": 347.86,
           "bs_px": 347.86,
           "assigned": false,
-          "outcome": "BOUGHT 10.3 SH (PREM)",
+          "outcome": "BOUGHT 11.0 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -3440.0,
+          "cash_flow_usd": -3784.0,
           "source": "SPOT"
         },
         {
@@ -440,7 +440,7 @@
           "delta_target": 25,
           "entry_spot": 341.08,
           "strike": 355.0,
-          "contracts": 20,
+          "contracts": 22,
           "entry_px": 2.99,
           "bs_px": 2.87,
           "source": "ALPACA",
@@ -448,27 +448,27 @@
           "exit_spot": 347.86,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 5980.0,
-          "cash_flow_usd": 5980.0
+          "prem_usd": 6578.0,
+          "cash_flow_usd": 6578.0
         },
         {
           "entry_date": "2026-09-25",
           "exit_date": "2026-09-25",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 18.1 GOOG",
+          "occ": "BUY 19.3 GOOG",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 341.08,
           "exit_spot": 341.08,
           "strike": 341.08,
-          "contracts": 18.1,
+          "contracts": 19.33,
           "entry_px": 341.08,
           "bs_px": 341.08,
           "assigned": false,
-          "outcome": "BOUGHT 18.1 SH (PREM)",
+          "outcome": "BOUGHT 19.3 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -5980.0,
+          "cash_flow_usd": -6578.0,
           "source": "SPOT"
         },
         {
@@ -480,7 +480,7 @@
           "delta_target": 25,
           "entry_spot": 335.45,
           "strike": 345.0,
-          "contracts": 20,
+          "contracts": 21,
           "entry_px": 4.35,
           "bs_px": 1.91,
           "source": "ALPACA",
@@ -488,27 +488,27 @@
           "exit_spot": 341.08,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 8700.0,
-          "cash_flow_usd": 8700.0
+          "prem_usd": 9135.0,
+          "cash_flow_usd": 9135.0
         },
         {
           "entry_date": "2026-09-11",
           "exit_date": "2026-09-11",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 26.5 GOOG",
+          "occ": "BUY 28.3 GOOG",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 335.45,
           "exit_spot": 335.45,
           "strike": 335.45,
-          "contracts": 26.45,
+          "contracts": 28.26,
           "entry_px": 335.45,
           "bs_px": 335.45,
           "assigned": false,
-          "outcome": "BOUGHT 26.5 SH (PREM)",
+          "outcome": "BOUGHT 28.3 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -8700.0,
+          "cash_flow_usd": -9135.0,
           "source": "SPOT"
         },
         {
@@ -520,7 +520,7 @@
           "delta_target": 25,
           "entry_spot": 342.88,
           "strike": 360.0,
-          "contracts": 20,
+          "contracts": 21,
           "entry_px": 1.78,
           "bs_px": 2.62,
           "source": "ALPACA",
@@ -528,27 +528,27 @@
           "exit_spot": 335.45,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 3560.0,
-          "cash_flow_usd": 3560.0
+          "prem_usd": 3738.0,
+          "cash_flow_usd": 3738.0
         },
         {
           "entry_date": "2026-08-28",
           "exit_date": "2026-08-28",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 10.5 GOOG",
+          "occ": "BUY 11.2 GOOG",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 342.88,
           "exit_spot": 342.88,
           "strike": 342.88,
-          "contracts": 10.52,
+          "contracts": 11.24,
           "entry_px": 342.88,
           "bs_px": 342.88,
           "assigned": false,
-          "outcome": "BOUGHT 10.5 SH (PREM)",
+          "outcome": "BOUGHT 11.2 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -3560.0,
+          "cash_flow_usd": -3738.0,
           "source": "SPOT"
         },
         {
@@ -560,7 +560,7 @@
           "delta_target": 25,
           "entry_spot": 343.54,
           "strike": 370.0,
-          "contracts": 20,
+          "contracts": 21,
           "entry_px": 0.98,
           "bs_px": 4.9,
           "source": "ALPACA",
@@ -568,27 +568,27 @@
           "exit_spot": 342.88,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 1960.0,
-          "cash_flow_usd": 1960.0
+          "prem_usd": 2058.0,
+          "cash_flow_usd": 2058.0
         },
         {
           "entry_date": "2026-08-14",
           "exit_date": "2026-08-14",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 5.8 GOOG",
+          "occ": "BUY 6.2 GOOG",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 343.54,
           "exit_spot": 343.54,
           "strike": 343.54,
-          "contracts": 5.79,
+          "contracts": 6.18,
           "entry_px": 343.54,
           "bs_px": 343.54,
           "assigned": false,
-          "outcome": "BOUGHT 5.8 SH (PREM)",
+          "outcome": "BOUGHT 6.2 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -1960.0,
+          "cash_flow_usd": -2058.0,
           "source": "SPOT"
         },
         {
@@ -600,7 +600,7 @@
           "delta_target": 25,
           "entry_spot": 332.6,
           "strike": 355.0,
-          "contracts": 20,
+          "contracts": 21,
           "entry_px": 2.31,
           "bs_px": 4.67,
           "source": "ALPACA",
@@ -608,27 +608,27 @@
           "exit_spot": 343.54,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 4620.0,
-          "cash_flow_usd": 4620.0
+          "prem_usd": 4851.0,
+          "cash_flow_usd": 4851.0
         },
         {
           "entry_date": "2026-07-28",
           "exit_date": "2026-07-28",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 14.0 GOOG",
+          "occ": "BUY 14.9 GOOG",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 332.6,
           "exit_spot": 332.6,
           "strike": 332.6,
-          "contracts": 13.98,
+          "contracts": 14.93,
           "entry_px": 332.6,
           "bs_px": 332.6,
           "assigned": false,
-          "outcome": "BOUGHT 14.0 SH (PREM)",
+          "outcome": "BOUGHT 14.9 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -4620.0,
+          "cash_flow_usd": -4851.0,
           "source": "SPOT"
         },
         {
@@ -640,7 +640,7 @@
           "delta_target": 25,
           "entry_spot": 348.78,
           "strike": 365.0,
-          "contracts": 19,
+          "contracts": 21,
           "entry_px": 2.58,
           "bs_px": 3.43,
           "source": "ALPACA",
@@ -648,27 +648,27 @@
           "exit_spot": 364.9,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 4902.0,
-          "cash_flow_usd": 4902.0
+          "prem_usd": 5418.0,
+          "cash_flow_usd": 5418.0
         },
         {
           "entry_date": "2026-06-22",
           "exit_date": "2026-06-22",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 14.8 GOOG",
+          "occ": "BUY 15.8 GOOG",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 348.78,
           "exit_spot": 348.78,
           "strike": 348.78,
-          "contracts": 14.76,
+          "contracts": 15.77,
           "entry_px": 348.78,
           "bs_px": 348.78,
           "assigned": false,
-          "outcome": "BOUGHT 14.8 SH (PREM)",
+          "outcome": "BOUGHT 15.8 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -4902.0,
+          "cash_flow_usd": -5418.0,
           "source": "SPOT"
         },
         {
@@ -680,7 +680,7 @@
           "delta_target": 25,
           "entry_spot": 369.27,
           "strike": 390.0,
-          "contracts": 19,
+          "contracts": 21,
           "entry_px": 2.37,
           "bs_px": 3.06,
           "source": "ALPACA",
@@ -688,27 +688,27 @@
           "exit_spot": 348.78,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 4503.0,
-          "cash_flow_usd": 4503.0
+          "prem_usd": 4977.0,
+          "cash_flow_usd": 4977.0
         },
         {
           "entry_date": "2026-06-04",
           "exit_date": "2026-06-04",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 12.7 GOOG",
+          "occ": "BUY 13.6 GOOG",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 369.27,
           "exit_spot": 369.27,
           "strike": 369.27,
-          "contracts": 12.72,
+          "contracts": 13.58,
           "entry_px": 369.27,
           "bs_px": 369.27,
           "assigned": false,
-          "outcome": "BOUGHT 12.7 SH (PREM)",
+          "outcome": "BOUGHT 13.6 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -4503.0,
+          "cash_flow_usd": -4977.0,
           "source": "SPOT"
         },
         {
@@ -720,7 +720,7 @@
           "delta_target": 10,
           "entry_spot": 393.32,
           "strike": 445.0,
-          "contracts": 19,
+          "contracts": 21,
           "entry_px": 0.41,
           "bs_px": 1.62,
           "source": "ALPACA",
@@ -728,27 +728,27 @@
           "exit_spot": 376.43,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 779.0,
-          "cash_flow_usd": 779.0
+          "prem_usd": 861.0,
+          "cash_flow_usd": 861.0
         },
         {
           "entry_date": "2026-05-15",
           "exit_date": "2026-05-15",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 2.1 GOOG",
+          "occ": "BUY 2.2 GOOG",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 393.32,
           "exit_spot": 393.32,
           "strike": 393.32,
-          "contracts": 2.06,
+          "contracts": 2.21,
           "entry_px": 393.32,
           "bs_px": 393.32,
           "assigned": false,
-          "outcome": "BOUGHT 2.1 SH (PREM)",
+          "outcome": "BOUGHT 2.2 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -779.0,
+          "cash_flow_usd": -861.0,
           "source": "SPOT"
         },
         {
@@ -760,7 +760,7 @@
           "delta_target": 10,
           "entry_spot": 381.94,
           "strike": 430.0,
-          "contracts": 19,
+          "contracts": 21,
           "entry_px": 0.26,
           "bs_px": 1.49,
           "source": "ALPACA",
@@ -768,27 +768,27 @@
           "exit_spot": 393.32,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 494.0,
-          "cash_flow_usd": 494.0
+          "prem_usd": 546.0,
+          "cash_flow_usd": 546.0
         },
         {
           "entry_date": "2026-04-30",
           "exit_date": "2026-04-30",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 1.4 GOOG",
+          "occ": "BUY 1.5 GOOG",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 381.94,
           "exit_spot": 381.94,
           "strike": 381.94,
-          "contracts": 1.36,
+          "contracts": 1.45,
           "entry_px": 381.94,
           "bs_px": 381.94,
           "assigned": false,
-          "outcome": "BOUGHT 1.4 SH (PREM)",
+          "outcome": "BOUGHT 1.5 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -494.0,
+          "cash_flow_usd": -546.0,
           "source": "SPOT"
         },
         {
@@ -800,7 +800,7 @@
           "delta_target": 10,
           "entry_spot": 315.72,
           "strike": 350.0,
-          "contracts": 19,
+          "contracts": 21,
           "entry_px": 0.35,
           "bs_px": 0.92,
           "source": "ALPACA",
@@ -808,27 +808,27 @@
           "exit_spot": 342.32,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 665.0,
-          "cash_flow_usd": 665.0
+          "prem_usd": 735.0,
+          "cash_flow_usd": 735.0
         },
         {
           "entry_date": "2026-04-10",
           "exit_date": "2026-04-10",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 2.2 GOOG",
+          "occ": "BUY 2.3 GOOG",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 315.72,
           "exit_spot": 315.72,
           "strike": 315.72,
-          "contracts": 2.19,
+          "contracts": 2.34,
           "entry_px": 315.72,
           "bs_px": 315.72,
           "assigned": false,
-          "outcome": "BOUGHT 2.2 SH (PREM)",
+          "outcome": "BOUGHT 2.3 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -665.0,
+          "cash_flow_usd": -735.0,
           "source": "SPOT"
         },
         {
@@ -840,7 +840,7 @@
           "delta_target": 25,
           "entry_spot": 298.79,
           "strike": 310.0,
-          "contracts": 19,
+          "contracts": 20,
           "entry_px": 2.44,
           "bs_px": 1.56,
           "source": "ALPACA",
@@ -848,27 +848,27 @@
           "exit_spot": 297.66,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 4636.0,
-          "cash_flow_usd": 4636.0
+          "prem_usd": 4880.0,
+          "cash_flow_usd": 4880.0
         },
         {
           "entry_date": "2026-03-20",
           "exit_date": "2026-03-20",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 16.0 GOOG",
+          "occ": "BUY 17.1 GOOG",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 298.79,
           "exit_spot": 298.79,
           "strike": 298.79,
-          "contracts": 16.01,
+          "contracts": 17.1,
           "entry_px": 298.79,
           "bs_px": 298.79,
           "assigned": false,
-          "outcome": "BOUGHT 16.0 SH (PREM)",
+          "outcome": "BOUGHT 17.1 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -4636.0,
+          "cash_flow_usd": -4880.0,
           "source": "SPOT"
         },
         {
@@ -880,7 +880,7 @@
           "delta_target": 25,
           "entry_spot": 298.3,
           "strike": 310.0,
-          "contracts": 19,
+          "contracts": 20,
           "entry_px": 3.4,
           "bs_px": 1.9,
           "source": "ALPACA",
@@ -888,27 +888,27 @@
           "exit_spot": 298.79,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 6460.0,
-          "cash_flow_usd": 6460.0
+          "prem_usd": 6800.0,
+          "cash_flow_usd": 6800.0
         },
         {
           "entry_date": "2026-03-06",
           "exit_date": "2026-03-06",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 22.1 GOOG",
+          "occ": "BUY 23.6 GOOG",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 298.3,
           "exit_spot": 298.3,
           "strike": 298.3,
-          "contracts": 22.1,
+          "contracts": 23.6,
           "entry_px": 298.3,
           "bs_px": 298.3,
           "assigned": false,
-          "outcome": "BOUGHT 22.1 SH (PREM)",
+          "outcome": "BOUGHT 23.6 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -6460.0,
+          "cash_flow_usd": -6800.0,
           "source": "SPOT"
         },
         {
@@ -920,7 +920,7 @@
           "delta_target": 25,
           "entry_spot": 314.9,
           "strike": 325.0,
-          "contracts": 19,
+          "contracts": 20,
           "entry_px": 3.41,
           "bs_px": 2.94,
           "source": "ALPACA",
@@ -928,27 +928,27 @@
           "exit_spot": 298.3,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 6479.0,
-          "cash_flow_usd": 6479.0
+          "prem_usd": 6820.0,
+          "cash_flow_usd": 6820.0
         },
         {
           "entry_date": "2026-02-20",
           "exit_date": "2026-02-20",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 20.8 GOOG",
+          "occ": "BUY 22.2 GOOG",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 314.9,
           "exit_spot": 314.9,
           "strike": 314.9,
-          "contracts": 20.78,
+          "contracts": 22.19,
           "entry_px": 314.9,
           "bs_px": 314.9,
           "assigned": false,
-          "outcome": "BOUGHT 20.8 SH (PREM)",
+          "outcome": "BOUGHT 22.2 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -6479.0,
+          "cash_flow_usd": -6820.0,
           "source": "SPOT"
         },
         {
@@ -960,7 +960,7 @@
           "delta_target": 25,
           "entry_spot": 323.1,
           "strike": 335.0,
-          "contracts": 18,
+          "contracts": 20,
           "entry_px": 3.62,
           "bs_px": 2.05,
           "source": "ALPACA",
@@ -968,27 +968,27 @@
           "exit_spot": 314.9,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 6516.0,
-          "cash_flow_usd": 6516.0
+          "prem_usd": 7240.0,
+          "cash_flow_usd": 7240.0
         },
         {
           "entry_date": "2026-02-06",
           "exit_date": "2026-02-06",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 21.2 GOOG",
+          "occ": "BUY 22.7 GOOG",
           "regime": 3,
           "delta_target": 100,
           "entry_spot": 323.1,
           "exit_spot": 323.1,
           "strike": 323.1,
-          "contracts": 21.23,
+          "contracts": 22.68,
           "entry_px": 323.1,
           "bs_px": 323.1,
           "assigned": false,
-          "outcome": "BOUGHT 21.2 SH (PREM)",
+          "outcome": "BOUGHT 22.7 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -6516.0,
+          "cash_flow_usd": -7240.0,
           "source": "SPOT"
         },
         {
@@ -1000,7 +1000,7 @@
           "delta_target": 10,
           "entry_spot": 315.32,
           "strike": 335.0,
-          "contracts": 18,
+          "contracts": 20,
           "entry_px": 1.28,
           "bs_px": 0.74,
           "source": "ALPACA",
@@ -1008,27 +1008,27 @@
           "exit_spot": 330.34,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 2304.0,
-          "cash_flow_usd": 2304.0
+          "prem_usd": 2560.0,
+          "cash_flow_usd": 2560.0
         },
         {
           "entry_date": "2026-01-02",
           "exit_date": "2026-01-02",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 7.7 GOOG",
+          "occ": "BUY 8.2 GOOG",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 315.32,
           "exit_spot": 315.32,
           "strike": 315.32,
-          "contracts": 7.69,
+          "contracts": 8.21,
           "entry_px": 315.32,
           "bs_px": 315.32,
           "assigned": false,
-          "outcome": "BOUGHT 7.7 SH (PREM)",
+          "outcome": "BOUGHT 8.2 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -2304.0,
+          "cash_flow_usd": -2560.0,
           "source": "SPOT"
         },
         {
@@ -1040,7 +1040,7 @@
           "delta_target": 10,
           "entry_spot": 311.33,
           "strike": 340.0,
-          "contracts": 18,
+          "contracts": 20,
           "entry_px": 0.08,
           "bs_px": 0.75,
           "source": "ALPACA",
@@ -1048,8 +1048,8 @@
           "exit_spot": 315.32,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 144.0,
-          "cash_flow_usd": 144.0
+          "prem_usd": 160.0,
+          "cash_flow_usd": 160.0
         },
         {
           "entry_date": "2025-12-22",
@@ -1062,73 +1062,93 @@
           "entry_spot": 311.33,
           "exit_spot": 311.33,
           "strike": 311.33,
-          "contracts": 0.48,
+          "contracts": 0.51,
           "entry_px": 311.33,
           "bs_px": 311.33,
           "assigned": false,
           "outcome": "BOUGHT 0.5 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -144.0,
+          "cash_flow_usd": -160.0,
           "source": "SPOT"
         },
         {
-          "entry_date": "2025-11-28",
+          "entry_date": "2025-12-05",
           "expiry": "2025-12-12",
-          "type": "CALL",
-          "occ": "GOOG251212C00355000",
+          "type": "PUT",
+          "occ": "GOOG251212P00320000",
           "regime": 1,
-          "delta_target": 10,
-          "entry_spot": 320.12,
-          "strike": 355.0,
-          "contracts": 18,
-          "entry_px": 0.85,
-          "bs_px": 1.34,
+          "delta_target": 45,
+          "entry_spot": 322.09,
+          "strike": 320.0,
+          "contracts": 19,
+          "entry_px": 4.36,
+          "bs_px": 6.05,
           "source": "ALPACA",
           "exit_date": "2025-12-12",
           "exit_spot": 310.52,
-          "assigned": false,
-          "outcome": "EXPIRED OTM",
-          "prem_usd": 1530.0,
-          "cash_flow_usd": 1530.0
+          "assigned": true,
+          "outcome": "ASSIGNED",
+          "prem_usd": 8284.0,
+          "cash_flow_usd": 8284.0
         },
         {
-          "entry_date": "2025-11-28",
-          "exit_date": "2025-11-28",
+          "entry_date": "2025-12-05",
+          "exit_date": "2025-12-05",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 1,884 GOOG",
+          "occ": "BUY 26.5 GOOG",
           "regime": 1,
           "delta_target": 100,
-          "entry_spot": 320.12,
-          "exit_spot": 320.12,
-          "strike": 320.12,
-          "contracts": 1884,
-          "entry_px": 320.12,
-          "bs_px": 320.12,
+          "entry_spot": 322.09,
+          "exit_spot": 322.09,
+          "strike": 322.09,
+          "contracts": 26.49,
+          "entry_px": 322.09,
+          "bs_px": 322.09,
           "assigned": false,
-          "outcome": "RE-BOUGHT 1,884 SH",
+          "outcome": "BOUGHT 26.5 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -603061.0,
+          "cash_flow_usd": -8284.0,
           "source": "SPOT"
         },
         {
           "entry_date": "2025-11-28",
+          "expiry": "2025-12-05",
+          "type": "PUT",
+          "occ": "GOOG251205P00320000",
+          "regime": 1,
+          "delta_target": 45,
+          "entry_spot": 320.12,
+          "strike": 320.0,
+          "contracts": 19,
+          "entry_px": 5.65,
+          "bs_px": 7.09,
+          "source": "ALPACA",
+          "exit_date": "2025-12-05",
+          "exit_spot": 322.09,
+          "assigned": false,
+          "outcome": "EXPIRED OTM",
+          "prem_usd": 10735.0,
+          "cash_flow_usd": 10735.0
+        },
+        {
+          "entry_date": "2025-11-28",
           "exit_date": "2025-11-28",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 5.0 GOOG",
+          "occ": "BUY 34.6 GOOG",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 320.12,
           "exit_spot": 320.12,
           "strike": 320.12,
-          "contracts": 5.01,
+          "contracts": 34.56,
           "entry_px": 320.12,
           "bs_px": 320.12,
           "assigned": false,
-          "outcome": "BOUGHT 5.0 SH (PREM)",
+          "outcome": "BOUGHT 34.6 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -1530.0,
+          "cash_flow_usd": -10735.0,
           "source": "SPOT"
         },
         {
@@ -1140,7 +1160,7 @@
           "delta_target": 10,
           "entry_spot": 285.6,
           "strike": 310.0,
-          "contracts": 19,
+          "contracts": 20,
           "entry_px": 1.34,
           "bs_px": 0.91,
           "source": "ALPACA",
@@ -1148,27 +1168,27 @@
           "exit_spot": 320.12,
           "assigned": true,
           "outcome": "ASSIGNED",
-          "prem_usd": 2546.0,
-          "cash_flow_usd": 2546.0
+          "prem_usd": 2680.0,
+          "cash_flow_usd": 2680.0
         },
         {
           "entry_date": "2025-11-17",
           "exit_date": "2025-11-17",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 9.1 GOOG",
+          "occ": "BUY 9.4 GOOG",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 285.6,
           "exit_spot": 285.6,
           "strike": 285.6,
-          "contracts": 9.08,
+          "contracts": 9.43,
           "entry_px": 285.6,
           "bs_px": 285.6,
           "assigned": false,
-          "outcome": "BOUGHT 9.1 SH (PREM)",
+          "outcome": "BOUGHT 9.4 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -2546.0,
+          "cash_flow_usd": -2680.0,
           "source": "SPOT"
         },
         {
@@ -1196,17 +1216,17 @@
           "exit_date": "2025-10-30",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 16.5 GOOG",
+          "occ": "BUY 17.1 GOOG",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 281.9,
           "exit_spot": 281.9,
           "strike": 281.9,
-          "contracts": 16.48,
+          "contracts": 17.11,
           "entry_px": 281.9,
           "bs_px": 281.9,
           "assigned": false,
-          "outcome": "BOUGHT 16.5 SH (PREM)",
+          "outcome": "BOUGHT 17.1 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -4598.0,
           "source": "SPOT"
@@ -1236,17 +1256,17 @@
           "exit_date": "2025-10-03",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 10.3 GOOG",
+          "occ": "BUY 10.7 GOOG",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 246.45,
           "exit_spot": 246.45,
           "strike": 246.45,
-          "contracts": 10.33,
+          "contracts": 10.72,
           "entry_px": 246.45,
           "bs_px": 246.45,
           "assigned": false,
-          "outcome": "BOUGHT 10.3 SH (PREM)",
+          "outcome": "BOUGHT 10.7 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -2527.0,
           "source": "SPOT"
@@ -1276,17 +1296,17 @@
           "exit_date": "2025-09-19",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 2.0 GOOG",
+          "occ": "BUY 2.1 GOOG",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 255.24,
           "exit_spot": 255.24,
           "strike": 255.24,
-          "contracts": 2.0,
+          "contracts": 2.08,
           "entry_px": 255.24,
           "bs_px": 255.24,
           "assigned": false,
-          "outcome": "BOUGHT 2.0 SH (PREM)",
+          "outcome": "BOUGHT 2.1 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -513.0,
           "source": "SPOT"
@@ -1316,17 +1336,17 @@
           "exit_date": "2025-09-03",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 1.9 GOOG",
+          "occ": "BUY 2.0 GOOG",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 231.1,
           "exit_spot": 231.1,
           "strike": 231.1,
-          "contracts": 1.9,
+          "contracts": 1.97,
           "entry_px": 231.1,
           "bs_px": 231.1,
           "assigned": false,
-          "outcome": "BOUGHT 1.9 SH (PREM)",
+          "outcome": "BOUGHT 2.0 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -437.0,
           "source": "SPOT"
@@ -1340,7 +1360,7 @@
           "delta_target": 10,
           "entry_spot": 204.91,
           "strike": 217.5,
-          "contracts": 18,
+          "contracts": 19,
           "entry_px": 1.52,
           "bs_px": 0.45,
           "source": "ALPACA",
@@ -1348,27 +1368,27 @@
           "exit_spot": 213.53,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 2736.0,
-          "cash_flow_usd": 2736.0
+          "prem_usd": 2888.0,
+          "cash_flow_usd": 2888.0
         },
         {
           "entry_date": "2025-08-15",
           "exit_date": "2025-08-15",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 14.0 GOOG",
+          "occ": "BUY 14.6 GOOG",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 204.91,
           "exit_spot": 204.91,
           "strike": 204.91,
-          "contracts": 14.05,
+          "contracts": 14.58,
           "entry_px": 204.91,
           "bs_px": 204.91,
           "assigned": false,
-          "outcome": "BOUGHT 14.0 SH (PREM)",
+          "outcome": "BOUGHT 14.6 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -2736.0,
+          "cash_flow_usd": -2888.0,
           "source": "SPOT"
         },
         {
@@ -1380,7 +1400,7 @@
           "delta_target": 10,
           "entry_spot": 195.75,
           "strike": 207.5,
-          "contracts": 18,
+          "contracts": 19,
           "entry_px": 0.66,
           "bs_px": 0.26,
           "source": "ALPACA",
@@ -1388,27 +1408,27 @@
           "exit_spot": 204.91,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 1188.0,
-          "cash_flow_usd": 1188.0
+          "prem_usd": 1254.0,
+          "cash_flow_usd": 1254.0
         },
         {
           "entry_date": "2025-08-04",
           "exit_date": "2025-08-04",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 6.3 GOOG",
+          "occ": "BUY 6.6 GOOG",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 195.75,
           "exit_spot": 195.75,
           "strike": 195.75,
-          "contracts": 6.31,
+          "contracts": 6.55,
           "entry_px": 195.75,
           "bs_px": 195.75,
           "assigned": false,
-          "outcome": "BOUGHT 6.3 SH (PREM)",
+          "outcome": "BOUGHT 6.6 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -1188.0,
+          "cash_flow_usd": -1254.0,
           "source": "SPOT"
         },
         {
@@ -1420,7 +1440,7 @@
           "delta_target": 10,
           "entry_spot": 178.27,
           "strike": 192.5,
-          "contracts": 18,
+          "contracts": 19,
           "entry_px": 0.17,
           "bs_px": 0.46,
           "source": "ALPACA",
@@ -1428,8 +1448,8 @@
           "exit_spot": 181.31,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 306.0,
-          "cash_flow_usd": 306.0
+          "prem_usd": 323.0,
+          "cash_flow_usd": 323.0
         },
         {
           "entry_date": "2025-06-27",
@@ -1442,13 +1462,13 @@
           "entry_spot": 178.27,
           "exit_spot": 178.27,
           "strike": 178.27,
-          "contracts": 1.78,
+          "contracts": 1.84,
           "entry_px": 178.27,
           "bs_px": 178.27,
           "assigned": false,
           "outcome": "BOUGHT 1.8 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -306.0,
+          "cash_flow_usd": -323.0,
           "source": "SPOT"
         },
         {
@@ -1460,7 +1480,7 @@
           "delta_target": 10,
           "entry_spot": 175.88,
           "strike": 187.5,
-          "contracts": 18,
+          "contracts": 19,
           "entry_px": 0.65,
           "bs_px": 0.47,
           "source": "ALPACA",
@@ -1468,27 +1488,27 @@
           "exit_spot": 178.27,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 1170.0,
-          "cash_flow_usd": 1170.0
+          "prem_usd": 1235.0,
+          "cash_flow_usd": 1235.0
         },
         {
           "entry_date": "2025-06-13",
           "exit_date": "2025-06-13",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 6.9 GOOG",
+          "occ": "BUY 7.2 GOOG",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 175.88,
           "exit_spot": 175.88,
           "strike": 175.88,
-          "contracts": 6.94,
+          "contracts": 7.2,
           "entry_px": 175.88,
           "bs_px": 175.88,
           "assigned": false,
-          "outcome": "BOUGHT 6.9 SH (PREM)",
+          "outcome": "BOUGHT 7.2 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -1170.0,
+          "cash_flow_usd": -1235.0,
           "source": "SPOT"
         },
         {
@@ -1500,7 +1520,7 @@
           "delta_target": 10,
           "entry_spot": 172.85,
           "strike": 192.5,
-          "contracts": 18,
+          "contracts": 19,
           "entry_px": 0.18,
           "bs_px": 0.71,
           "source": "ALPACA",
@@ -1508,27 +1528,27 @@
           "exit_spot": 175.88,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 324.0,
-          "cash_flow_usd": 324.0
+          "prem_usd": 342.0,
+          "cash_flow_usd": 342.0
         },
         {
           "entry_date": "2025-05-30",
           "exit_date": "2025-05-30",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 1.9 GOOG",
+          "occ": "BUY 2.0 GOOG",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 172.85,
           "exit_spot": 172.85,
           "strike": 172.85,
-          "contracts": 1.92,
+          "contracts": 1.99,
           "entry_px": 172.85,
           "bs_px": 172.85,
           "assigned": false,
-          "outcome": "BOUGHT 1.9 SH (PREM)",
+          "outcome": "BOUGHT 2.0 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -324.0,
+          "cash_flow_usd": -342.0,
           "source": "SPOT"
         },
         {
@@ -1540,7 +1560,7 @@
           "delta_target": 10,
           "entry_spot": 167.43,
           "strike": 187.5,
-          "contracts": 18,
+          "contracts": 19,
           "entry_px": 0.33,
           "bs_px": 0.66,
           "source": "ALPACA",
@@ -1548,27 +1568,27 @@
           "exit_spot": 172.85,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 594.0,
-          "cash_flow_usd": 594.0
+          "prem_usd": 627.0,
+          "cash_flow_usd": 627.0
         },
         {
           "entry_date": "2025-05-16",
           "exit_date": "2025-05-16",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 3.7 GOOG",
+          "occ": "BUY 3.9 GOOG",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 167.43,
           "exit_spot": 167.43,
           "strike": 167.43,
-          "contracts": 3.71,
+          "contracts": 3.85,
           "entry_px": 167.43,
           "bs_px": 167.43,
           "assigned": false,
-          "outcome": "BOUGHT 3.7 SH (PREM)",
+          "outcome": "BOUGHT 3.9 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -594.0,
+          "cash_flow_usd": -627.0,
           "source": "SPOT"
         },
         {
@@ -1580,7 +1600,7 @@
           "delta_target": 40,
           "entry_spot": 160.89,
           "strike": 167.5,
-          "contracts": 18,
+          "contracts": 19,
           "entry_px": 1.42,
           "bs_px": 4.73,
           "source": "ALPACA",
@@ -1588,367 +1608,467 @@
           "exit_spot": 167.43,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 2556.0,
-          "cash_flow_usd": 2556.0
+          "prem_usd": 2698.0,
+          "cash_flow_usd": 2698.0
         },
         {
           "entry_date": "2025-04-30",
           "exit_date": "2025-04-30",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 16.3 GOOG",
+          "occ": "BUY 17.0 GOOG",
           "regime": 4,
           "delta_target": 100,
           "entry_spot": 160.89,
           "exit_spot": 160.89,
           "strike": 160.89,
-          "contracts": 16.35,
+          "contracts": 16.97,
           "entry_px": 160.89,
           "bs_px": 160.89,
           "assigned": false,
-          "outcome": "BOUGHT 16.3 SH (PREM)",
+          "outcome": "BOUGHT 17.0 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -2556.0,
+          "cash_flow_usd": -2698.0,
           "source": "SPOT"
         },
         {
-          "entry_date": "2025-04-04",
+          "entry_date": "2025-04-02",
           "expiry": "2025-04-18",
           "type": "CALL",
-          "occ": "GOOG250417C00152500",
+          "occ": "GOOG250417C00162500",
           "regime": 4,
           "delta_target": 40,
-          "entry_spot": 147.74,
-          "strike": 152.5,
-          "contracts": 17,
-          "entry_px": 4.83,
-          "bs_px": 2.92,
+          "entry_spot": 158.86,
+          "strike": 162.5,
+          "contracts": 18,
+          "entry_px": 2.63,
+          "bs_px": 3.64,
           "source": "ALPACA",
           "exit_date": "2025-04-21",
           "exit_spot": 149.86,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 8211.0,
-          "cash_flow_usd": 8211.0
+          "prem_usd": 4734.0,
+          "cash_flow_usd": 4734.0
         },
         {
-          "entry_date": "2025-04-04",
-          "exit_date": "2025-04-04",
+          "entry_date": "2025-04-02",
+          "exit_date": "2025-04-02",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 58.8 GOOG",
+          "occ": "BUY 31.4 GOOG",
           "regime": 4,
           "delta_target": 100,
-          "entry_spot": 147.74,
-          "exit_spot": 147.74,
-          "strike": 147.74,
-          "contracts": 58.76,
-          "entry_px": 147.74,
-          "bs_px": 147.74,
+          "entry_spot": 158.86,
+          "exit_spot": 158.86,
+          "strike": 158.86,
+          "contracts": 31.37,
+          "entry_px": 158.86,
+          "bs_px": 158.86,
           "assigned": false,
-          "outcome": "BOUGHT 58.8 SH (PREM)",
+          "outcome": "BOUGHT 31.4 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -8211.0,
+          "cash_flow_usd": -4734.0,
           "source": "SPOT"
         },
         {
-          "entry_date": "2025-03-21",
-          "expiry": "2025-04-04",
+          "entry_date": "2025-03-14",
+          "expiry": "2025-03-28",
           "type": "CALL",
-          "occ": "GOOG250404C00170000",
+          "occ": "GOOG250328C00170000",
           "regime": 4,
           "delta_target": 40,
-          "entry_spot": 166.25,
+          "entry_spot": 167.62,
           "strike": 170.0,
-          "contracts": 17,
-          "entry_px": 1.75,
-          "bs_px": 2.88,
+          "contracts": 18,
+          "entry_px": 2.71,
+          "bs_px": 3.26,
           "source": "ALPACA",
-          "exit_date": "2025-04-04",
-          "exit_spot": 147.74,
+          "exit_date": "2025-03-28",
+          "exit_spot": 156.06,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 2975.0,
-          "cash_flow_usd": 2975.0
+          "prem_usd": 4878.0,
+          "cash_flow_usd": 4878.0
         },
         {
-          "entry_date": "2025-03-21",
-          "exit_date": "2025-03-21",
+          "entry_date": "2025-03-14",
+          "exit_date": "2025-03-14",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 18.7 GOOG",
+          "occ": "BUY 30.1 GOOG",
           "regime": 4,
           "delta_target": 100,
-          "entry_spot": 166.25,
-          "exit_spot": 166.25,
-          "strike": 166.25,
-          "contracts": 18.7,
-          "entry_px": 166.25,
-          "bs_px": 166.25,
+          "entry_spot": 167.62,
+          "exit_spot": 167.62,
+          "strike": 167.62,
+          "contracts": 30.1,
+          "entry_px": 167.62,
+          "bs_px": 167.62,
           "assigned": false,
-          "outcome": "BOUGHT 18.7 SH (PREM)",
+          "outcome": "BOUGHT 30.1 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -2975.0,
+          "cash_flow_usd": -4878.0,
           "source": "SPOT"
         },
         {
-          "entry_date": "2025-03-07",
-          "expiry": "2025-03-21",
+          "entry_date": "2025-02-28",
+          "expiry": "2025-03-14",
           "type": "CALL",
-          "occ": "GOOG250321C00182500",
-          "regime": 3,
-          "delta_target": 25,
-          "entry_spot": 175.75,
-          "strike": 182.5,
-          "contracts": 17,
-          "entry_px": 1.63,
-          "bs_px": 1.38,
+          "occ": "GOOG250314C00175000",
+          "regime": 4,
+          "delta_target": 40,
+          "entry_spot": 172.22,
+          "strike": 175.0,
+          "contracts": 18,
+          "entry_px": 2.51,
+          "bs_px": 3.79,
           "source": "ALPACA",
-          "exit_date": "2025-03-21",
-          "exit_spot": 166.25,
+          "exit_date": "2025-03-14",
+          "exit_spot": 167.62,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 2771.0,
-          "cash_flow_usd": 2771.0
+          "prem_usd": 4518.0,
+          "cash_flow_usd": 4518.0
         },
         {
-          "entry_date": "2025-03-07",
-          "exit_date": "2025-03-07",
+          "entry_date": "2025-02-28",
+          "exit_date": "2025-02-28",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 16.4 GOOG",
-          "regime": 3,
+          "occ": "BUY 26.8 GOOG",
+          "regime": 4,
           "delta_target": 100,
-          "entry_spot": 175.75,
-          "exit_spot": 175.75,
-          "strike": 175.75,
-          "contracts": 16.35,
-          "entry_px": 175.75,
-          "bs_px": 175.75,
+          "entry_spot": 172.22,
+          "exit_spot": 172.22,
+          "strike": 172.22,
+          "contracts": 26.82,
+          "entry_px": 172.22,
+          "bs_px": 172.22,
           "assigned": false,
-          "outcome": "BOUGHT 16.4 SH (PREM)",
+          "outcome": "BOUGHT 26.8 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -2771.0,
+          "cash_flow_usd": -4518.0,
           "source": "SPOT"
         },
         {
-          "entry_date": "2025-02-21",
-          "expiry": "2025-03-07",
+          "entry_date": "2025-02-12",
+          "expiry": "2025-02-28",
           "type": "CALL",
-          "occ": "GOOG250307C00192500",
+          "occ": "GOOG250228C00197500",
           "regime": 3,
           "delta_target": 25,
-          "entry_spot": 181.58,
-          "strike": 192.5,
-          "contracts": 17,
-          "entry_px": 0.98,
-          "bs_px": 2.12,
+          "entry_spot": 185.43,
+          "strike": 197.5,
+          "contracts": 18,
+          "entry_px": 0.64,
+          "bs_px": 2.5,
           "source": "ALPACA",
-          "exit_date": "2025-03-07",
-          "exit_spot": 175.75,
+          "exit_date": "2025-02-28",
+          "exit_spot": 172.22,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 1666.0,
-          "cash_flow_usd": 1666.0
+          "prem_usd": 1152.0,
+          "cash_flow_usd": 1152.0
         },
         {
-          "entry_date": "2025-02-21",
-          "exit_date": "2025-02-21",
+          "entry_date": "2025-02-12",
+          "exit_date": "2025-02-12",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 9.5 GOOG",
+          "occ": "BUY 6.3 GOOG",
           "regime": 3,
           "delta_target": 100,
-          "entry_spot": 181.58,
-          "exit_spot": 181.58,
-          "strike": 181.58,
-          "contracts": 9.46,
-          "entry_px": 181.58,
-          "bs_px": 181.58,
+          "entry_spot": 185.43,
+          "exit_spot": 185.43,
+          "strike": 185.43,
+          "contracts": 6.28,
+          "entry_px": 185.43,
+          "bs_px": 185.43,
           "assigned": false,
-          "outcome": "BOUGHT 9.5 SH (PREM)",
+          "outcome": "BOUGHT 6.3 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -1666.0,
+          "cash_flow_usd": -1152.0,
           "source": "SPOT"
         },
         {
-          "entry_date": "2025-02-05",
-          "expiry": "2025-02-21",
-          "type": "CALL",
-          "occ": "GOOG250221C00205000",
-          "regime": 3,
-          "delta_target": 25,
-          "entry_spot": 193.3,
-          "strike": 205.0,
-          "contracts": 17,
-          "entry_px": 0.72,
-          "bs_px": 2.59,
-          "source": "ALPACA",
-          "exit_date": "2025-02-21",
-          "exit_spot": 181.58,
-          "assigned": false,
-          "outcome": "EXPIRED OTM",
-          "prem_usd": 1224.0,
-          "cash_flow_usd": 1224.0
-        },
-        {
-          "entry_date": "2025-02-05",
-          "exit_date": "2025-02-05",
-          "expiry": "SPOT",
-          "type": "BUY_SHARES",
-          "occ": "BUY 6.5 GOOG",
-          "regime": 3,
-          "delta_target": 100,
-          "entry_spot": 193.3,
-          "exit_spot": 193.3,
-          "strike": 193.3,
-          "contracts": 6.52,
-          "entry_px": 193.3,
-          "bs_px": 193.3,
-          "assigned": false,
-          "outcome": "BOUGHT 6.5 SH (PREM)",
-          "prem_usd": 0.0,
-          "cash_flow_usd": -1224.0,
-          "source": "SPOT"
-        },
-        {
-          "entry_date": "2025-01-17",
-          "expiry": "2025-01-31",
-          "type": "CALL",
-          "occ": "GOOG250131C00212500",
+          "entry_date": "2025-01-31",
+          "expiry": "2025-02-07",
+          "type": "PUT",
+          "occ": "GOOG250207P00205000",
           "regime": 1,
-          "delta_target": 10,
-          "entry_spot": 197.55,
-          "strike": 212.5,
-          "contracts": 17,
-          "entry_px": 0.32,
-          "bs_px": 0.49,
+          "delta_target": 45,
+          "entry_spot": 205.6,
+          "strike": 205.0,
+          "contracts": 16,
+          "entry_px": 5.97,
+          "bs_px": 2.94,
+          "source": "ALPACA",
+          "exit_date": "2025-02-07",
+          "exit_spot": 187.14,
+          "assigned": true,
+          "outcome": "ASSIGNED",
+          "prem_usd": 9552.0,
+          "cash_flow_usd": 9552.0
+        },
+        {
+          "entry_date": "2025-01-31",
+          "exit_date": "2025-01-31",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 47.9 GOOG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 205.6,
+          "exit_spot": 205.6,
+          "strike": 205.6,
+          "contracts": 47.87,
+          "entry_px": 205.6,
+          "bs_px": 205.6,
+          "assigned": false,
+          "outcome": "BOUGHT 47.9 SH (PREM)",
+          "prem_usd": 0.0,
+          "cash_flow_usd": -9552.0,
+          "source": "SPOT"
+        },
+        {
+          "entry_date": "2025-01-24",
+          "expiry": "2025-01-31",
+          "type": "PUT",
+          "occ": "GOOG250131P00202500",
+          "regime": 1,
+          "delta_target": 45,
+          "entry_spot": 201.9,
+          "strike": 202.5,
+          "contracts": 16,
+          "entry_px": 3.55,
+          "bs_px": 2.74,
           "source": "ALPACA",
           "exit_date": "2025-01-31",
           "exit_spot": 205.6,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 544.0,
-          "cash_flow_usd": 544.0
+          "prem_usd": 5680.0,
+          "cash_flow_usd": 5680.0
+        },
+        {
+          "entry_date": "2025-01-24",
+          "exit_date": "2025-01-24",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 29.4 GOOG",
+          "regime": 1,
+          "delta_target": 100,
+          "entry_spot": 201.9,
+          "exit_spot": 201.9,
+          "strike": 201.9,
+          "contracts": 29.4,
+          "entry_px": 201.9,
+          "bs_px": 201.9,
+          "assigned": false,
+          "outcome": "BOUGHT 29.4 SH (PREM)",
+          "prem_usd": 0.0,
+          "cash_flow_usd": -5680.0,
+          "source": "SPOT"
+        },
+        {
+          "entry_date": "2025-01-17",
+          "expiry": "2025-01-24",
+          "type": "PUT",
+          "occ": "GOOG250124P00197500",
+          "regime": 1,
+          "delta_target": 45,
+          "entry_spot": 197.55,
+          "strike": 197.5,
+          "contracts": 17,
+          "entry_px": 2.41,
+          "bs_px": 2.91,
+          "source": "ALPACA",
+          "exit_date": "2025-01-24",
+          "exit_spot": 201.9,
+          "assigned": false,
+          "outcome": "EXPIRED OTM",
+          "prem_usd": 4097.0,
+          "cash_flow_usd": 4097.0
         },
         {
           "entry_date": "2025-01-17",
           "exit_date": "2025-01-17",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 2.8 GOOG",
+          "occ": "BUY 20.9 GOOG",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 197.55,
           "exit_spot": 197.55,
           "strike": 197.55,
-          "contracts": 2.81,
+          "contracts": 20.91,
           "entry_px": 197.55,
           "bs_px": 197.55,
           "assigned": false,
-          "outcome": "BOUGHT 2.8 SH (PREM)",
+          "outcome": "BOUGHT 20.9 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -544.0,
+          "cash_flow_usd": -4097.0,
           "source": "SPOT"
         },
         {
-          "entry_date": "2025-01-03",
+          "entry_date": "2025-01-10",
           "expiry": "2025-01-17",
-          "type": "CALL",
-          "occ": "GOOG250117C00215000",
-          "regime": 1,
-          "delta_target": 10,
-          "entry_spot": 193.13,
-          "strike": 215.0,
+          "type": "PUT",
+          "occ": "GOOG250117P00192500",
+          "regime": 2,
+          "delta_target": 45,
+          "entry_spot": 193.17,
+          "strike": 192.5,
           "contracts": 17,
-          "entry_px": 0.14,
-          "bs_px": 0.62,
+          "entry_px": 2.37,
+          "bs_px": 3.39,
           "source": "ALPACA",
           "exit_date": "2025-01-17",
           "exit_spot": 197.55,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 238.0,
-          "cash_flow_usd": 238.0
+          "prem_usd": 4029.0,
+          "cash_flow_usd": 4029.0
+        },
+        {
+          "entry_date": "2025-01-10",
+          "exit_date": "2025-01-10",
+          "expiry": "SPOT",
+          "type": "BUY_SHARES",
+          "occ": "BUY 21.6 GOOG",
+          "regime": 2,
+          "delta_target": 100,
+          "entry_spot": 193.17,
+          "exit_spot": 193.17,
+          "strike": 193.17,
+          "contracts": 21.6,
+          "entry_px": 193.17,
+          "bs_px": 193.17,
+          "assigned": false,
+          "outcome": "BOUGHT 21.6 SH (PREM)",
+          "prem_usd": 0.0,
+          "cash_flow_usd": -4029.0,
+          "source": "SPOT"
+        },
+        {
+          "entry_date": "2025-01-03",
+          "expiry": "2025-01-10",
+          "type": "PUT",
+          "occ": "GOOG250110P00192500",
+          "regime": 1,
+          "delta_target": 45,
+          "entry_spot": 193.13,
+          "strike": 192.5,
+          "contracts": 17,
+          "entry_px": 2.0,
+          "bs_px": 3.83,
+          "source": "ALPACA",
+          "exit_date": "2025-01-10",
+          "exit_spot": 193.17,
+          "assigned": false,
+          "outcome": "EXPIRED OTM",
+          "prem_usd": 3400.0,
+          "cash_flow_usd": 3400.0
         },
         {
           "entry_date": "2025-01-03",
           "exit_date": "2025-01-03",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 1.2 GOOG",
+          "occ": "BUY 18.2 GOOG",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 193.13,
           "exit_spot": 193.13,
           "strike": 193.13,
-          "contracts": 1.25,
+          "contracts": 18.18,
           "entry_px": 193.13,
           "bs_px": 193.13,
           "assigned": false,
-          "outcome": "BOUGHT 1.2 SH (PREM)",
+          "outcome": "BOUGHT 18.2 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -238.0,
+          "cash_flow_usd": -3400.0,
           "source": "SPOT"
         },
         {
-          "entry_date": "2024-12-20",
+          "entry_date": "2024-12-27",
           "expiry": "2025-01-03",
-          "type": "CALL",
-          "occ": "GOOG250103C00215000",
+          "type": "PUT",
+          "occ": "GOOG250103P00192500",
           "regime": 1,
-          "delta_target": 10,
-          "entry_spot": 192.96,
-          "strike": 215.0,
+          "delta_target": 45,
+          "entry_spot": 194.04,
+          "strike": 192.5,
           "contracts": 17,
-          "entry_px": 0.29,
-          "bs_px": 0.58,
+          "entry_px": 1.82,
+          "bs_px": 3.38,
           "source": "ALPACA",
           "exit_date": "2025-01-03",
           "exit_spot": 193.13,
           "assigned": false,
           "outcome": "EXPIRED OTM",
-          "prem_usd": 493.0,
-          "cash_flow_usd": 493.0
+          "prem_usd": 3094.0,
+          "cash_flow_usd": 3094.0
         },
         {
-          "entry_date": "2024-12-20",
-          "exit_date": "2024-12-20",
+          "entry_date": "2024-12-27",
+          "exit_date": "2024-12-27",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 1,738 GOOG",
+          "occ": "BUY 16.5 GOOG",
           "regime": 1,
           "delta_target": 100,
-          "entry_spot": 192.96,
-          "exit_spot": 192.96,
-          "strike": 192.96,
-          "contracts": 1738,
-          "entry_px": 192.96,
-          "bs_px": 192.96,
+          "entry_spot": 194.04,
+          "exit_spot": 194.04,
+          "strike": 194.04,
+          "contracts": 16.46,
+          "entry_px": 194.04,
+          "bs_px": 194.04,
           "assigned": false,
-          "outcome": "RE-BOUGHT 1,738 SH",
+          "outcome": "BOUGHT 16.5 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -335372.0,
+          "cash_flow_usd": -3094.0,
           "source": "SPOT"
         },
         {
           "entry_date": "2024-12-20",
+          "expiry": "2024-12-27",
+          "type": "PUT",
+          "occ": "GOOG241227P00192500",
+          "regime": 1,
+          "delta_target": 45,
+          "entry_spot": 192.96,
+          "strike": 192.5,
+          "contracts": 17,
+          "entry_px": 2.92,
+          "bs_px": 3.85,
+          "source": "ALPACA",
+          "exit_date": "2024-12-27",
+          "exit_spot": 194.04,
+          "assigned": false,
+          "outcome": "EXPIRED OTM",
+          "prem_usd": 4964.0,
+          "cash_flow_usd": 4964.0
+        },
+        {
+          "entry_date": "2024-12-20",
           "exit_date": "2024-12-20",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 2.6 GOOG",
+          "occ": "BUY 26.6 GOOG",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 192.96,
           "exit_spot": 192.96,
           "strike": 192.96,
-          "contracts": 2.63,
+          "contracts": 26.56,
           "entry_px": 192.96,
           "bs_px": 192.96,
           "assigned": false,
-          "outcome": "BOUGHT 2.6 SH (PREM)",
+          "outcome": "BOUGHT 26.6 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -493.0,
+          "cash_flow_usd": -4964.0,
           "source": "SPOT"
         },
         {
@@ -1982,7 +2102,7 @@
           "entry_spot": 176.49,
           "exit_spot": 176.49,
           "strike": 176.49,
-          "contracts": 2.36,
+          "contracts": 2.38,
           "entry_px": 176.49,
           "bs_px": 176.49,
           "assigned": false,
@@ -2022,7 +2142,7 @@
           "entry_spot": 179.58,
           "exit_spot": 179.58,
           "strike": 179.58,
-          "contracts": 2.13,
+          "contracts": 2.15,
           "entry_px": 179.58,
           "bs_px": 179.58,
           "assigned": false,
@@ -2056,79 +2176,99 @@
           "exit_date": "2024-10-31",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 11.5 GOOG",
+          "occ": "BUY 11.6 GOOG",
           "regime": 1,
           "delta_target": 100,
           "entry_spot": 172.69,
           "exit_spot": 172.69,
           "strike": 172.69,
-          "contracts": 11.47,
+          "contracts": 11.56,
           "entry_px": 172.69,
           "bs_px": 172.69,
           "assigned": false,
-          "outcome": "BOUGHT 11.5 SH (PREM)",
+          "outcome": "BOUGHT 11.6 SH (PREM)",
           "prem_usd": 0.0,
           "cash_flow_usd": -1921.0,
           "source": "SPOT"
         },
         {
-          "entry_date": "2024-09-30",
+          "entry_date": "2024-10-04",
           "expiry": "2024-10-11",
-          "type": "CALL",
-          "occ": "GOOG241011C00180000",
+          "type": "PUT",
+          "occ": "GOOG241011P00167500",
           "regime": 1,
-          "delta_target": 10,
-          "entry_spot": 167.19,
-          "strike": 180.0,
+          "delta_target": 45,
+          "entry_spot": 168.56,
+          "strike": 167.5,
           "contracts": 17,
-          "entry_px": 0.13,
-          "bs_px": 0.3,
+          "entry_px": 2.11,
+          "bs_px": 1.01,
           "source": "ALPACA",
           "exit_date": "2024-10-11",
           "exit_spot": 164.52,
-          "assigned": false,
-          "outcome": "EXPIRED OTM",
-          "prem_usd": 221.0,
-          "cash_flow_usd": 221.0
+          "assigned": true,
+          "outcome": "ASSIGNED",
+          "prem_usd": 3587.0,
+          "cash_flow_usd": 3587.0
         },
         {
-          "entry_date": "2024-09-30",
-          "exit_date": "2024-09-30",
+          "entry_date": "2024-10-04",
+          "exit_date": "2024-10-04",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 1.3 GOOG",
+          "occ": "BUY 21.6 GOOG",
           "regime": 1,
           "delta_target": 100,
-          "entry_spot": 167.19,
-          "exit_spot": 167.19,
-          "strike": 167.19,
-          "contracts": 1.34,
-          "entry_px": 167.19,
-          "bs_px": 167.19,
+          "entry_spot": 168.56,
+          "exit_spot": 168.56,
+          "strike": 168.56,
+          "contracts": 21.62,
+          "entry_px": 168.56,
+          "bs_px": 168.56,
           "assigned": false,
-          "outcome": "BOUGHT 1.3 SH (PREM)",
+          "outcome": "BOUGHT 21.6 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -221.0,
+          "cash_flow_usd": -3587.0,
           "source": "SPOT"
+        },
+        {
+          "entry_date": "2024-09-27",
+          "expiry": "2024-10-04",
+          "type": "PUT",
+          "occ": "GOOG241004P00165000",
+          "regime": 2,
+          "delta_target": 45,
+          "entry_spot": 165.29,
+          "strike": 165.0,
+          "contracts": 17,
+          "entry_px": 1.65,
+          "bs_px": 2.46,
+          "source": "ALPACA",
+          "exit_date": "2024-10-04",
+          "exit_spot": 168.56,
+          "assigned": false,
+          "outcome": "EXPIRED OTM",
+          "prem_usd": 2805.0,
+          "cash_flow_usd": 2805.0
         },
         {
           "entry_date": "2024-09-27",
           "exit_date": "2024-09-27",
           "expiry": "SPOT",
           "type": "BUY_SHARES",
-          "occ": "BUY 1,748 GOOG",
+          "occ": "BUY 17.5 GOOG",
           "regime": 2,
           "delta_target": 100,
           "entry_spot": 165.29,
           "exit_spot": 165.29,
           "strike": 165.29,
-          "contracts": 1748,
+          "contracts": 17.52,
           "entry_px": 165.29,
           "bs_px": 165.29,
           "assigned": false,
-          "outcome": "RE-BOUGHT 1,748 SH",
+          "outcome": "BOUGHT 17.5 SH (PREM)",
           "prem_usd": 0.0,
-          "cash_flow_usd": -288898.0,
+          "cash_flow_usd": -2805.0,
           "source": "SPOT"
         },
         {
@@ -2555,14 +2695,14 @@
       "equity_metrics": {
         "window": "Real Alpaca (2024\u20132026)",
         "init_cash": 250000.0,
-        "wheel_final": 581539.0,
+        "wheel_final": 621157.0,
         "bh_final": 476246.0,
-        "wheel_cagr_pct": 35.52,
+        "wheel_cagr_pct": 38.77,
         "bh_cagr_pct": 26.11,
         "wheel_dd_pct": -28.61,
         "bh_dd_pct": -34.08,
-        "wheel_sharpe": 1.22,
-        "share_mult": 1.221
+        "wheel_sharpe": 1.32,
+        "share_mult": 1.304
       },
       "equity_curve": [
         {
@@ -2812,927 +2952,927 @@
         },
         {
           "date": "2024-10-01",
-          "wheel": 294328.0,
+          "wheel": 291261.0,
           "bh": 304932.0
         },
         {
           "date": "2024-10-04",
-          "wheel": 294833.0,
+          "wheel": 293751.0,
           "bh": 305185.0
         },
         {
           "date": "2024-10-09",
-          "wheel": 285218.0,
+          "wheel": 287634.0,
           "bh": 295227.0
         },
         {
           "date": "2024-10-14",
-          "wheel": 290972.0,
+          "wheel": 293426.0,
           "bh": 301184.0
         },
         {
           "date": "2024-10-17",
-          "wheel": 287754.0,
+          "wheel": 290180.0,
           "bh": 297853.0
         },
         {
           "date": "2024-10-22",
-          "wheel": 291795.0,
+          "wheel": 294255.0,
           "bh": 302035.0
         },
         {
           "date": "2024-10-25",
-          "wheel": 292092.0,
+          "wheel": 294554.0,
           "bh": 302343.0
         },
         {
           "date": "2024-10-30",
-          "wheel": 308097.0,
+          "wheel": 310694.0,
           "bh": 318909.0
         },
         {
           "date": "2024-11-04",
-          "wheel": 300437.0,
+          "wheel": 302970.0,
           "bh": 309024.0
         },
         {
           "date": "2024-11-07",
-          "wheel": 317961.0,
+          "wheel": 320641.0,
           "bh": 330026.0
         },
         {
           "date": "2024-11-12",
-          "wheel": 320852.0,
+          "wheel": 323557.0,
           "bh": 331909.0
         },
         {
           "date": "2024-11-15",
-          "wheel": 306155.0,
+          "wheel": 308736.0,
           "bh": 314836.0
         },
         {
           "date": "2024-11-20",
-          "wheel": 311929.0,
+          "wheel": 314559.0,
           "bh": 321064.0
         },
         {
           "date": "2024-11-25",
-          "wheel": 298560.0,
+          "wheel": 301077.0,
           "bh": 306761.0
         },
         {
           "date": "2024-11-29",
-          "wheel": 300523.0,
+          "wheel": 303057.0,
           "bh": 308680.0
         },
         {
           "date": "2024-12-04",
-          "wheel": 310403.0,
+          "wheel": 313020.0,
           "bh": 318819.0
         },
         {
           "date": "2024-12-09",
-          "wheel": 311959.0,
+          "wheel": 314589.0,
           "bh": 320647.0
         },
         {
           "date": "2024-12-12",
-          "wheel": 329738.0,
+          "wheel": 332518.0,
           "bh": 350576.0
         },
         {
           "date": "2024-12-17",
-          "wheel": 334162.0,
+          "wheel": 336979.0,
           "bh": 356895.0
         },
         {
           "date": "2024-12-20",
-          "wheel": 334871.0,
+          "wheel": 336555.0,
           "bh": 349363.0
         },
         {
           "date": "2024-12-26",
-          "wheel": 342527.0,
+          "wheel": 343045.0,
           "bh": 356858.0
         },
         {
           "date": "2024-12-31",
-          "wheel": 331491.0,
+          "wheel": 339607.0,
           "bh": 344800.0
         },
         {
           "date": "2025-01-06",
-          "wheel": 343372.0,
+          "wheel": 348216.0,
           "bh": 358415.0
         },
         {
           "date": "2025-01-10",
-          "wheel": 336389.0,
+          "wheel": 348246.0,
           "bh": 349743.0
         },
         {
           "date": "2025-01-15",
-          "wheel": 343122.0,
+          "wheel": 353938.0,
           "bh": 356641.0
         },
         {
           "date": "2025-01-21",
-          "wheel": 347943.0,
+          "wheel": 357495.0,
           "bh": 361439.0
         },
         {
           "date": "2025-01-24",
-          "wheel": 352005.0,
+          "wheel": 360495.0,
           "bh": 365549.0
         },
         {
           "date": "2025-01-29",
-          "wheel": 344025.0,
+          "wheel": 355318.0,
           "bh": 357003.0
         },
         {
           "date": "2025-02-03",
-          "wheel": 353551.0,
+          "wheel": 368532.0,
           "bh": 366889.0
         },
         {
           "date": "2025-02-06",
-          "wheel": 334321.0,
+          "wheel": 353934.0,
           "bh": 349996.0
         },
         {
           "date": "2025-02-11",
-          "wheel": 326464.0,
+          "wheel": 342477.0,
           "bh": 338699.0
         },
         {
           "date": "2025-02-14",
-          "wheel": 326831.0,
+          "wheel": 339071.0,
           "bh": 338336.0
         },
         {
           "date": "2025-02-20",
-          "wheel": 326852.0,
+          "wheel": 340924.0,
           "bh": 337920.0
         },
         {
           "date": "2025-02-25",
-          "wheel": 311288.0,
+          "wheel": 325829.0,
           "bh": 321136.0
         },
         {
           "date": "2025-02-28",
-          "wheel": 303146.0,
+          "wheel": 313920.0,
           "bh": 311812.0
         },
         {
           "date": "2025-03-05",
-          "wheel": 308105.0,
+          "wheel": 318556.0,
           "bh": 316827.0
         },
         {
           "date": "2025-03-10",
-          "wheel": 297854.0,
+          "wheel": 312366.0,
           "bh": 303827.0
         },
         {
           "date": "2025-03-13",
-          "wheel": 292657.0,
+          "wheel": 307030.0,
           "bh": 298251.0
         },
         {
           "date": "2025-03-18",
-          "wheel": 289073.0,
+          "wheel": 305990.0,
           "bh": 294521.0
         },
         {
           "date": "2025-03-21",
-          "wheel": 293371.0,
+          "wheel": 311770.0,
           "bh": 301003.0
         },
         {
           "date": "2025-03-26",
-          "wheel": 295308.0,
+          "wheel": 315118.0,
           "bh": 302614.0
         },
         {
           "date": "2025-03-31",
-          "wheel": 280454.0,
+          "wheel": 295890.0,
           "bh": 282861.0
         },
         {
           "date": "2025-04-03",
-          "wheel": 274085.0,
+          "wheel": 290525.0,
           "bh": 276343.0
         },
         {
           "date": "2025-04-08",
-          "wheel": 268758.0,
+          "wheel": 281729.0,
           "bh": 265390.0
         },
         {
           "date": "2025-04-11",
-          "wheel": 278479.0,
+          "wheel": 299644.0,
           "bh": 288601.0
         },
         {
           "date": "2025-04-16",
-          "wheel": 280231.0,
+          "wheel": 298378.0,
           "bh": 281540.0
         },
         {
           "date": "2025-04-22",
-          "wheel": 285410.0,
+          "wheel": 296304.0,
           "bh": 278643.0
         },
         {
           "date": "2025-04-25",
-          "wheel": 303862.0,
+          "wheel": 315461.0,
           "bh": 296658.0
         },
         {
           "date": "2025-04-30",
-          "wheel": 292160.0,
+          "wheel": 303312.0,
           "bh": 291299.0
         },
         {
           "date": "2025-05-05",
-          "wheel": 300956.0,
+          "wheel": 312444.0,
           "bh": 300641.0
         },
         {
           "date": "2025-05-08",
-          "wheel": 290012.0,
+          "wheel": 301082.0,
           "bh": 281992.0
         },
         {
           "date": "2025-05-13",
-          "wheel": 300057.0,
+          "wheel": 311511.0,
           "bh": 291299.0
         },
         {
           "date": "2025-05-16",
-          "wheel": 312616.0,
+          "wheel": 324549.0,
           "bh": 303139.0
         },
         {
           "date": "2025-05-21",
-          "wheel": 318086.0,
+          "wheel": 330227.0,
           "bh": 307901.0
         },
         {
           "date": "2025-05-27",
-          "wheel": 326008.0,
+          "wheel": 338452.0,
           "bh": 314999.0
         },
         {
           "date": "2025-05-30",
-          "wheel": 323020.0,
+          "wheel": 335350.0,
           "bh": 312953.0
         },
         {
           "date": "2025-06-04",
-          "wheel": 317598.0,
+          "wheel": 329721.0,
           "bh": 306688.0
         },
         {
           "date": "2025-06-09",
-          "wheel": 333303.0,
+          "wheel": 346026.0,
           "bh": 321607.0
         },
         {
           "date": "2025-06-12",
-          "wheel": 332083.0,
+          "wheel": 344759.0,
           "bh": 320412.0
         },
         {
           "date": "2025-06-17",
-          "wheel": 333129.0,
+          "wheel": 345845.0,
           "bh": 320883.0
         },
         {
           "date": "2025-06-23",
-          "wheel": 312668.0,
+          "wheel": 324603.0,
           "bh": 300568.0
         },
         {
           "date": "2025-06-26",
-          "wheel": 328527.0,
+          "wheel": 341067.0,
           "bh": 315813.0
         },
         {
           "date": "2025-07-01",
-          "wheel": 333254.0,
+          "wheel": 345974.0,
           "bh": 320303.0
         },
         {
           "date": "2025-07-07",
-          "wheel": 334724.0,
+          "wheel": 347501.0,
           "bh": 321480.0
         },
         {
           "date": "2025-07-10",
-          "wheel": 336887.0,
+          "wheel": 349746.0,
           "bh": 323544.0
         },
         {
           "date": "2025-07-15",
-          "wheel": 345182.0,
+          "wheel": 358358.0,
           "bh": 331511.0
         },
         {
           "date": "2025-07-18",
-          "wheel": 350536.0,
+          "wheel": 363916.0,
           "bh": 336653.0
         },
         {
           "date": "2025-07-23",
-          "wheel": 361036.0,
+          "wheel": 374817.0,
           "bh": 346737.0
         },
         {
           "date": "2025-07-28",
-          "wheel": 364637.0,
+          "wheel": 378556.0,
           "bh": 350196.0
         },
         {
           "date": "2025-07-31",
-          "wheel": 363581.0,
+          "wheel": 377460.0,
           "bh": 349182.0
         },
         {
           "date": "2025-08-05",
-          "wheel": 369180.0,
+          "wheel": 383272.0,
           "bh": 353636.0
         },
         {
           "date": "2025-08-08",
-          "wheel": 380884.0,
+          "wheel": 395423.0,
           "bh": 365893.0
         },
         {
           "date": "2025-08-13",
-          "wheel": 383708.0,
+          "wheel": 398355.0,
           "bh": 367595.0
         },
         {
           "date": "2025-08-18",
-          "wheel": 388997.0,
+          "wheel": 403846.0,
           "bh": 369876.0
         },
         {
           "date": "2025-08-21",
-          "wheel": 382263.0,
+          "wheel": 396855.0,
           "bh": 363231.0
         },
         {
           "date": "2025-08-26",
-          "wheel": 396185.0,
+          "wheel": 411308.0,
           "bh": 376503.0
         },
         {
           "date": "2025-08-29",
-          "wheel": 406896.0,
+          "wheel": 422427.0,
           "bh": 386606.0
         },
         {
           "date": "2025-09-04",
-          "wheel": 442020.0,
+          "wheel": 458892.0,
           "bh": 421241.0
         },
         {
           "date": "2025-09-09",
-          "wheel": 455526.0,
+          "wheel": 472914.0,
           "bh": 434422.0
         },
         {
           "date": "2025-09-12",
-          "wheel": 458987.0,
+          "wheel": 476507.0,
           "bh": 437029.0
         },
         {
           "date": "2025-09-17",
-          "wheel": 475368.0,
+          "wheel": 493513.0,
           "bh": 452365.0
         },
         {
           "date": "2025-09-22",
-          "wheel": 482270.0,
+          "wheel": 500679.0,
           "bh": 457851.0
         },
         {
           "date": "2025-09-25",
-          "wheel": 470726.0,
+          "wheel": 488694.0,
           "bh": 446426.0
         },
         {
           "date": "2025-09-30",
-          "wheel": 465050.0,
+          "wheel": 482801.0,
           "bh": 440958.0
         },
         {
           "date": "2025-10-03",
-          "wheel": 472245.0,
+          "wheel": 490271.0,
           "bh": 446209.0
         },
         {
           "date": "2025-10-08",
-          "wheel": 470946.0,
+          "wheel": 488923.0,
           "bh": 444416.0
         },
         {
           "date": "2025-10-13",
-          "wheel": 469654.0,
+          "wheel": 487581.0,
           "bh": 442932.0
         },
         {
           "date": "2025-10-16",
-          "wheel": 483557.0,
+          "wheel": 502015.0,
           "bh": 456040.0
         },
         {
           "date": "2025-10-21",
-          "wheel": 482521.0,
+          "wheel": 500939.0,
           "bh": 455062.0
         },
         {
           "date": "2025-10-24",
-          "wheel": 500126.0,
+          "wheel": 519216.0,
           "bh": 471665.0
         },
         {
           "date": "2025-10-29",
-          "wheel": 528270.0,
+          "wheel": 548434.0,
           "bh": 498208.0
         },
         {
           "date": "2025-11-03",
-          "wheel": 548859.0,
+          "wheel": 569810.0,
           "bh": 514412.0
         },
         {
           "date": "2025-11-06",
-          "wheel": 551730.0,
+          "wheel": 572790.0,
           "bh": 516621.0
         },
         {
           "date": "2025-11-11",
-          "wheel": 564472.0,
+          "wheel": 586018.0,
           "bh": 528208.0
         },
         {
           "date": "2025-11-14",
-          "wheel": 536309.0,
+          "wheel": 556781.0,
           "bh": 501485.0
         },
         {
           "date": "2025-11-19",
-          "wheel": 567122.0,
+          "wheel": 588770.0,
           "bh": 530471.0
         },
         {
           "date": "2025-11-24",
-          "wheel": 598474.0,
+          "wheel": 621318.0,
           "bh": 576604.0
         },
         {
           "date": "2025-11-28",
-          "wheel": 602140.0,
+          "wheel": 623278.0,
           "bh": 579592.0
         },
         {
           "date": "2025-12-03",
-          "wheel": 604621.0,
+          "wheel": 630301.0,
           "bh": 580497.0
         },
         {
           "date": "2025-12-08",
-          "wheel": 593937.0,
+          "wheel": 628578.0,
           "bh": 569326.0
         },
         {
           "date": "2025-12-11",
-          "wheel": 592540.0,
+          "wheel": 631821.0,
           "bh": 567968.0
         },
         {
           "date": "2025-12-16",
-          "wheel": 581263.0,
+          "wheel": 620862.0,
           "bh": 557159.0
         },
         {
           "date": "2025-12-19",
-          "wheel": 582925.0,
+          "wheel": 622637.0,
           "bh": 558752.0
         },
         {
           "date": "2025-12-24",
-          "wheel": 596084.0,
+          "wheel": 636692.0,
           "bh": 571535.0
         },
         {
           "date": "2025-12-30",
-          "wheel": 594295.0,
+          "wheel": 634782.0,
           "bh": 569507.0
         },
         {
           "date": "2026-01-05",
-          "wheel": 600757.0,
+          "wheel": 641684.0,
           "bh": 574522.0
         },
         {
           "date": "2026-01-08",
-          "wheel": 615550.0,
+          "wheel": 657485.0,
           "bh": 590256.0
         },
         {
           "date": "2026-01-13",
-          "wheel": 631708.0,
+          "wheel": 674744.0,
           "bh": 609122.0
         },
         {
           "date": "2026-01-16",
-          "wheel": 626668.0,
+          "wheel": 669360.0,
           "bh": 598095.0
         },
         {
           "date": "2026-01-22",
-          "wheel": 627616.0,
+          "wheel": 670373.0,
           "bh": 599001.0
         },
         {
           "date": "2026-01-27",
-          "wheel": 635508.0,
+          "wheel": 678802.0,
           "bh": 606532.0
         },
         {
           "date": "2026-01-30",
-          "wheel": 642205.0,
+          "wheel": 685955.0,
           "bh": 612924.0
         },
         {
           "date": "2026-02-04",
-          "wheel": 632359.0,
+          "wheel": 675439.0,
           "bh": 603527.0
         },
         {
           "date": "2026-02-09",
-          "wheel": 618927.0,
+          "wheel": 661092.0,
           "bh": 587341.0
         },
         {
           "date": "2026-02-12",
-          "wheel": 593333.0,
+          "wheel": 633754.0,
           "bh": 560128.0
         },
         {
           "date": "2026-02-18",
-          "wheel": 583040.0,
+          "wheel": 622760.0,
           "bh": 550297.0
         },
         {
           "date": "2026-02-23",
-          "wheel": 601355.0,
+          "wheel": 642323.0,
           "bh": 564329.0
         },
         {
           "date": "2026-02-26",
-          "wheel": 594749.0,
+          "wheel": 635266.0,
           "bh": 556109.0
         },
         {
           "date": "2026-03-03",
-          "wheel": 588611.0,
+          "wheel": 628710.0,
           "bh": 549609.0
         },
         {
           "date": "2026-03-06",
-          "wheel": 581285.0,
+          "wheel": 620885.0,
           "bh": 540085.0
         },
         {
           "date": "2026-03-11",
-          "wheel": 596356.0,
+          "wheel": 636983.0,
           "bh": 558408.0
         },
         {
           "date": "2026-03-16",
-          "wheel": 594708.0,
+          "wheel": 635223.0,
           "bh": 551166.0
         },
         {
           "date": "2026-03-19",
-          "wheel": 598942.0,
+          "wheel": 639746.0,
           "bh": 553538.0
         },
         {
           "date": "2026-03-24",
-          "wheel": 571280.0,
+          "wheel": 610199.0,
           "bh": 523610.0
         },
         {
           "date": "2026-03-27",
-          "wheel": 541265.0,
+          "wheel": 578139.0,
           "bh": 495655.0
         },
         {
           "date": "2026-04-01",
-          "wheel": 582872.0,
+          "wheel": 622581.0,
           "bh": 533930.0
         },
         {
           "date": "2026-04-07",
-          "wheel": 600918.0,
+          "wheel": 641856.0,
           "bh": 550279.0
         },
         {
           "date": "2026-04-10",
-          "wheel": 623091.0,
+          "wheel": 665540.0,
           "bh": 571625.0
         },
         {
           "date": "2026-04-15",
-          "wheel": 656257.0,
+          "wheel": 700965.0,
           "bh": 605573.0
         },
         {
           "date": "2026-04-20",
-          "wheel": 661809.0,
+          "wheel": 706895.0,
           "bh": 607257.0
         },
         {
           "date": "2026-04-23",
-          "wheel": 668367.0,
+          "wheel": 713899.0,
           "bh": 611511.0
         },
         {
           "date": "2026-04-28",
-          "wheel": 687823.0,
+          "wheel": 734681.0,
           "bh": 629164.0
         },
         {
           "date": "2026-05-01",
-          "wheel": 756302.0,
+          "wheel": 807825.0,
           "bh": 693837.0
         },
         {
           "date": "2026-05-06",
-          "wheel": 779764.0,
+          "wheel": 832886.0,
           "bh": 715419.0
         },
         {
           "date": "2026-05-11",
-          "wheel": 765899.0,
+          "wheel": 818076.0,
           "bh": 700264.0
         },
         {
           "date": "2026-05-14",
-          "wheel": 786675.0,
+          "wheel": 840268.0,
           "bh": 719094.0
         },
         {
           "date": "2026-05-19",
-          "wheel": 762396.0,
+          "wheel": 814335.0,
           "bh": 696879.0
         },
         {
           "date": "2026-05-22",
-          "wheel": 752098.0,
+          "wheel": 803335.0,
           "bh": 686884.0
         },
         {
           "date": "2026-05-28",
-          "wheel": 765588.0,
+          "wheel": 817744.0,
           "bh": 699087.0
         },
         {
           "date": "2026-06-02",
-          "wheel": 710606.0,
+          "wheel": 759016.0,
           "bh": 648881.0
         },
         {
           "date": "2026-06-05",
-          "wheel": 725606.0,
+          "wheel": 775038.0,
           "bh": 662225.0
         },
         {
           "date": "2026-06-10",
-          "wheel": 704618.0,
+          "wheel": 752620.0,
           "bh": 639702.0
         },
         {
           "date": "2026-06-15",
-          "wheel": 732274.0,
+          "wheel": 782161.0,
           "bh": 664669.0
         },
         {
           "date": "2026-06-18",
-          "wheel": 733263.0,
+          "wheel": 783216.0,
           "bh": 665303.0
         },
         {
           "date": "2026-06-24",
-          "wheel": 689941.0,
+          "wheel": 736944.0,
           "bh": 624710.0
         },
         {
           "date": "2026-06-29",
-          "wheel": 702725.0,
+          "wheel": 750599.0,
           "bh": 636008.0
         },
         {
           "date": "2026-07-02",
-          "wheel": 715110.0,
+          "wheel": 763827.0,
           "bh": 644880.0
         },
         {
           "date": "2026-07-08",
-          "wheel": 721098.0,
+          "wheel": 770223.0,
           "bh": 649460.0
         },
         {
           "date": "2026-07-13",
-          "wheel": 704936.0,
+          "wheel": 752960.0,
           "bh": 634904.0
         },
         {
           "date": "2026-07-16",
-          "wheel": 711248.0,
+          "wheel": 759702.0,
           "bh": 640589.0
         },
         {
           "date": "2026-07-21",
-          "wheel": 695930.0,
+          "wheel": 743340.0,
           "bh": 626792.0
         },
         {
           "date": "2026-07-24",
-          "wheel": 641452.0,
+          "wheel": 685151.0,
           "bh": 577727.0
         },
         {
           "date": "2026-07-29",
-          "wheel": 669026.0,
+          "wheel": 714604.0,
           "bh": 607908.0
         },
         {
           "date": "2026-08-03",
-          "wheel": 705016.0,
+          "wheel": 753045.0,
           "bh": 674374.0
         },
         {
           "date": "2026-08-06",
-          "wheel": 696301.0,
+          "wheel": 743736.0,
           "bh": 645676.0
         },
         {
           "date": "2026-08-11",
-          "wheel": 688797.0,
+          "wheel": 735722.0,
           "bh": 621017.0
         },
         {
           "date": "2026-08-14",
-          "wheel": 687451.0,
+          "wheel": 734284.0,
           "bh": 621995.0
         },
         {
           "date": "2026-08-19",
-          "wheel": 688859.0,
+          "wheel": 735788.0,
           "bh": 618663.0
         },
         {
           "date": "2026-08-24",
-          "wheel": 698864.0,
+          "wheel": 746474.0,
           "bh": 623896.0
         },
         {
           "date": "2026-08-27",
-          "wheel": 685559.0,
+          "wheel": 732263.0,
           "bh": 611439.0
         },
         {
           "date": "2026-09-01",
-          "wheel": 677247.0,
+          "wheel": 723385.0,
           "bh": 601155.0
         },
         {
           "date": "2026-09-04",
-          "wheel": 684143.0,
+          "wheel": 730751.0,
           "bh": 607094.0
         },
         {
           "date": "2026-09-10",
-          "wheel": 674176.0,
+          "wheel": 720105.0,
           "bh": 598186.0
         },
         {
           "date": "2026-09-15",
-          "wheel": 697642.0,
+          "wheel": 745169.0,
           "bh": 618174.0
         },
         {
           "date": "2026-09-18",
-          "wheel": 702812.0,
+          "wheel": 750692.0,
           "bh": 623570.0
         },
         {
           "date": "2026-09-23",
-          "wheel": 691837.0,
+          "wheel": 738969.0,
           "bh": 606496.0
         },
         {
           "date": "2026-09-28",
-          "wheel": 703702.0,
+          "wheel": 751642.0,
           "bh": 614064.0
         },
         {
           "date": "2026-10-01",
-          "wheel": 697292.0,
+          "wheel": 744795.0,
           "bh": 606406.0
         },
         {
           "date": "2026-10-06",
-          "wheel": 717448.0,
+          "wheel": 766325.0,
           "bh": 623896.0
         },
         {
           "date": "2026-10-09",
-          "wheel": 726739.0,
+          "wheel": 776249.0,
           "bh": 629816.0
         },
         {
           "date": "2026-10-14",
-          "wheel": 719859.0,
+          "wheel": 768899.0,
           "bh": 622194.0
         },
         {
           "date": "2026-10-19",
-          "wheel": 712781.0,
+          "wheel": 761340.0,
           "bh": 615875.0
         },
         {
           "date": "2026-10-22",
-          "wheel": 672132.0,
+          "wheel": 717921.0,
           "bh": 580750.0
         },
         {
           "date": "2026-10-27",
-          "wheel": 663897.0,
+          "wheel": 709125.0,
           "bh": 573635.0
         },
         {
           "date": "2026-10-30",
-          "wheel": 582992.0,
+          "wheel": 622709.0,
           "bh": 503730.0
         },
         {
           "date": "2026-11-04",
-          "wheel": 602018.0,
+          "wheel": 643031.0,
           "bh": 520169.0
         },
         {
           "date": "2026-11-09",
-          "wheel": 594198.0,
+          "wheel": 634678.0,
           "bh": 517834.0
         },
         {
           "date": "2026-11-12",
-          "wheel": 607146.0,
+          "wheel": 648508.0,
           "bh": 534744.0
         },
         {
           "date": "2026-11-17",
-          "wheel": 590758.0,
+          "wheel": 631004.0,
           "bh": 502607.0
         },
         {
           "date": "2026-11-20",
-          "wheel": 564135.0,
+          "wheel": 602567.0,
           "bh": 477984.0
         },
         {
           "date": "2026-11-25",
-          "wheel": 579000.0,
+          "wheel": 618445.0,
           "bh": 490621.0
         },
         {
           "date": "2026-12-01",
-          "wheel": 623174.0,
+          "wheel": 665628.0,
           "bh": 537008.0
         },
         {
           "date": "2026-12-04",
-          "wheel": 607021.0,
+          "wheel": 648375.0,
           "bh": 510121.0
         },
         {
           "date": "2026-12-09",
-          "wheel": 606979.0,
+          "wheel": 648330.0,
           "bh": 504400.0
         },
         {
           "date": "2026-12-14",
-          "wheel": 581539.0,
+          "wheel": 621157.0,
           "bh": 476246.0
         }
       ],
@@ -3749,31 +3889,31 @@
         "prob_up_pct": 57.3
       },
       "rules": {
-        "thesis": "Forensic-upgraded Option B + 1-Tranche Full Block + R1 Low-Vol Guard beats Buy & Hold across all 3 horizons with EVERY active regime net positive: Real 2.8Y (35.5% vs 26.1% B&H, 6.7% R1 asgn), Cal 5Y (28.7% vs 20.7%, 1.04 Sharpe), and Cal 10Y (25.0% vs 21.1%, 4.8% R1 asgn). Pausing R1 calls when HV20 < 20% avoids low-vol squeezes; R2 NoCall eliminates -30.7% underpriced pullbacks; R3 25\u0394 + Flush/Surge guards eliminate V-bottom whipsaws.",
+        "thesis": "Forensic-upgraded Option B + 1-Tranche Full Block + R1 Low-Vol Guard + 5-DTE 45\u0394 Put beats Buy & Hold across all 3 horizons: Real 2.8Y (38.8% vs 26.1% B&H, 1.32 Sharpe), Cal 5Y (29.3% vs 20.7%, 1.09 Sharpe, -33.0% DD), and Cal 10Y (27.9% vs 21.1%, 1.07 Sharpe). Because calls only assign on extreme blow-offs, selling slightly-OTM 5-DTE 45\u0394 puts harvests rich front-week put skew and re-enters on pullbacks.",
         "regime_table": [
           {
             "regime": "R1 \u00b7 Super Bull",
             "condition": "Spot > EMA10 AND EMA10 > EMA30",
             "call_delta": "10\u0394 (Skip if HV20 < 20%)",
-            "cash_action": "Instant Buy Shares"
+            "cash_action": "5-DTE 45\u0394 Put"
           },
           {
             "regime": "R2 \u00b7 Pullback Bull",
             "condition": "Spot > EMA30 (not R1)",
             "call_delta": "0\u0394 (NoCall \u2014 Uncapped)",
-            "cash_action": "Instant Buy Shares"
+            "cash_action": "5-DTE 45\u0394 Put"
           },
           {
             "regime": "R3 \u00b7 Correction",
             "condition": "Spot > EMA200 (not R1/R2)",
             "call_delta": "25\u0394 (Skip if 5D Ret \u2264 -6% or \u2265 +3%)",
-            "cash_action": "Instant Buy Shares"
+            "cash_action": "5-DTE 45\u0394 Put"
           },
           {
             "regime": "R4 \u00b7 Macro Bear",
             "condition": "Spot \u2264 EMA200",
             "call_delta": "40\u0394 (Skip if 5D Ret \u2264 -6%)",
-            "cash_action": "Instant Buy Shares"
+            "cash_action": "5-DTE 45\u0394 Put"
           }
         ],
         "blackout": "0\u201314 calendar days before earnings (incl. T0; resume Day +1) + R1 Low-Vol Guard (HV20 < 20%) + R3\u2013R4 Flush Guard (5D Ret \u2264 -6%) + R3 Surge Guard (5D Ret \u2265 +3%).",
@@ -3822,7 +3962,7 @@
             "ask": 5.1,
             "mid": 4.97,
             "delta": 0.54,
-            "iv_pct": 52.6,
+            "iv_pct": 52.4,
             "ann_yield_pct": 239.7,
             "source": "ALPACA"
           }
@@ -3839,7 +3979,7 @@
             "ask": 2.87,
             "mid": 2.87,
             "delta": 0.22,
-            "iv_pct": 33.6,
+            "iv_pct": 33.7,
             "ann_yield_pct": 17.4,
             "source": "ALPACA"
           }
@@ -8275,7 +8415,7 @@
             "ask": 5.0,
             "mid": 4.97,
             "delta": 0.59,
-            "iv_pct": 90.5,
+            "iv_pct": 90.9,
             "ann_yield_pct": 496.1,
             "source": "ALPACA"
           }
@@ -8292,7 +8432,7 @@
             "ask": 5.4,
             "mid": 5.38,
             "delta": 0.41,
-            "iv_pct": 59.5,
+            "iv_pct": 59.4,
             "ann_yield_pct": 68.6,
             "source": "ALPACA"
           }
@@ -12762,7 +12902,7 @@
             "ask": 7.0,
             "mid": 6.85,
             "delta": 0.49,
-            "iv_pct": 52.1,
+            "iv_pct": 52.9,
             "ann_yield_pct": 197.3,
             "source": "ALPACA"
           }

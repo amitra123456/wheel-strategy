@@ -104,3 +104,12 @@ Evaluate daily at market close (or live during trading hours) using `Spot`, `EMA
   - **Real 2.8Y (`2024–2026`):** `33.52%` → **`35.52%` CAGR** (`+2.00%`, R1 P&L `-$9.5K → +$8.8K`, `6.7%` R1 assign)
   - **Cal 5Y (`2021–2026`):** `26.81%` → **`28.72%` CAGR** (`+1.91%`, `1.04` Sharpe)
   - **Cal 10Y (`2017–2026`):** `23.90%` → **`24.96%` CAGR** (`+1.06%`, R1 P&L `-$40.4K → +$95.9K`, `4.8%` R1 assign)
+
+---
+
+## Cash Re-Entry Upgrade: 5-DTE `45Δ` Put (2026-12-15)
+- **Change:** Switched Cash Re-Entry from `Instant Buy Shares` → **`5-DTE 45Δ Put (All Regimes)`** on top of Option B + 1-Tranche + R1 `HV20 ≥ 20%` Guard.
+- **Verified 3-Horizon Lift:**
+  - **Real 2.8Y (`2024–2026`):** `35.52%` → **`38.77%` CAGR** (`+3.25%`, **`1.32` Sharpe**, `+$39.6K` lift)
+  - **Cal 5Y (`2021–2026`):** `28.72%` → **`29.26%` CAGR** (`+0.54%`, `1.09` Sharpe, `-33.0%` vs `-36.9%` DD)
+  - **Cal 10Y (`2017–2026`):** `24.96%` → **`27.90%` CAGR** (`+2.94%`, `1.07` Sharpe, `+$592K` 10Y lift)
