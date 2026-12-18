@@ -299,9 +299,14 @@ def _pick_live_option(tk, sym: str, spot: float, hv20: float, opt_type: str, tar
     """Fetches the live target option strike/expiry/mid/delta from Alpaca (YF fallback)."""
     today = pd.Timestamp.now().normalize()
     exps = list(tk.options or [])
-    # Prefer Friday expirations (weekday == 4) so live recommendations never pick mid-week calls
-    fri_exps = [e for e in exps if pd.Timestamp(e).weekday() == 4]
-    use_exps = fri_exps if fri_exps else exps
+    # Prefer Friday expirations, plus holiday-shifted Thursday weeklies (e.g. Dec 31 when Jan 1 is a market holiday, Good Friday)
+    exp_set = set(exps)
+    wk_exps = [
+        e for e in exps
+        if pd.Timestamp(e).weekday() == 4
+        or (pd.Timestamp(e).weekday() == 3 and (pd.Timestamp(e) + pd.Timedelta(days=1)).strftime("%Y-%m-%d") not in exp_set)
+    ]
+    use_exps = wk_exps if wk_exps else exps
     exp_days = [(e, (pd.Timestamp(e) - today).days) for e in use_exps if (pd.Timestamp(e) - today).days >= min_days]
     if not exp_days:
         return None
