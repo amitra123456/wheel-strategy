@@ -2,27 +2,27 @@
   "schema_version": "2.0",
   "strategy_id": "wheel-strategy",
   "repo": "https://github.com/amitra123456/wheel-strategy",
-  "generated_at_utc": "2026-12-29T03:49:36Z",
+  "generated_at_utc": "2026-12-29T21:11:10Z",
   "ticker_count": 6,
   "tickers": [
     {
       "symbol": "GOOG",
       "name": "Alphabet Inc.",
       "sector": "Communication Services (XLC)",
-      "spot": 285.76,
-      "day_chg_pct": -0.71,
-      "hv20_pct": 40.4,
+      "spot": 281.75,
+      "day_chg_pct": -1.42,
+      "hv20_pct": 31.7,
       "ma_engine": "EMA(10/30/200)",
       "ma_levels": {
-        "EMA10": 281.34,
-        "EMA30": 282.95,
-        "EMA200": 312.31
+        "EMA10": 281.42,
+        "EMA30": 282.87,
+        "EMA200": 312.01
       },
-      "regime": 2,
-      "regime_label": "Regime 2: Pullback Bull",
-      "regime_reason": "Spot ($285.76) > EMA30 ($282.95) but \u2264 EMA10 ($281.34)",
-      "active_call_delta": 0.0,
-      "active_call_label": "NoCall (0\u0394)",
+      "regime": 4,
+      "regime_label": "Regime 4: Macro Bear",
+      "regime_reason": "Spot ($281.75) \u2264 EMA200 ($312.01)",
+      "active_call_delta": 0.4,
+      "active_call_label": "40\u0394 Call (10 DTE)",
       "cash_reentry_rule": "All Regimes: 5-DTE 45\u0394 Put",
       "cadence": "Full 100% Block (10-DTE Friday Rolls, R2 NoCall)",
       "active_tranche": "Full Block",
@@ -35,28 +35,39 @@
       "directives": {
         "if_in_cash": {
           "action": "SELL_PUT",
-          "headline": "Sell GOOG $285.00 Put \u00b7 Exp 2027-01-08 (10d) @ $5.40 Mid",
+          "headline": "Sell GOOG $280.00 Put \u00b7 Exp 2027-01-08 (10d) @ $4.38 Mid",
           "detail": "Target 45\u0394 5-DTE Put (All Regimes: 5-DTE 45\u0394 Put)",
           "target_delta_label": "45\u0394",
           "option": {
-            "strike": 285.0,
+            "strike": 280.0,
             "expiry": "2027-01-08",
             "dte": 10,
-            "bid": 5.1,
-            "ask": 5.7,
-            "mid": 5.4,
-            "delta": 0.46,
-            "iv_pct": 30.7,
-            "ann_yield_pct": 69.2,
+            "bid": 4.2,
+            "ask": 4.55,
+            "mid": 4.38,
+            "delta": 0.43,
+            "iv_pct": 27.7,
+            "ann_yield_pct": 57.0,
             "source": "YFINANCE"
           }
         },
         "if_in_shares": {
-          "action": "NO_CALL",
-          "headline": "HOLD UNCAPPED (0\u0394 No Call) \u2014 Regime 2",
-          "detail": "Strategy pauses calls in Regime 2 to capture full upside.",
-          "target_delta_label": "0\u0394 (No Call)",
-          "option": null
+          "action": "SELL_CALL",
+          "headline": "Sell GOOG $287.50 Call \u00b7 Exp 2027-01-15 (17d) @ $5.25 Mid",
+          "detail": "Target 40\u0394 10-DTE Call \u00b7 Full 100% Block",
+          "target_delta_label": "40\u0394",
+          "option": {
+            "strike": 287.5,
+            "expiry": "2027-01-15",
+            "dte": 17,
+            "bid": 5.05,
+            "ask": 5.45,
+            "mid": 5.25,
+            "delta": 0.41,
+            "iv_pct": 31.7,
+            "ann_yield_pct": 40.0,
+            "source": "YFINANCE"
+          }
         }
       },
       "positions": {
@@ -65,12 +76,12 @@
         "stock": {
           "shares": 2724.82,
           "avg_cost": 320.0,
-          "spot": 285.76,
-          "market_value": 778645.18,
-          "pnl_usd": -93297.89,
-          "pnl_pct": -10.7,
+          "spot": 281.75,
+          "market_value": 767718.62,
+          "pnl_usd": -104224.45,
+          "pnl_pct": -11.95,
           "bh_shares": 1810.54,
-          "bh_market_value": 517381.24
+          "bh_market_value": 510120.94
         },
         "option": {
           "type": "CALL",
@@ -80,14 +91,14 @@
           "contracts": 26,
           "entry_date": "2026-12-18",
           "entry_px": 7.51,
-          "mark_px": 4.56,
-          "pnl_usd": 7680.37,
-          "pnl_pct": 39.3,
+          "mark_px": 1.45,
+          "pnl_usd": 15760.3,
+          "pnl_pct": 80.7,
           "source": "BS_FALLBACK"
         },
-        "total_equity": 766230.87,
-        "total_pnl_usd": 516230.87,
-        "total_pnl_pct": 206.49,
+        "total_equity": 763772.13,
+        "total_pnl_usd": 513772.13,
+        "total_pnl_pct": 205.51,
         "total_premium_collected": 285097.0,
         "alpaca_matched": 0,
         "total_closed_trades": 60
@@ -2871,14 +2882,14 @@
       "equity_metrics": {
         "window": "Real Alpaca (2024\u20132026)",
         "init_cash": 250000.0,
-        "wheel_final": 766231.0,
-        "bh_final": 517381.0,
-        "wheel_cagr_pct": 48.9,
-        "bh_cagr_pct": 29.5,
+        "wheel_final": 763772.0,
+        "bh_final": 510121.0,
+        "wheel_cagr_pct": 48.64,
+        "bh_cagr_pct": 28.81,
         "wheel_dd_pct": -26.67,
         "bh_dd_pct": -35.11,
-        "wheel_sharpe": 1.57,
-        "share_mult": 1.481
+        "wheel_sharpe": 1.56,
+        "share_mult": 1.497
       },
       "equity_curve": [
         {
@@ -4065,6 +4076,11 @@
           "date": "2026-12-28",
           "wheel": 766231.0,
           "bh": 517381.0
+        },
+        {
+          "date": "2026-12-29",
+          "wheel": 763772.0,
+          "bh": 510121.0
         }
       ],
       "forecast_summary": {
@@ -4116,19 +4132,19 @@
       "symbol": "AMZN",
       "name": "Amazon.com, Inc.",
       "sector": "Consumer Discretionary (XLY)",
-      "spot": 274.04,
-      "day_chg_pct": 0.08,
-      "hv20_pct": 24.1,
+      "spot": 273.99,
+      "day_chg_pct": 0.02,
+      "hv20_pct": 23.5,
       "ma_engine": "EMA(10/50/150) + SMA(180)",
       "ma_levels": {
-        "EMA10": 267.01,
-        "EMA50": 259.18,
-        "EMA150": 253.38,
-        "SMA180": 255.55
+        "EMA10": 268.28,
+        "EMA50": 259.76,
+        "EMA150": 253.66,
+        "SMA180": 255.73
       },
       "regime": 1,
       "regime_label": "Regime 1: Super Bull",
-      "regime_reason": "Spot ($274.04) > EMA10 ($267.01) AND EMA10 > EMA50 ($259.18)",
+      "regime_reason": "Spot ($273.99) > EMA10 ($268.28) AND EMA10 > EMA50 ($259.76)",
       "active_call_delta": 0.2,
       "active_call_label": "20\u0394 Call (10 DTE)",
       "cash_reentry_rule": "All Regimes: 5-DTE 50\u0394 ATM Put",
@@ -4143,37 +4159,37 @@
       "directives": {
         "if_in_cash": {
           "action": "SELL_PUT",
-          "headline": "Sell AMZN $275.00 Put \u00b7 Exp 2027-01-08 (10d) @ $5.25 Mid",
+          "headline": "Sell AMZN $275.00 Put \u00b7 Exp 2027-01-08 (10d) @ $5.03 Mid",
           "detail": "Target 50\u0394 5-DTE Put (All Regimes: 5-DTE 50\u0394 ATM Put)",
           "target_delta_label": "50\u0394",
           "option": {
             "strike": 275.0,
             "expiry": "2027-01-08",
             "dte": 10,
-            "bid": 5.15,
-            "ask": 5.35,
-            "mid": 5.25,
-            "delta": 0.51,
-            "iv_pct": 25.5,
-            "ann_yield_pct": 69.7,
+            "bid": 4.95,
+            "ask": 5.1,
+            "mid": 5.03,
+            "delta": 0.52,
+            "iv_pct": 24.1,
+            "ann_yield_pct": 66.7,
             "source": "YFINANCE"
           }
         },
         "if_in_shares": {
           "action": "SELL_CALL",
-          "headline": "Sell AMZN $290.00 Call \u00b7 Exp 2027-01-15 (17d) @ $1.48 Mid",
+          "headline": "Sell AMZN $287.50 Call \u00b7 Exp 2027-01-15 (17d) @ $1.83 Mid",
           "detail": "Target 20\u0394 10-DTE Call \u00b7 Full 100% Block",
           "target_delta_label": "20\u0394",
           "option": {
-            "strike": 290.0,
+            "strike": 287.5,
             "expiry": "2027-01-15",
             "dte": 17,
-            "bid": 1.44,
-            "ask": 1.52,
-            "mid": 1.48,
-            "delta": 0.18,
-            "iv_pct": 26.7,
-            "ann_yield_pct": 11.6,
+            "bid": 1.75,
+            "ask": 1.91,
+            "mid": 1.83,
+            "delta": 0.22,
+            "iv_pct": 26.4,
+            "ann_yield_pct": 14.3,
             "source": "YFINANCE"
           }
         }
@@ -4184,12 +4200,12 @@
         "stock": {
           "shares": 2204.53,
           "avg_cost": 267.5,
-          "spot": 274.04,
-          "market_value": 604128.08,
-          "pnl_usd": 14417.61,
-          "pnl_pct": 2.44,
+          "spot": 273.99,
+          "market_value": 604017.82,
+          "pnl_usd": 14307.35,
+          "pnl_pct": 2.43,
           "bh_shares": 1402.76,
-          "bh_market_value": 384412.53
+          "bh_market_value": 384342.37
         },
         "option": {
           "type": "CALL",
@@ -4199,14 +4215,14 @@
           "contracts": 21,
           "entry_date": "2026-12-18",
           "entry_px": 2.36,
-          "mark_px": 0.55,
-          "pnl_usd": 3798.41,
-          "pnl_pct": 76.6,
+          "mark_px": 0.3,
+          "pnl_usd": 4318.17,
+          "pnl_pct": 87.1,
           "source": "BS_FALLBACK"
         },
-        "total_equity": 602912.88,
-        "total_pnl_usd": 352912.88,
-        "total_pnl_pct": 141.17,
+        "total_equity": 603348.24,
+        "total_pnl_usd": 353348.24,
+        "total_pnl_pct": 141.34,
         "total_premium_collected": 340212.0,
         "alpaca_matched": 0,
         "total_closed_trades": 73
@@ -7536,14 +7552,14 @@
       "equity_metrics": {
         "window": "Real Alpaca (2024\u20132026)",
         "init_cash": 250000.0,
-        "wheel_final": 602913.0,
-        "bh_final": 384413.0,
-        "wheel_cagr_pct": 36.74,
-        "bh_cagr_pct": 16.52,
+        "wheel_final": 603348.0,
+        "bh_final": 384342.0,
+        "wheel_cagr_pct": 36.71,
+        "bh_cagr_pct": 16.49,
         "wheel_dd_pct": -25.49,
         "bh_dd_pct": -30.88,
         "wheel_sharpe": 1.25,
-        "share_mult": 1.568
+        "share_mult": 1.57
       },
       "equity_curve": [
         {
@@ -8730,6 +8746,11 @@
           "date": "2026-12-28",
           "wheel": 602913.0,
           "bh": 384413.0
+        },
+        {
+          "date": "2026-12-29",
+          "wheel": 603348.0,
+          "bh": 384342.0
         }
       ],
       "forecast_summary": {
@@ -8787,18 +8808,18 @@
       "symbol": "NVDA",
       "name": "NVIDIA Corporation",
       "sector": "Semiconductors (SMH/XLK)",
-      "spot": 141.85,
-      "day_chg_pct": 0.7,
-      "hv20_pct": 70.0,
+      "spot": 140.11,
+      "day_chg_pct": -1.27,
+      "hv20_pct": 69.8,
       "ma_engine": "SMA(10/30/100)",
       "ma_levels": {
-        "SMA10": 134.6,
-        "SMA30": 142.0,
-        "SMA100": 194.44
+        "SMA10": 136.25,
+        "SMA30": 141.24,
+        "SMA100": 193.65
       },
       "regime": 4,
       "regime_label": "Regime 4: Macro Bear",
-      "regime_reason": "Spot ($141.85) \u2264 SMA100 ($194.44)",
+      "regime_reason": "Spot ($140.11) \u2264 SMA100 ($193.65)",
       "active_call_delta": 0.4,
       "active_call_label": "40\u0394 Call (10 DTE)",
       "cash_reentry_rule": "All Regimes: 5-DTE 60\u0394 (+1 Strike ITM) Put",
@@ -8813,37 +8834,37 @@
       "directives": {
         "if_in_cash": {
           "action": "SELL_PUT",
-          "headline": "Sell NVDA $145.00 Put \u00b7 Exp 2027-01-08 (10d) @ $6.40 Mid",
+          "headline": "Sell NVDA $143.00 Put \u00b7 Exp 2027-01-08 (10d) @ $5.92 Mid",
           "detail": "Target 60\u0394 5-DTE Put (All Regimes: 5-DTE 60\u0394 (+1 Strike ITM) Put)",
           "target_delta_label": "60\u0394",
           "option": {
-            "strike": 145.0,
+            "strike": 143.0,
             "expiry": "2027-01-08",
             "dte": 10,
-            "bid": 6.3,
-            "ask": 6.5,
-            "mid": 6.4,
+            "bid": 5.8,
+            "ask": 6.05,
+            "mid": 5.92,
             "delta": 0.59,
-            "iv_pct": 47.9,
-            "ann_yield_pct": 161.1,
+            "iv_pct": 45.5,
+            "ann_yield_pct": 151.2,
             "source": "YFINANCE"
           }
         },
         "if_in_shares": {
           "action": "SELL_CALL",
-          "headline": "Sell NVDA $147.00 Call \u00b7 Exp 2027-01-15 (17d) @ $4.20 Mid",
+          "headline": "Sell NVDA $145.00 Call \u00b7 Exp 2027-01-15 (17d) @ $3.92 Mid",
           "detail": "Target 40\u0394 10-DTE Call \u00b7 Full 100% Block",
           "target_delta_label": "40\u0394",
           "option": {
-            "strike": 147.0,
+            "strike": 145.0,
             "expiry": "2027-01-15",
             "dte": 17,
-            "bid": 4.1,
-            "ask": 4.3,
-            "mid": 4.2,
+            "bid": 3.9,
+            "ask": 3.95,
+            "mid": 3.92,
             "delta": 0.4,
-            "iv_pct": 50.4,
-            "ann_yield_pct": 63.6,
+            "iv_pct": 48.2,
+            "ann_yield_pct": 60.1,
             "source": "YFINANCE"
           }
         }
@@ -8854,12 +8875,12 @@
         "stock": {
           "shares": 6016.13,
           "avg_cost": 227.5,
-          "spot": 141.85,
-          "market_value": 853387.95,
-          "pnl_usd": -515281.42,
-          "pnl_pct": -37.65,
+          "spot": 140.11,
+          "market_value": 842919.85,
+          "pnl_usd": -525749.52,
+          "pnl_pct": -38.41,
           "bh_shares": 3038.44,
-          "bh_market_value": 431003.07
+          "bh_market_value": 425716.17
         },
         "option": {
           "type": "CALL",
@@ -8869,14 +8890,14 @@
           "contracts": 57,
           "entry_date": "2026-12-18",
           "entry_px": 5.98,
-          "mark_px": 1.72,
-          "pnl_usd": 24308.73,
-          "pnl_pct": 71.3,
+          "mark_px": 0.88,
+          "pnl_usd": 29055.89,
+          "pnl_pct": 85.2,
           "source": "BS_FALLBACK"
         },
-        "total_equity": 843068.42,
-        "total_pnl_usd": 593068.42,
-        "total_pnl_pct": 237.23,
+        "total_equity": 837610.77,
+        "total_pnl_usd": 587610.77,
+        "total_pnl_pct": 235.04,
         "total_premium_collected": 1122608.0,
         "alpaca_matched": 0,
         "total_closed_trades": 75
@@ -12290,14 +12311,14 @@
       "equity_metrics": {
         "window": "Real Alpaca (2024\u20132026)",
         "init_cash": 250000.0,
-        "wheel_final": 843068.0,
-        "bh_final": 431003.0,
-        "wheel_cagr_pct": 54.04,
-        "bh_cagr_pct": 21.36,
+        "wheel_final": 837611.0,
+        "bh_final": 425716.0,
+        "wheel_cagr_pct": 53.59,
+        "bh_cagr_pct": 20.8,
         "wheel_dd_pct": -44.88,
         "bh_dd_pct": -50.17,
-        "wheel_sharpe": 1.21,
-        "share_mult": 1.956
+        "wheel_sharpe": 1.2,
+        "share_mult": 1.968
       },
       "equity_curve": [
         {
@@ -13484,6 +13505,11 @@
           "date": "2026-12-28",
           "wheel": 843068.0,
           "bh": 431003.0
+        },
+        {
+          "date": "2026-12-29",
+          "wheel": 837611.0,
+          "bh": 425716.0
         }
       ],
       "forecast_summary": {
@@ -13535,18 +13561,18 @@
       "symbol": "MSFT",
       "name": "Microsoft Corporation",
       "sector": "Technology (XLK)",
-      "spot": 463.73,
-      "day_chg_pct": -0.32,
-      "hv20_pct": 38.1,
+      "spot": 461.84,
+      "day_chg_pct": -0.63,
+      "hv20_pct": 38.0,
       "ma_engine": "EMA(10/50/200)",
       "ma_levels": {
-        "EMA10": 456.11,
-        "EMA50": 479.44,
-        "EMA200": 469.63
+        "EMA10": 457.15,
+        "EMA50": 478.75,
+        "EMA200": 469.55
       },
       "regime": 4,
       "regime_label": "Regime 4: Macro Bear",
-      "regime_reason": "Spot ($463.73) \u2264 EMA200 ($469.63)",
+      "regime_reason": "Spot ($461.84) \u2264 EMA200 ($469.55)",
       "active_call_delta": 0.45,
       "active_call_label": "45\u0394 Call (10 DTE)",
       "cash_reentry_rule": "All Regimes: 5-DTE 50\u0394 ATM Put",
@@ -13561,37 +13587,37 @@
       "directives": {
         "if_in_cash": {
           "action": "SELL_PUT",
-          "headline": "Sell MSFT $465.00 Put \u00b7 Exp 2027-01-08 (10d) @ $9.10 Mid",
+          "headline": "Sell MSFT $462.50 Put \u00b7 Exp 2027-01-08 (10d) @ $8.38 Mid",
           "detail": "Target 50\u0394 5-DTE Put (All Regimes: 5-DTE 50\u0394 ATM Put)",
           "target_delta_label": "50\u0394",
           "option": {
-            "strike": 465.0,
+            "strike": 462.5,
             "expiry": "2027-01-08",
             "dte": 10,
-            "bid": 8.7,
-            "ask": 9.5,
-            "mid": 9.1,
-            "delta": 0.5,
-            "iv_pct": 27.5,
-            "ann_yield_pct": 71.4,
+            "bid": 8.15,
+            "ask": 8.6,
+            "mid": 8.38,
+            "delta": 0.49,
+            "iv_pct": 25.8,
+            "ann_yield_pct": 66.1,
             "source": "YFINANCE"
           }
         },
         "if_in_shares": {
           "action": "SELL_CALL",
-          "headline": "Sell MSFT $470.00 Call \u00b7 Exp 2027-01-15 (17d) @ $9.52 Mid",
+          "headline": "Sell MSFT $467.50 Call \u00b7 Exp 2027-01-15 (17d) @ $9.20 Mid",
           "detail": "Target 45\u0394 10-DTE Call \u00b7 Full 100% Block",
           "target_delta_label": "45\u0394",
           "option": {
-            "strike": 470.0,
+            "strike": 467.5,
             "expiry": "2027-01-15",
             "dte": 17,
-            "bid": 9.35,
-            "ask": 9.7,
-            "mid": 9.52,
-            "delta": 0.44,
-            "iv_pct": 30.4,
-            "ann_yield_pct": 44.1,
+            "bid": 8.9,
+            "ask": 9.5,
+            "mid": 9.2,
+            "delta": 0.45,
+            "iv_pct": 29.4,
+            "ann_yield_pct": 42.8,
             "source": "YFINANCE"
           }
         }
@@ -13602,12 +13628,12 @@
         "stock": {
           "shares": 16.27,
           "avg_cost": 535.0,
-          "spot": 463.73,
-          "market_value": 7545.35,
-          "pnl_usd": -1159.63,
-          "pnl_pct": -13.32,
+          "spot": 461.84,
+          "market_value": 7514.6,
+          "pnl_usd": -1190.38,
+          "pnl_pct": -13.67,
           "bh_shares": 601.68,
-          "bh_market_value": 279019.26
+          "bh_market_value": 277882.07
         },
         "option": {
           "type": "PUT",
@@ -13617,14 +13643,14 @@
           "contracts": 8,
           "entry_date": "2026-12-28",
           "entry_px": 8.66,
-          "mark_px": 8.66,
-          "pnl_usd": -3.44,
-          "pnl_pct": -0.0,
+          "mark_px": 8.6,
+          "pnl_usd": 47.83,
+          "pnl_pct": 0.7,
           "source": "BS_FALLBACK"
         },
-        "total_equity": 404947.52,
-        "total_pnl_usd": 154947.52,
-        "total_pnl_pct": 61.98,
+        "total_equity": 404972.57,
+        "total_pnl_usd": 154972.57,
+        "total_pnl_pct": 61.99,
         "total_premium_collected": 270653.0,
         "alpaca_matched": 0,
         "total_closed_trades": 79
@@ -17206,14 +17232,14 @@
       "equity_metrics": {
         "window": "Real Alpaca (2024\u20132026)",
         "init_cash": 250000.0,
-        "wheel_final": 404948.0,
-        "bh_final": 279019.0,
-        "wheel_cagr_pct": 18.7,
-        "bh_cagr_pct": 3.98,
+        "wheel_final": 404973.0,
+        "bh_final": 277882.0,
+        "wheel_cagr_pct": 18.67,
+        "bh_cagr_pct": 3.82,
         "wheel_dd_pct": -25.35,
         "bh_dd_pct": -34.91,
         "wheel_sharpe": 0.84,
-        "share_mult": 1.451
+        "share_mult": 1.457
       },
       "equity_curve": [
         {
@@ -18400,6 +18426,11 @@
           "date": "2026-12-28",
           "wheel": 404948.0,
           "bh": 279019.0
+        },
+        {
+          "date": "2026-12-29",
+          "wheel": 404973.0,
+          "bh": 277882.0
         }
       ],
       "forecast_summary": {
@@ -18451,18 +18482,18 @@
       "symbol": "JPM",
       "name": "JPMorgan Chase & Co.",
       "sector": "Financials (XLF)",
-      "spot": 311.42,
-      "day_chg_pct": -0.16,
+      "spot": 311.21,
+      "day_chg_pct": -0.07,
       "hv20_pct": 21.9,
       "ma_engine": "EMA(10/50/200)",
       "ma_levels": {
-        "EMA10": 307.31,
-        "EMA50": 320.02,
-        "EMA200": 324.34
+        "EMA10": 308.02,
+        "EMA50": 319.68,
+        "EMA200": 324.21
       },
       "regime": 4,
       "regime_label": "Regime 4: Macro Bear",
-      "regime_reason": "Spot ($311.42) \u2264 EMA200 ($324.34)",
+      "regime_reason": "Spot ($311.21) \u2264 EMA200 ($324.21)",
       "active_call_delta": 0.3,
       "active_call_label": "30\u0394 Call (10 DTE)",
       "cash_reentry_rule": "All Regimes: 5-DTE 50\u0394 ATM Put",
@@ -18477,37 +18508,37 @@
       "directives": {
         "if_in_cash": {
           "action": "SELL_PUT",
-          "headline": "Sell JPM $312.50 Put \u00b7 Exp 2027-01-08 (10d) @ $5.65 Mid",
+          "headline": "Sell JPM $312.50 Put \u00b7 Exp 2027-01-08 (10d) @ $5.35 Mid",
           "detail": "Target 50\u0394 5-DTE Put (All Regimes: 5-DTE 50\u0394 ATM Put)",
           "target_delta_label": "50\u0394",
           "option": {
             "strike": 312.5,
             "expiry": "2027-01-08",
             "dte": 10,
-            "bid": 4.45,
-            "ask": 6.85,
-            "mid": 5.65,
-            "delta": 0.51,
-            "iv_pct": 29.1,
-            "ann_yield_pct": 66.0,
+            "bid": 4.9,
+            "ask": 5.8,
+            "mid": 5.35,
+            "delta": 0.52,
+            "iv_pct": 23.8,
+            "ann_yield_pct": 62.5,
             "source": "YFINANCE"
           }
         },
         "if_in_shares": {
           "action": "SELL_CALL",
-          "headline": "Sell JPM $322.50 Call \u00b7 Exp 2027-01-15 (17d) @ $3.17 Mid",
+          "headline": "Sell JPM $322.50 Call \u00b7 Exp 2027-01-15 (17d) @ $3.04 Mid",
           "detail": "Target 30\u0394 10-DTE Call \u00b7 Full 100% Block",
           "target_delta_label": "30\u0394",
           "option": {
             "strike": 322.5,
             "expiry": "2027-01-15",
             "dte": 17,
-            "bid": 3.0,
-            "ask": 3.35,
-            "mid": 3.17,
+            "bid": 2.69,
+            "ask": 3.4,
+            "mid": 3.04,
             "delta": 0.3,
-            "iv_pct": 27.2,
-            "ann_yield_pct": 21.9,
+            "iv_pct": 27.7,
+            "ann_yield_pct": 21.0,
             "source": "YFINANCE"
           }
         }
@@ -18518,12 +18549,12 @@
         "stock": {
           "shares": 1817.97,
           "avg_cost": 345.0,
-          "spot": 311.42,
-          "market_value": 566152.23,
-          "pnl_usd": -61047.41,
-          "pnl_pct": -9.73,
+          "spot": 311.21,
+          "market_value": 565770.42,
+          "pnl_usd": -61429.22,
+          "pnl_pct": -9.79,
           "bh_shares": 1349.24,
-          "bh_market_value": 420179.21
+          "bh_market_value": 419895.84
         },
         "option": {
           "type": "CALL",
@@ -18533,14 +18564,14 @@
           "contracts": 18,
           "entry_date": "2026-12-18",
           "entry_px": 2.96,
-          "mark_px": 1.72,
-          "pnl_usd": 2223.55,
-          "pnl_pct": 41.7,
+          "mark_px": 1.27,
+          "pnl_usd": 3038.55,
+          "pnl_pct": 57.0,
           "source": "BS_FALLBACK"
         },
-        "total_equity": 563016.79,
-        "total_pnl_usd": 313016.79,
-        "total_pnl_pct": 125.21,
+        "total_equity": 563458.11,
+        "total_pnl_usd": 313458.11,
+        "total_pnl_pct": 125.38,
         "total_premium_collected": 217012.0,
         "alpaca_matched": 0,
         "total_closed_trades": 70
@@ -21744,14 +21775,14 @@
       "equity_metrics": {
         "window": "Real Alpaca (2024\u20132026)",
         "init_cash": 250000.0,
-        "wheel_final": 563017.0,
-        "bh_final": 420179.0,
-        "wheel_cagr_pct": 33.45,
-        "bh_cagr_pct": 20.27,
+        "wheel_final": 563458.0,
+        "bh_final": 419896.0,
+        "wheel_cagr_pct": 33.43,
+        "bh_cagr_pct": 20.21,
         "wheel_dd_pct": -23.48,
         "bh_dd_pct": -24.89,
         "wheel_sharpe": 1.48,
-        "share_mult": 1.34
+        "share_mult": 1.342
       },
       "equity_curve": [
         {
@@ -22938,6 +22969,11 @@
           "date": "2026-12-28",
           "wheel": 563017.0,
           "bh": 420179.0
+        },
+        {
+          "date": "2026-12-29",
+          "wheel": 563458.0,
+          "bh": 419896.0
         }
       ],
       "forecast_summary": {
@@ -22989,18 +23025,18 @@
       "symbol": "ISRG",
       "name": "Intuitive Surgical, Inc.",
       "sector": "Healthcare / MedTech (XLV)",
-      "spot": 436.4,
-      "day_chg_pct": -0.25,
-      "hv20_pct": 28.5,
+      "spot": 432.49,
+      "day_chg_pct": -1.03,
+      "hv20_pct": 28.6,
       "ma_engine": "EMA(10/30/200)",
       "ma_levels": {
-        "EMA10": 426.57,
-        "EMA30": 423.5,
-        "EMA200": 429.15
+        "EMA10": 427.64,
+        "EMA30": 424.08,
+        "EMA200": 429.18
       },
       "regime": 1,
       "regime_label": "Regime 1: Super Bull",
-      "regime_reason": "Spot ($436.40) > EMA10 ($426.57) AND EMA10 > EMA30 ($423.50)",
+      "regime_reason": "Spot ($432.49) > EMA10 ($427.64) AND EMA10 > EMA30 ($424.08)",
       "active_call_delta": 0.0,
       "active_call_label": "NoCall (0\u0394)",
       "cash_reentry_rule": "Hybrid: Instant Buy Shares in R1\u2013R2 | 5-DTE 50\u0394 ATM Put in R3\u2013R4",
@@ -23015,19 +23051,19 @@
       "directives": {
         "if_in_cash": {
           "action": "INSTANT_BUY",
-          "headline": "Buy ISRG Shares Immediately @ ~$436.40",
+          "headline": "Buy ISRG Shares Immediately @ ~$432.49",
           "detail": "Hybrid rule active in R1 uptrend \u2014 skip puts and re-enter shares immediately.",
           "target_delta_label": "100% (Spot)",
           "option": {
-            "strike": 437.5,
+            "strike": 435.0,
             "expiry": "2027-01-08",
             "dte": 10,
-            "bid": 6.4,
-            "ask": 12.1,
-            "mid": 9.25,
-            "delta": 0.5,
-            "iv_pct": 38.1,
-            "ann_yield_pct": 77.2,
+            "bid": 6.6,
+            "ask": 12.6,
+            "mid": 9.6,
+            "delta": 0.52,
+            "iv_pct": 37.6,
+            "ann_yield_pct": 80.6,
             "source": "YFINANCE"
           }
         },
@@ -23045,12 +23081,12 @@
         "stock": {
           "shares": 828.96,
           "avg_cost": 431.19,
-          "spot": 436.4,
-          "market_value": 361758.41,
-          "pnl_usd": 4315.05,
-          "pnl_pct": 1.21,
+          "spot": 432.49,
+          "market_value": 358517.17,
+          "pnl_usd": 1073.81,
+          "pnl_pct": 0.3,
           "bh_shares": 628.3,
-          "bh_market_value": 274189.5
+          "bh_market_value": 271732.85
         },
         "option": {
           "type": "CALL",
@@ -23060,14 +23096,14 @@
           "contracts": 3,
           "entry_date": "2026-12-11",
           "entry_px": 12.56,
-          "mark_px": 26.74,
-          "pnl_usd": -4253.07,
-          "pnl_pct": -112.9,
+          "mark_px": 22.77,
+          "pnl_usd": -3063.75,
+          "pnl_pct": -81.3,
           "source": "BS_FALLBACK"
         },
-        "total_equity": 351638.13,
-        "total_pnl_usd": 101638.13,
-        "total_pnl_pct": 40.66,
+        "total_equity": 349897.47,
+        "total_pnl_usd": 99897.47,
+        "total_pnl_pct": 39.96,
         "total_premium_collected": 249095.0,
         "alpaca_matched": 0,
         "total_closed_trades": 103
@@ -28182,14 +28218,14 @@
       "equity_metrics": {
         "window": "Real Alpaca (2024\u20132026)",
         "init_cash": 250000.0,
-        "wheel_final": 351638.0,
-        "bh_final": 274189.0,
-        "wheel_cagr_pct": 12.89,
-        "bh_cagr_pct": 3.34,
+        "wheel_final": 349897.0,
+        "bh_final": 271733.0,
+        "wheel_cagr_pct": 12.67,
+        "bh_cagr_pct": 3.0,
         "wheel_dd_pct": -33.86,
         "bh_dd_pct": -45.61,
-        "wheel_sharpe": 0.58,
-        "share_mult": 1.282
+        "wheel_sharpe": 0.57,
+        "share_mult": 1.288
       },
       "equity_curve": [
         {
@@ -29376,6 +29412,11 @@
           "date": "2026-12-28",
           "wheel": 351638.0,
           "bh": 274189.0
+        },
+        {
+          "date": "2026-12-29",
+          "wheel": 349897.0,
+          "bh": 271733.0
         }
       ],
       "forecast_summary": {
