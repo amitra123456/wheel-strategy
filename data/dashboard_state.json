@@ -2,7 +2,7 @@
   "schema_version": "2.0",
   "strategy_id": "wheel-strategy",
   "repo": "https://github.com/amitra123456/wheel-strategy",
-  "generated_at_utc": "2026-12-28T23:47:49Z",
+  "generated_at_utc": "2026-12-29T03:49:36Z",
   "ticker_count": 6,
   "tickers": [
     {
@@ -28,26 +28,26 @@
       "active_tranche": "Full Block",
       "earnings": {
         "next_date": "2027-02-03",
-        "days_to_earnings": 37,
+        "days_to_earnings": 36,
         "in_blackout": false,
         "rule": "0\u201314d Pre-Earnings Blackout (incl. T0, Resume Day +1)"
       },
       "directives": {
         "if_in_cash": {
           "action": "SELL_PUT",
-          "headline": "Sell GOOG $285.00 Put \u00b7 Exp 2026-12-31 (3d) @ $2.73 Mid",
+          "headline": "Sell GOOG $285.00 Put \u00b7 Exp 2027-01-08 (10d) @ $5.40 Mid",
           "detail": "Target 45\u0394 5-DTE Put (All Regimes: 5-DTE 45\u0394 Put)",
           "target_delta_label": "45\u0394",
           "option": {
             "strike": 285.0,
-            "expiry": "2026-12-31",
-            "dte": 3,
-            "bid": 2.67,
-            "ask": 2.8,
-            "mid": 2.73,
-            "delta": 0.45,
-            "iv_pct": 26.6,
-            "ann_yield_pct": 116.8,
+            "expiry": "2027-01-08",
+            "dte": 10,
+            "bid": 5.1,
+            "ask": 5.7,
+            "mid": 5.4,
+            "delta": 0.46,
+            "iv_pct": 30.7,
+            "ann_yield_pct": 69.2,
             "source": "YFINANCE"
           }
         },
@@ -4136,44 +4136,44 @@
       "active_tranche": "Full Block",
       "earnings": {
         "next_date": "2027-02-04",
-        "days_to_earnings": 38,
+        "days_to_earnings": 37,
         "in_blackout": false,
         "rule": "0\u201314d Pre-Earnings Blackout (incl. T0, Resume Day +1)"
       },
       "directives": {
         "if_in_cash": {
           "action": "SELL_PUT",
-          "headline": "Sell AMZN $275.00 Put \u00b7 Exp 2026-12-31 (3d) @ $2.92 Mid",
+          "headline": "Sell AMZN $275.00 Put \u00b7 Exp 2027-01-08 (10d) @ $5.25 Mid",
           "detail": "Target 50\u0394 5-DTE Put (All Regimes: 5-DTE 50\u0394 ATM Put)",
           "target_delta_label": "50\u0394",
           "option": {
             "strike": 275.0,
-            "expiry": "2026-12-31",
-            "dte": 3,
-            "bid": 2.8,
-            "ask": 3.05,
-            "mid": 2.92,
-            "delta": 0.56,
-            "iv_pct": 22.2,
-            "ann_yield_pct": 129.4,
+            "expiry": "2027-01-08",
+            "dte": 10,
+            "bid": 5.15,
+            "ask": 5.35,
+            "mid": 5.25,
+            "delta": 0.51,
+            "iv_pct": 25.5,
+            "ann_yield_pct": 69.7,
             "source": "YFINANCE"
           }
         },
         "if_in_shares": {
           "action": "SELL_CALL",
-          "headline": "Sell AMZN $285.00 Call \u00b7 Exp 2027-01-08 (11d) @ $1.29 Mid",
+          "headline": "Sell AMZN $290.00 Call \u00b7 Exp 2027-01-15 (17d) @ $1.48 Mid",
           "detail": "Target 20\u0394 10-DTE Call \u00b7 Full 100% Block",
           "target_delta_label": "20\u0394",
           "option": {
-            "strike": 285.0,
-            "expiry": "2027-01-08",
-            "dte": 11,
-            "bid": 1.23,
-            "ask": 1.34,
-            "mid": 1.29,
-            "delta": 0.2,
-            "iv_pct": 24.9,
-            "ann_yield_pct": 15.6,
+            "strike": 290.0,
+            "expiry": "2027-01-15",
+            "dte": 17,
+            "bid": 1.44,
+            "ask": 1.52,
+            "mid": 1.48,
+            "delta": 0.18,
+            "iv_pct": 26.7,
+            "ann_yield_pct": 11.6,
             "source": "YFINANCE"
           }
         }
@@ -8806,44 +8806,44 @@
       "active_tranche": "Full Block",
       "earnings": {
         "next_date": "2027-02-24",
-        "days_to_earnings": 58,
+        "days_to_earnings": 57,
         "in_blackout": false,
         "rule": "0\u201314d Pre-Earnings Blackout (incl. T0, Resume Day +1)"
       },
       "directives": {
         "if_in_cash": {
           "action": "SELL_PUT",
-          "headline": "Sell NVDA $143.00 Put \u00b7 Exp 2026-12-31 (3d) @ $3.08 Mid",
+          "headline": "Sell NVDA $145.00 Put \u00b7 Exp 2027-01-08 (10d) @ $6.40 Mid",
           "detail": "Target 60\u0394 5-DTE Put (All Regimes: 5-DTE 60\u0394 (+1 Strike ITM) Put)",
           "target_delta_label": "60\u0394",
           "option": {
-            "strike": 143.0,
-            "expiry": "2026-12-31",
-            "dte": 3,
-            "bid": 3.0,
-            "ask": 3.15,
-            "mid": 3.08,
-            "delta": 0.57,
-            "iv_pct": 42.6,
-            "ann_yield_pct": 261.6,
+            "strike": 145.0,
+            "expiry": "2027-01-08",
+            "dte": 10,
+            "bid": 6.3,
+            "ask": 6.5,
+            "mid": 6.4,
+            "delta": 0.59,
+            "iv_pct": 47.9,
+            "ann_yield_pct": 161.1,
             "source": "YFINANCE"
           }
         },
         "if_in_shares": {
           "action": "SELL_CALL",
-          "headline": "Sell NVDA $146.00 Call \u00b7 Exp 2027-01-08 (11d) @ $3.10 Mid",
+          "headline": "Sell NVDA $147.00 Call \u00b7 Exp 2027-01-15 (17d) @ $4.20 Mid",
           "detail": "Target 40\u0394 10-DTE Call \u00b7 Full 100% Block",
           "target_delta_label": "40\u0394",
           "option": {
-            "strike": 146.0,
-            "expiry": "2027-01-08",
-            "dte": 11,
-            "bid": 3.05,
-            "ask": 3.15,
-            "mid": 3.1,
-            "delta": 0.38,
-            "iv_pct": 47.6,
-            "ann_yield_pct": 72.5,
+            "strike": 147.0,
+            "expiry": "2027-01-15",
+            "dte": 17,
+            "bid": 4.1,
+            "ask": 4.3,
+            "mid": 4.2,
+            "delta": 0.4,
+            "iv_pct": 50.4,
+            "ann_yield_pct": 63.6,
             "source": "YFINANCE"
           }
         }
@@ -13554,44 +13554,44 @@
       "active_tranche": "Full Block",
       "earnings": {
         "next_date": "2027-01-27",
-        "days_to_earnings": 30,
+        "days_to_earnings": 29,
         "in_blackout": false,
         "rule": "0\u201314d Pre-Earnings Blackout (incl. T0, Resume Day +1)"
       },
       "directives": {
         "if_in_cash": {
           "action": "SELL_PUT",
-          "headline": "Sell MSFT $465.00 Put \u00b7 Exp 2026-12-31 (3d) @ $5.20 Mid",
+          "headline": "Sell MSFT $465.00 Put \u00b7 Exp 2027-01-08 (10d) @ $9.10 Mid",
           "detail": "Target 50\u0394 5-DTE Put (All Regimes: 5-DTE 50\u0394 ATM Put)",
           "target_delta_label": "50\u0394",
           "option": {
             "strike": 465.0,
-            "expiry": "2026-12-31",
-            "dte": 3,
-            "bid": 4.95,
-            "ask": 5.45,
-            "mid": 5.2,
-            "delta": 0.54,
-            "iv_pct": 24.7,
-            "ann_yield_pct": 136.1,
+            "expiry": "2027-01-08",
+            "dte": 10,
+            "bid": 8.7,
+            "ask": 9.5,
+            "mid": 9.1,
+            "delta": 0.5,
+            "iv_pct": 27.5,
+            "ann_yield_pct": 71.4,
             "source": "YFINANCE"
           }
         },
         "if_in_shares": {
           "action": "SELL_CALL",
-          "headline": "Sell MSFT $467.50 Call \u00b7 Exp 2027-01-08 (11d) @ $7.48 Mid",
+          "headline": "Sell MSFT $470.00 Call \u00b7 Exp 2027-01-15 (17d) @ $9.52 Mid",
           "detail": "Target 45\u0394 10-DTE Call \u00b7 Full 100% Block",
           "target_delta_label": "45\u0394",
           "option": {
-            "strike": 467.5,
-            "expiry": "2027-01-08",
-            "dte": 11,
-            "bid": 6.9,
-            "ask": 8.05,
-            "mid": 7.48,
-            "delta": 0.46,
-            "iv_pct": 29.2,
-            "ann_yield_pct": 53.5,
+            "strike": 470.0,
+            "expiry": "2027-01-15",
+            "dte": 17,
+            "bid": 9.35,
+            "ask": 9.7,
+            "mid": 9.52,
+            "delta": 0.44,
+            "iv_pct": 30.4,
+            "ann_yield_pct": 44.1,
             "source": "YFINANCE"
           }
         }
@@ -18470,44 +18470,44 @@
       "active_tranche": "Full Block",
       "earnings": {
         "next_date": "2027-01-14",
-        "days_to_earnings": 17,
+        "days_to_earnings": 16,
         "in_blackout": false,
         "rule": "0\u201314d Pre-Earnings Blackout (incl. T0, Resume Day +1)"
       },
       "directives": {
         "if_in_cash": {
           "action": "SELL_PUT",
-          "headline": "Sell JPM $312.50 Put \u00b7 Exp 2026-12-31 (3d) @ $3.08 Mid",
+          "headline": "Sell JPM $312.50 Put \u00b7 Exp 2027-01-08 (10d) @ $5.65 Mid",
           "detail": "Target 50\u0394 5-DTE Put (All Regimes: 5-DTE 50\u0394 ATM Put)",
           "target_delta_label": "50\u0394",
           "option": {
             "strike": 312.5,
-            "expiry": "2026-12-31",
-            "dte": 3,
-            "bid": 2.46,
-            "ask": 3.7,
-            "mid": 3.08,
-            "delta": 0.55,
-            "iv_pct": 24.0,
-            "ann_yield_pct": 119.9,
+            "expiry": "2027-01-08",
+            "dte": 10,
+            "bid": 4.45,
+            "ask": 6.85,
+            "mid": 5.65,
+            "delta": 0.51,
+            "iv_pct": 29.1,
+            "ann_yield_pct": 66.0,
             "source": "YFINANCE"
           }
         },
         "if_in_shares": {
           "action": "SELL_CALL",
-          "headline": "Sell JPM $317.50 Call \u00b7 Exp 2027-01-08 (11d) @ $1.64 Mid",
+          "headline": "Sell JPM $322.50 Call \u00b7 Exp 2027-01-15 (17d) @ $3.17 Mid",
           "detail": "Target 30\u0394 10-DTE Call \u00b7 Full 100% Block",
           "target_delta_label": "30\u0394",
           "option": {
-            "strike": 317.5,
-            "expiry": "2027-01-08",
-            "dte": 11,
-            "bid": 1.43,
-            "ask": 1.85,
-            "mid": 1.64,
-            "delta": 0.29,
-            "iv_pct": 18.5,
-            "ann_yield_pct": 17.5,
+            "strike": 322.5,
+            "expiry": "2027-01-15",
+            "dte": 17,
+            "bid": 3.0,
+            "ask": 3.35,
+            "mid": 3.17,
+            "delta": 0.3,
+            "iv_pct": 27.2,
+            "ann_yield_pct": 21.9,
             "source": "YFINANCE"
           }
         }
@@ -23008,7 +23008,7 @@
       "active_tranche": "Tranche B (Odd ISO Week)",
       "earnings": {
         "next_date": "2027-01-21",
-        "days_to_earnings": 24,
+        "days_to_earnings": 23,
         "in_blackout": false,
         "rule": "0\u201314d Pre-Earnings Blackout (incl. T0, Resume Day +1)"
       },
@@ -23019,15 +23019,15 @@
           "detail": "Hybrid rule active in R1 uptrend \u2014 skip puts and re-enter shares immediately.",
           "target_delta_label": "100% (Spot)",
           "option": {
-            "strike": 435.0,
-            "expiry": "2026-12-31",
-            "dte": 3,
-            "bid": 1.8,
-            "ask": 7.2,
-            "mid": 4.5,
-            "delta": 0.46,
-            "iv_pct": 43.3,
-            "ann_yield_pct": 125.9,
+            "strike": 437.5,
+            "expiry": "2027-01-08",
+            "dte": 10,
+            "bid": 6.4,
+            "ask": 12.1,
+            "mid": 9.25,
+            "delta": 0.5,
+            "iv_pct": 38.1,
+            "ann_yield_pct": 77.2,
             "source": "YFINANCE"
           }
         },
